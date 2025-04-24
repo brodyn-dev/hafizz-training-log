@@ -93,6 +93,10 @@ final readonly class PersonalRecordsPerMonthChart
                     'label' => [
                         'show' => true,
                     ],
+                    'areaStyle' => [
+                        'opacity' => 0.3,
+                        'color' => 'rgba(227, 73, 2, 0.3)',
+                    ],
                     'type' => 'line',
                     'smooth' => false,
                     'lineStyle' => [
