@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Strava\Gear;
 
-use App\Domain\Strava\Gear\Gear;
 use App\Domain\Strava\Gear\GearId;
 use App\Domain\Strava\Gear\ImportedGear;
 use App\Infrastructure\ValueObject\Measurement\Length\Meter;
@@ -32,7 +31,7 @@ final class ImportedGearBuilder
         return new self();
     }
 
-    public function build(): Gear
+    public function build(): ImportedGear
     {
         return ImportedGear::fromState(
             gearId: $this->gearId,
