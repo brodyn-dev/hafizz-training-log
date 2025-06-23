@@ -6,7 +6,6 @@ namespace App\Domain\Integration\AI\Tools;
 
 use App\Domain\Strava\Activity\ActivitiesEnricher;
 use App\Domain\Strava\Activity\ActivityId;
-use App\Infrastructure\Serialization\Json;
 use NeuronAI\Tools\PropertyType;
 use NeuronAI\Tools\Tool;
 use NeuronAI\Tools\ToolProperty;
@@ -45,6 +44,6 @@ final class GetActivity extends Tool
         $activityId = ActivityId::fromUnprefixed($activityId);
         $activities = $this->activitiesEnricher->getEnrichedActivities();
 
-        return Json::encodeAndDecode($activities->getByActivityId($activityId));
+        return $activities->getByActivityId($activityId)->exportForAITooling();
     }
 }
