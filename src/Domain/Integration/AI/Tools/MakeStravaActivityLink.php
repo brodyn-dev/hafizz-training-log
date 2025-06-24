@@ -13,7 +13,7 @@ final class MakeStravaActivityLink extends Tool
     public function __construct(
     ) {
         parent::__construct(
-            'make_strava_link',
+            'make_strava_activity_link',
             'Creates a link to the strava activity by a given activity id',
         );
     }
