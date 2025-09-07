@@ -21,20 +21,6 @@ final readonly class FindMovingTimePerDayQueryHandler implements QueryHandler
     {
         assert($query instanceof FindMovingTimePerDay);
 
-        $activityCount = (int) $this->connection->executeQuery(
-            <<<SQL
-                SELECT COUNT(*)
-                FROM Activity
-                WHERE strftime('%Y',startDateTime) IN (:years)
-            SQL,
-            [
-                'years' => array_map('strval', $query->getYears()->toArray()),
-            ],
-            [
-                'years' => ArrayParameterType::STRING,
-            ]
-        )->fetchOne();
-
         return new FindMovingTimePerDayResponse($this->connection->executeQuery(
             <<<SQL
                 SELECT
@@ -51,6 +37,6 @@ final readonly class FindMovingTimePerDayQueryHandler implements QueryHandler
             [
                 'years' => ArrayParameterType::STRING,
             ]
-        )->fetchAllKeyValue(), $activityCount);
+        )->fetchAllKeyValue());
     }
 }
