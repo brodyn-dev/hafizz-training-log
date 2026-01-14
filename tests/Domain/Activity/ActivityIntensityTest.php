@@ -2,10 +2,12 @@
 
 namespace App\Tests\Domain\Activity;
 
+use App\Domain\Activity\ActivitiesEnricher;
 use App\Domain\Activity\ActivityIntensity;
-use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Activity\ActivityWithRawDataRepository;
+use App\Domain\Activity\Stream\ActivityStreamRepository;
+use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Athlete\Athlete;
 use App\Domain\Athlete\AthleteRepository;
 use App\Domain\Athlete\KeyValueBasedAthleteRepository;
@@ -14,12 +16,13 @@ use App\Domain\Ftp\FtpHistory;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
+use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
 
 class ActivityIntensityTest extends ContainerTestCase
 {
     private ActivityIntensity $activityIntensity;
-    private FtpHistory $ftpHistory;
     private AthleteRepository $athleteRepository;
+    private FtpHistory $ftpHistory;
 
     public function testCalculateWithFtp(): void
     {
@@ -28,7 +31,7 @@ class ActivityIntensityTest extends ContainerTestCase
         ]));
 
         $activity = ActivityBuilder::fromDefaults()
-            ->withAveragePower(250)
+            ->withAverageHeartRate(250)
             ->withMovingTimeInSeconds(3600)
             ->withStartDateTime(SerializableDateTime::fromString('2023-10-10'))
             ->build();
@@ -37,10 +40,17 @@ class ActivityIntensityTest extends ContainerTestCase
             $activity,
             []
         ));
+        $this->getContainer()->get(ActivityStreamRepository::class)->add(
+            ActivityStreamBuilder::fromDefaults()
+                ->withActivityId($activity->getId())
+                ->withStreamType(StreamType::WATTS)
+                ->withNormalizedPower(250)
+                ->build()
+        );
 
         $this->assertEquals(
             100,
-            $this->activityIntensity->calculateForDate(SerializableDateTime::fromString('2023-10-10')),
+            $this->activityIntensity->calculate($activity),
         );
     }
 
@@ -62,8 +72,8 @@ class ActivityIntensityTest extends ContainerTestCase
         ]));
 
         $this->assertEquals(
-            100,
-            $this->activityIntensity->calculateForDate(SerializableDateTime::fromString('2023-10-10')),
+            87,
+            $this->activityIntensity->calculate($activity),
         );
     }
 
@@ -86,7 +96,7 @@ class ActivityIntensityTest extends ContainerTestCase
 
         $this->assertEquals(
             0,
-            $this->activityIntensity->calculateForDate(SerializableDateTime::fromString('2023-10-10')),
+            $this->activityIntensity->calculate($activity),
         );
     }
 
@@ -95,16 +105,13 @@ class ActivityIntensityTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->ftpHistory = FtpHistory::fromArray(['2023-04-01' => 250]);
-        $this->athleteRepository = new KeyValueBasedAthleteRepository(
-            $this->getContainer()->get(KeyValueStore::class),
-            $this->getContainer()->get(MaxHeartRateFormula::class),
-        );
-
         $this->activityIntensity = new ActivityIntensity(
-            $this->getContainer()->get(ActivityRepository::class),
-            $this->athleteRepository,
-            $this->ftpHistory
+            $this->getContainer()->get(ActivitiesEnricher::class),
+            $this->athleteRepository = new KeyValueBasedAthleteRepository(
+                $this->getContainer()->get(KeyValueStore::class),
+                $this->getContainer()->get(MaxHeartRateFormula::class),
+            ),
+            $this->ftpHistory = FtpHistory::fromArray(['2023-04-01' => 250]),
         );
     }
 }
