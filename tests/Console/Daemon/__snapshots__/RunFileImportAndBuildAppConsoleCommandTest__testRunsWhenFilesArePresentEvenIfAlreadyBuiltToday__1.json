@@ -1,6 +1,12 @@
 [
     {
-        "commandName": "App\\Application\\Import\\RunFileImport\\RunFileImport",
+        "commandName": "App\\Application\\Import\\FileImport\\ImportActivityFiles",
+        "payload": {
+            "output": {}
+        }
+    },
+    {
+        "commandName": "App\\Application\\Import\\CalculateActivityMetrics\\CalculateActivityMetrics",
         "payload": {
             "output": {}
         }
