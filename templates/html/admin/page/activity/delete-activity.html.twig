@@ -23,11 +23,16 @@
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
                         </svg>
                     </span>
-                    <p class="text-sm text-gray-600">
-                        {{ "Are you sure you want to delete {name}? This action cannot be undone."|trans({
-                            '{name}': '<span class="font-semibold text-gray-900">' ~ activity.getName() ~ '</span>',
-                        }) }}
-                    </p>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <p>
+                            {{ "Are you sure you want to delete {name}?"|trans({
+                                '{name}': '<span class="font-semibold text-gray-900">' ~ activity.getName() ~ '</span>',
+                            }) }}
+                        </p>
+                        <p>
+                            {{ "This action cannot be undone."|trans }}
+                        </p>
+                    </div>
                 </div>
                 <div class="flex justify-end gap-2 border-t border-gray-200 pt-4">
                     <a href="{{ relativeUrl(path('admin_manage_activity_overview')) }}" type="button" class="btn--secondary">{{ "Cancel"|trans }}</a>
