@@ -10,6 +10,6 @@ final readonly class GearComponentId extends Identifier
 {
     public static function getPrefix(): string
     {
-        return '';
+        return 'gearComponent-';
     }
 }
