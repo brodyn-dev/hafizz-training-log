@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Milestone;
 
+use App\Domain\Activity\ActivityRepository;
 use App\Infrastructure\Cache\Cacheability;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
@@ -15,6 +16,7 @@ final readonly class MilestonesFragment implements Fragment
 {
     public function __construct(
         private MilestoneCollector $milestoneCollector,
+        private ActivityRepository $activityRepository,
         private Environment $twig,
     ) {
     }
@@ -44,8 +46,11 @@ final readonly class MilestonesFragment implements Fragment
 
     public function render(): string
     {
+        $milestones = $this->milestoneCollector->discoverAll();
+
         return $this->twig->load('html/milestones.html.twig')->render([
-            'milestones' => $this->milestoneCollector->discoverAll(),
+            'milestones' => $milestones,
+            'activitiesPerActivityId' => $this->activityRepository->findByIds($milestones->getActivityIds())->keyByActivityId(),
         ]);
     }
 }
