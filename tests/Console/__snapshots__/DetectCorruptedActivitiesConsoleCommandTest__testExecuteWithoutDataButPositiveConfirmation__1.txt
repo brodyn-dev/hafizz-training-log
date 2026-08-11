@@ -22,4 +22,3 @@ Doyouwanttodeletetheseactivitiessotheycanbereimportedinthenextrun?(yes/no)[yes]:
 Deletingactivities...
 =>Activity"Ride06012026"deleted
 =>Activity"Testactivity10102023"deleted
-=>Activity"Testactivity10102023"deleted
