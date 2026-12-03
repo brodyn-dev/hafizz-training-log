@@ -45,7 +45,7 @@ final readonly class ChatRequestHandler
     #[Route(path: '/chat', name: 'chat', methods: ['GET'])]
     public function handle(): HtmlResponse
     {
-        if (!$this->settingsRepository->integrations()->isAIIntegrationEnabled()) {
+        if (!$this->settingsRepository->ai()->isAIChatEnabled()) {
             throw new NotFoundHttpException('Not found');
         }
 
@@ -61,7 +61,7 @@ final readonly class ChatRequestHandler
     #[Route(path: '/chat/clear', name: 'ai_chat_clear', methods: ['POST'], priority: 2)]
     public function clearChat(): Response
     {
-        if (!$this->settingsRepository->integrations()->isAIIntegrationEnabled()) {
+        if (!$this->settingsRepository->ai()->isAIChatEnabled()) {
             throw new NotFoundHttpException('Not found');
         }
 
@@ -73,7 +73,7 @@ final readonly class ChatRequestHandler
     #[Route('/chat/sse', name: 'ai_chat_sse', methods: ['GET'], priority: 2)]
     public function chatSse(Request $request): EventStreamResponse
     {
-        if (!$this->settingsRepository->integrations()->isAIIntegrationEnabled()) {
+        if (!$this->settingsRepository->ai()->isAIChatEnabled()) {
             throw new NotFoundHttpException('Not found');
         }
 
@@ -127,6 +127,13 @@ final readonly class ChatRequestHandler
                         type: 'agentResponse'
                     ));
                 }
+
+                if ('' !== trim($fullResponse)) {
+                    $this->commandBus->dispatch(new AddChatMessage(
+                        message: $fullResponse,
+                        messageRole: Role::Assistant,
+                    ));
+                }
             } catch (\Throwable $e) {
                 $response->sendEvent(new ServerSentEvent(
                     data: '',
@@ -141,11 +148,6 @@ final readonly class ChatRequestHandler
                 ));
             }
 
-            $this->commandBus->dispatch(new AddChatMessage(
-                message: $fullResponse,
-                messageRole: Role::Assistant,
-            ));
-
             $response->sendEvent(new ServerSentEvent(
                 data: $this->markdownRenderer->render($fullResponse),
                 type: 'done'
@@ -157,7 +159,7 @@ final readonly class ChatRequestHandler
     {
         return $this->twig->load('html/chat/chat.html.twig')->render([
             'chatHistory' => $this->chatRepository->findAll(),
-            'chatCommands' => Json::encode($this->settingsRepository->integrations()->getChatCommands()),
+            'chatCommands' => Json::encode($this->settingsRepository->ai()->getChatCommands()),
         ]);
     }
 }

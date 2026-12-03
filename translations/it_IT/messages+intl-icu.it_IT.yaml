@@ -87,6 +87,8 @@ Components: Components
 'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Congrats! You achieved {numberOfPRs} PRs in this activity.'
 'Consider reducing load': 'Valuta di ridurre il carico'
 Consistency: Consistency
+Copied: Copied
+'Copy link': 'Copy link'
 Cost: Cost
 'Could not determine your location': 'Could not determine your location'
 Country: Country
@@ -125,6 +127,7 @@ Distance: Distanza
 'Distance per month per gear': 'Distanza per mese per attrezzatura'
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'Alternare ciclismo, corsa, nuoto e lavoro di forza aumenta il tuo punteggio di varietà.'
 Download: Download
+'Download image': 'Download image'
 Duration: Duration
 'Dusting off the record books...': 'Dusting off the record books...'
 'E-Bike Ride': 'E-Bike Ride'
@@ -166,7 +169,6 @@ Feel: Feel
 'Filling up the bottles...': 'Filling up the bottles...'
 'Filter on KOM segments': 'Filtra sui segmenti KOM'
 'Filter on country': 'Filtra per paese'
-'Filter on sport type': 'Filtra per tipo di sport'
 'Filter on starred segments': 'Filtra sui segmenti preferiti'
 'First activity in {countryName}': 'Prima attività in {countryName}'
 'First-ever activity recorded': 'Prima attività mai registrata'
@@ -314,6 +316,7 @@ Neutral: Neutral
 'Newer activity: {name}': 'Newer activity: {name}'
 'Next milestone': 'Next milestone'
 Night: Notte
+'No': 'No'
 'No activities': 'Nessuna attività'
 'No data available': 'Nessun dato disponibile'
 'No maintenance tasks': 'No maintenance tasks'
@@ -419,6 +422,7 @@ Search: Cerca
 "See what's new": "See what's new"
 Segments: Segmenti
 Sep: Set
+Share: Share
 Shifting: Shifting
 'Show all columns': 'Show all columns'
 'Show information': 'Mostra Informazione'
@@ -440,6 +444,7 @@ Speed: Velocità
 'Speed & cadence sensor': 'Speed & cadence sensor'
 'Speed sensor': 'Speed sensor'
 Splits: Intertempi
+'Sport type': 'Sport type'
 'Sport variety': 'Varietà sportiva'
 Squash: Squash
 Stage: Stage
@@ -648,6 +653,7 @@ World: World
 Year: Anno
 Yearly: Yearly
 'Yearly stats': 'Statistiche annuali'
+'Yes': 'Yes'
 Yoga: Yoga
 "You weren't alone out there": "You weren't alone out there"
 'Your Dreeve badge': 'Il tuo badge Dreeve'

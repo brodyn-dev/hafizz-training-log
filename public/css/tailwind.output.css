@@ -404,6 +404,12 @@
   .col-span-full {
     grid-column: 1 / -1;
   }
+  .col-start-1 {
+    grid-column-start: 1;
+  }
+  .row-start-1 {
+    grid-row-start: 1;
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -1876,6 +1882,9 @@
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
   }
+  .wrap-anywhere {
+    overflow-wrap: anywhere;
+  }
   .text-ellipsis {
     text-overflow: ellipsis;
   }
@@ -2221,6 +2230,12 @@
   }
   :is(:where(.group\/resting-hr):has(:is(option[value=fixed]:checked)) .group-has-\[option\[value\=fixed\]\:checked\]\/resting-hr\:block) {
     display: block;
+  }
+  :is(:where(.group\/copy)[data-copied] .group-data-\[copied\]\/copy\:invisible) {
+    visibility: hidden;
+  }
+  :is(:where(.group\/copy)[data-copied] .group-data-\[copied\]\/copy\:visible) {
+    visibility: visible;
   }
   :is(:where(.group\/route)[data-state="empty"] .group-data-\[state\=empty\]\/route\:inline) {
     display: inline;
@@ -5369,6 +5384,9 @@ table.data-table {
         }
         border-top-color: currentcolor;
       }
+      &.is-loading > svg {
+        display: none;
+      }
       span.label {
         :is(:where(.group):is(.is-loading) &) {
           display: none;
@@ -5379,6 +5397,19 @@ table.data-table {
         :is(:where(.group):is(.is-loading) &) {
           display: inline;
         }
+      }
+    }
+    &.btn--small {
+      gap: calc(var(--spacing) * 1.5);
+      padding-inline: calc(var(--spacing) * 3);
+      padding-block: calc(var(--spacing) * 1.5);
+      font-size: var(--text-xs);
+      line-height: var(--tw-leading, var(--text-xs--line-height));
+      &[data-has-loading-state].is-loading::before {
+        width: calc(var(--spacing) * 4);
+        height: calc(var(--spacing) * 4);
+        border-style: var(--tw-border-style);
+        border-width: 2px;
       }
     }
   }
