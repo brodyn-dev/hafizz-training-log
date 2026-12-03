@@ -87,6 +87,8 @@ Components: Components
 'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Congrats! You achieved {numberOfPRs} PRs in this activity.'
 'Consider reducing load': 'Consider reducing load'
 Consistency: Consistency
+Copied: Copied
+'Copy link': 'Copy link'
 Cost: Cost
 'Could not determine your location': 'Could not determine your location'
 Country: Country
@@ -125,6 +127,7 @@ Distance: 距离
 'Distance per month per gear': 每个装备每月的距离
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.'
 Download: Download
+'Download image': 'Download image'
 Duration: Duration
 'Dusting off the record books...': 'Dusting off the record books...'
 'E-Bike Ride': 'E-Bike Ride'
@@ -166,7 +169,6 @@ Feel: Feel
 'Filling up the bottles...': 'Filling up the bottles...'
 'Filter on KOM segments': 筛选KOM路段
 'Filter on country': 按国家筛选
-'Filter on sport type': 按运动类型筛选
 'Filter on starred segments': 筛选星标路段
 'First activity in {countryName}': 'First activity in {countryName}'
 'First-ever activity recorded': 'First-ever activity recorded'
@@ -314,6 +316,7 @@ Neutral: Neutral
 'Newer activity: {name}': 'Newer activity: {name}'
 'Next milestone': 'Next milestone'
 Night: 夜晚
+'No': 'No'
 'No activities': 没有活动
 'No data available': 没有可用数据
 'No maintenance tasks': 'No maintenance tasks'
@@ -419,6 +422,7 @@ Search: 搜索
 "See what's new": "See what's new"
 Segments: 路段
 Sep: 九月
+Share: Share
 Shifting: Shifting
 'Show all columns': 'Show all columns'
 'Show information': 显示信息
@@ -440,6 +444,7 @@ Speed: 速度
 'Speed & cadence sensor': 'Speed & cadence sensor'
 'Speed sensor': 'Speed sensor'
 Splits: 分段
+'Sport type': 'Sport type'
 'Sport variety': 'Sport variety'
 Squash: 壁球
 Stage: Stage
@@ -648,6 +653,7 @@ World: World
 Year: 年
 Yearly: Yearly
 'Yearly stats': 年度统计
+'Yes': 'Yes'
 Yoga: 瑜伽
 "You weren't alone out there": "You weren't alone out there"
 'Your Dreeve badge': Dreeve徽章

@@ -87,6 +87,8 @@ Components: Komponensek
 'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Gratulálunk! {numberOfPRs} egyéni rekordot értél el ebben a tevékenységben.'
 'Consider reducing load': 'Fontold meg a terhelés csökkentését'
 Consistency: Következetesség
+Copied: Copied
+'Copy link': 'Copy link'
 Cost: Cost
 'Could not determine your location': 'Could not determine your location'
 Country: Ország
@@ -125,6 +127,7 @@ Distance: Távolság
 'Distance per month per gear': 'Havi távolság felszerelésenkén'
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'A kerékpározás, futás, úszás és erőedzés vegyítése növeli a változatossági pontszámodat.'
 Download: Download
+'Download image': 'Download image'
 Duration: Időtartam
 'Dusting off the record books...': 'Rekordkönyvek leporolása...'
 'E-Bike Ride': 'E-bike kerékpározás'
@@ -166,7 +169,6 @@ Feel: Feel
 'Filling up the bottles...': 'Kulacsok feltöltése...'
 'Filter on KOM segments': 'Szűrés KOM szegmensekre'
 'Filter on country': 'Szűrés országra'
-'Filter on sport type': 'Szűrés sporttípusra'
 'Filter on starred segments': 'Szűrés csillagozott szegmensekre'
 'First activity in {countryName}': 'Első tevékenység {countryName} országban'
 'First-ever activity recorded': 'Első rögzített tevékenység'
@@ -314,6 +316,7 @@ Neutral: Semleges
 'Newer activity: {name}': 'Newer activity: {name}'
 'Next milestone': 'Következő mérföldkő'
 Night: Éjjel
+'No': 'No'
 'No activities': 'Nincsenek tevékenységek'
 'No data available': 'Nincs elérhető adat'
 'No maintenance tasks': 'No maintenance tasks'
@@ -419,6 +422,7 @@ Search: Keresés
 "See what's new": "See what's new"
 Segments: Szegmensek
 Sep: Szept
+Share: Share
 Shifting: Váltás
 'Show all columns': 'Összes oszlop megjelenítése'
 'Show information': 'Információ megjelenítése'
@@ -440,6 +444,7 @@ Speed: Sebesség
 'Speed & cadence sensor': 'Sebesség- és kadenciaszenzor'
 'Speed sensor': Sebességszenzor
 Splits: Részidők
+'Sport type': Sporttípus
 'Sport variety': Sporttípus-változatosság
 Squash: Squash
 Stage: Stage
@@ -648,6 +653,7 @@ World: Világ
 Year: Év
 Yearly: Éves
 'Yearly stats': 'Éves statisztikák'
+'Yes': 'Yes'
 Yoga: Jóga
 "You weren't alone out there": 'Nem voltál egyedül odakint'
 'Your Dreeve badge': 'Dreeve kitűződ'

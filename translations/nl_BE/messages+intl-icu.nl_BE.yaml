@@ -87,6 +87,8 @@ Components: Onderdelen
 'Congrats! You achieved {numberOfPRs} PRs in this activity.': "Proficiat! Je behaalde {numberOfPRs} PR's in deze activiteit."
 'Consider reducing load': 'Overweeg de belasting te verminderen'
 Consistency: Consistentie
+Copied: Copied
+'Copy link': 'Copy link'
 Cost: Cost
 'Could not determine your location': 'Could not determine your location'
 Country: Land
@@ -125,6 +127,7 @@ Distance: Afstand
 'Distance per month per gear': 'Afstand per maand per gear'
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'Een mix van fietsen, lopen, zwemmen en krachttraining verhoogt je variatiescore.'
 Download: Download
+'Download image': 'Download image'
 Duration: Duur
 'Dusting off the record books...': 'De recordboeken aan het afstoffen...'
 'E-Bike Ride': E-bikerit
@@ -166,7 +169,6 @@ Feel: Feel
 'Filling up the bottles...': 'De bidons aan het vullen...'
 'Filter on KOM segments': 'Filteren op KOM-segmenten'
 'Filter on country': 'Filteren op land'
-'Filter on sport type': 'Filteren op sporttype'
 'Filter on starred segments': 'Filteren op segmenten met ster'
 'First activity in {countryName}': 'Eerste activiteit in {countryName}'
 'First-ever activity recorded': 'Allereerste geregistreerde activiteit'
@@ -314,6 +316,7 @@ Neutral: Neutraal
 'Newer activity: {name}': 'Newer activity: {name}'
 'Next milestone': 'Volgende mijlpaal'
 Night: Nacht
+'No': 'No'
 'No activities': 'Geen activiteiten'
 'No data available': 'Geen gegevens beschikbaar'
 'No maintenance tasks': 'No maintenance tasks'
@@ -419,6 +422,7 @@ Search: Zoeken
 "See what's new": "See what's new"
 Segments: Segmenten
 Sep: Sep
+Share: Share
 Shifting: Schakelen
 'Show all columns': 'Alle kolommen tonen'
 'Show information': 'Informatie tonen'
@@ -440,6 +444,7 @@ Speed: Snelheid
 'Speed & cadence sensor': 'Snelheids- & cadanssensor'
 'Speed sensor': Snelheidssensor
 Splits: Tussentijden
+'Sport type': Sporttype
 'Sport variety': Sportvariatie
 Squash: Squash
 Stage: Stage
@@ -648,6 +653,7 @@ World: Wereld
 Year: Jaar
 Yearly: Jaarlijks
 'Yearly stats': Jaarstatistieken
+'Yes': 'Yes'
 Yoga: Yoga
 "You weren't alone out there": 'Je was er niet alleen'
 'Your Dreeve badge': 'Je Dreeve-badge'

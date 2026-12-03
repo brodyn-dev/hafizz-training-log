@@ -61,6 +61,24 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         $this->client->request('GET', '/chat');
 
         $this->assertResponseStatusCodeSame(404);
+
+        $this->getContainer()->get(DbalSettingsRepository::class)->saveGroup(SettingsGroup::AI, [
+            'ai' => [
+                'enabled' => true,
+                'provider' => 'openAI',
+                'configuration' => [
+                    'key' => 'my-key',
+                    'model' => 'cool-model',
+                ],
+                'agent' => [
+                    'enabled' => false,
+                ],
+            ],
+        ]);
+
+        $this->client->request('GET', '/chat');
+
+        $this->assertResponseStatusCodeSame(404);
     }
 
     /**
@@ -68,7 +86,7 @@ class ChatRequestHandlerTest extends AdminWebTestCase
      */
     private function enableAssistant(bool $enabled, array $commands = []): void
     {
-        $this->getContainer()->get(DbalSettingsRepository::class)->saveGroup(SettingsGroup::INTEGRATIONS, [
+        $this->getContainer()->get(DbalSettingsRepository::class)->saveGroup(SettingsGroup::AI, [
             'ai' => [
                 'enabled' => $enabled,
                 'provider' => 'openAI',
@@ -89,14 +107,14 @@ class ChatRequestHandlerTest extends AdminWebTestCase
 
         $this->client->request('GET', '/chat');
         $this->assertStringNotContainsString(
-            'admin/settings/integrations',
+            'admin/settings/ai',
             (string) $this->client->getResponse()->getContent(),
         );
 
         $this->client->loginUser($this->adminUser());
         $this->client->request('GET', '/chat');
         $this->assertStringContainsString(
-            'admin/settings/integrations?redirectTo=%2Fchat',
+            'admin/settings/ai?redirectTo=%2Fchat',
             (string) $this->client->getResponse()->getContent(),
         );
     }
@@ -221,7 +239,47 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         $this->assertEquals(
             [
                 new AddChatMessage('What is my FTP?', Role::User),
-                new AddChatMessage("Oh no, I made a booboo...\n\nInvalid API key", Role::Assistant),
+            ],
+            $spyCommandBus->getDispatchedCommands(),
+        );
+    }
+
+    public function testChatSseDoesNotStoreAnEmptyAnswer(): void
+    {
+        $chatRepository = new DbalChatRepository(
+            connection: $this->getContainer()->get(Connection::class),
+            clock: PausedClock::on(SerializableDateTime::fromString('2025-05-05')),
+            settingsRepository: $this->getContainer()->get(SettingsRepository::class),
+        );
+
+        $agent = new Agent(
+            new InMemoryPlatform(static fn (): StreamResult => new StreamResult((static function (): \Generator {
+                yield new TextDelta(" \n");
+            })())),
+            'model',
+        );
+
+        $spyCommandBus = new SpyCommandBus();
+
+        $requestHandler = $this->buildRequestHandlerForSse(
+            chatRepository: $chatRepository,
+            agent: $agent,
+            commandBus: $spyCommandBus,
+        );
+
+        $request = new Request(query: ['message' => 'What is my FTP?']);
+        $response = $requestHandler->chatSse($request);
+
+        ob_start();
+        $response->sendContent();
+        $content = (string) ob_get_clean();
+
+        $this->assertStringNotContainsString('Oh no, I made a booboo', $content);
+        $this->assertStringContainsString('event: done', $content);
+
+        $this->assertEquals(
+            [
+                new AddChatMessage('What is my FTP?', Role::User),
             ],
             $spyCommandBus->getDispatchedCommands(),
         );
@@ -274,7 +332,7 @@ class ChatRequestHandlerTest extends AdminWebTestCase
             eventBus: new SpyEventBus(),
             managedMode: ManagedMode::fromString('0'),
         );
-        $settingsRepository->saveGroup(SettingsGroup::INTEGRATIONS, [
+        $settingsRepository->saveGroup(SettingsGroup::AI, [
             'ai' => [
                 'enabled' => $aiEnabled,
                 'provider' => 'openAI',

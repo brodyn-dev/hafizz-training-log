@@ -6,7 +6,9 @@ use App\Domain\Settings\DbalSettingsRepository;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\UpdateSettings\UpdateSettings;
+use App\Infrastructure\Config\AdminAllowedIpAddresses;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -89,11 +91,22 @@ class RequireAuthenticationTest extends AdminWebTestCase
         yield 'daemon settings' => ['GET', '/admin/settings/daemon'];
         yield 'general settings' => ['GET', '/admin/settings/general'];
         yield 'import settings' => ['GET', '/admin/settings/import'];
-        yield 'integrations settings' => ['GET', '/admin/settings/integrations'];
+        yield 'ai settings' => ['GET', '/admin/settings/ai'];
+        yield 'notifications settings' => ['GET', '/admin/settings/notifications'];
         yield 'maps settings' => ['GET', '/admin/settings/maps'];
         yield 'metrics settings' => ['GET', '/admin/settings/metrics'];
         yield 'security settings' => ['GET', '/admin/settings/security'];
         yield 'zwift settings' => ['GET', '/admin/settings/zwift'];
+    }
+
+    public function testItAnswersNotFoundInsteadOfTheLoginRedirectWhenTheIpAddressIsNotAllowed(): void
+    {
+        $this->getContainer()->set(AdminAllowedIpAddresses::class, AdminAllowedIpAddresses::fromString('192.168.1.1'));
+
+        $this->client->request('GET', '/admin/settings/security', server: ['REMOTE_ADDR' => '10.0.0.1']);
+
+        $this->assertResponseStatusCodeSame(404);
+        $this->assertResponseNotHasHeader('Location');
     }
 
     #[DataProvider('providePublicPaths')]
@@ -141,10 +154,10 @@ class RequireAuthenticationTest extends AdminWebTestCase
 
     public function testItTakesEffectAsSoonAsTheSettingIsSaved(): void
     {
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::SECURITY->value,
             'data' => ['requiresAuthentication' => true],
-        ]));
+        ])));
 
         $this->client->request('GET', '/');
 
@@ -159,10 +172,10 @@ class RequireAuthenticationTest extends AdminWebTestCase
         $this->client->request('GET', '/');
         $this->assertResponseRedirects('http://localhost/admin/login');
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::SECURITY->value,
             'data' => ['requiresAuthentication' => '0'],
-        ]));
+        ])));
 
         $this->client->request('GET', '/');
         $this->assertResponseIsSuccessful();
