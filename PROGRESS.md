@@ -22,7 +22,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Build method | Custom image `dreeve-custom:local` (build dari source, `docker/app/Dockerfile`) — bukan published image, sebab custom theme/branding |
 | Theme | Moss accent + neutral hue-matched (bukan oren asal), default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
 | Rebuild checklist wajib | `npx tailwindcss` + `webpack` → `composer install` (Docker, kalau composer.lock berubah) → `docker build` → `docker compose up -d --no-deps --force-recreate app daemon` → migration auto-run masa boot → `app:cache:render:clear` → purge Cloudflare (kalau static asset) → verify |
-| Merge upstream checklist | `git fetch upstream` → `git diff --name-only <last-merge>..upstream/master` vs senarai fail custom kita (rujuk commit merge untuk senarai) → `git merge` → **selalu re-check `docker/app/Dockerfile`** secara manual (upstream kerap reorder layer, auto-merge boleh letak RUN step custom kita di tempat salah tanpa flag conflict) → rebuild penuh (checklist atas) |
+| Merge upstream checklist | `git fetch upstream` → `git diff --name-only <last-merge>..upstream/master` vs senarai fail custom kita (rujuk commit merge untuk senarai) → `git merge` → **selalu re-check `docker/app/Dockerfile`** secara manual (upstream kerap reorder layer, auto-merge boleh letak RUN step custom kita di tempat salah tanpa flag conflict) → rebuild penuh (checklist atas) → **kalau conflict dist file (`*.min.css`/`*.min.js`) diresolve guna `--theirs`/`--ours`, WAJIB `git status` semula lepas rebuild sebelum commit** — jangan assume rebuild auto ter-stage (insiden 2026-12-03: commit merge sempat bawa CSS oren upstream sebab ni) |
 | Warna `#fc5200` | Kekal **hanya** untuk logo/brand Strava rasmi yang **confirmed** via render-check — jangan assume hex = brand tanpa check visual dulu |
 | Strava Brand Guidelines | Rujuk [CLAUDE.md](CLAUDE.md) — nama app tak boleh ada "Strava", dsb |
 
@@ -37,6 +37,18 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-03 — Rutin tamat sesi: tangkap bug "commit stale dist file" dari merge
+
+User minta "tamat sesi" lepas merge v5.9.3 round sebelum ni. Integrity check (`git status`/`git diff`) jumpa **3 fail uncommitted** (`tailwind.min.css`, `app.min.js`, `admin.min.js`) — rupanya bukan kerja baru, tapi **bug dari commit merge sebelum ni**.
+
+**Punca:** masa resolve conflict merge, 3 fail dist (compiled CSS/JS) tu diresolve guna `git checkout --theirs` (ambik versi upstream) untuk unblock merge dulu — niat asal nak rebuild dari source lepas tu. Rebuild (`tailwindcss`/`webpack`) memang jalan lepas tu dan **betul-betul hasilkan fail moss yang correct** dalam working tree — tapi **tak sempat di-`git add` semula** sebelum `git commit` untuk commit merge. Jadi commit merge (`d8a5ab872`) tersilap bawa compiled CSS **oren asal upstream** (`#f26722`), bukan moss (`#5f7a4d`), walaupun source `tailwind.css` di repo tu sendiri betul.
+
+**Kenapa container live tak terjejas:** `docker build` guna working tree (fail di disk), bukan git commit — so image yang di-deploy tetap betul (moss) sepanjang masa ni. Tapi kalau sesiapa `git clone` fresh atau CI rebuild dari commit tu, mereka akan dapat **theme oren yang salah**.
+
+**Fix:** `git add` + commit fail dist yang betul (moss) dari working tree semasa — commit `9d4fc0c7d`, pushed.
+
+**Pelajaran penting untuk next merge/conflict resolution:** bila resolve conflict compiled/dist file guna `--theirs`/`--ours` untuk unblock dulu, **confirm balik `git status` lepas rebuild** sebelum commit — jangan assume rebuild automatik ter-stage. Lebih selamat: resolve dist file conflict LEPAS rebuild (bukan sebelum), supaya tiada window untuk committed state jadi stale macam ni.
 
 ## 2026-12-03 — Merge upstream v5.9.3
 
