@@ -10,8 +10,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — confirmed HTTP 200.
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — confirmed healthy.
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork), `upstream` = `dreeveapp/dreeve`. Branch `master`, clean, up to date dgn origin.
-- **Data Strava:** 1037/1037 aktiviti synced (backfill 100% siap sejak 25-11-2026).
-- **Versi Dreeve semasa:** v5.9.2 (merge upstream dah settle & pushed — lihat Log Round 26-11-2026).
+- **Data Strava:** 1038/1038 aktiviti synced.
+- **Versi Dreeve semasa:** **v5.9.3** (merge 2026-12-03, pushed — lihat Log Round).
 
 ## Keputusan tetap
 
@@ -21,7 +21,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Hosting | Laptop + Cloudflare Tunnel (percuma). Oracle Cloud Always Free **ditangguh** — jangan push topik ni lagi melainkan user bawa balik |
 | Build method | Custom image `dreeve-custom:local` (build dari source, `docker/app/Dockerfile`) — bukan published image, sebab custom theme/branding |
 | Theme | Moss accent + neutral hue-matched (bukan oren asal), default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
-| Rebuild checklist wajib | rebuild asset → `docker compose up -d --no-deps --force-recreate app` → `app:cache:render:clear` → purge Cloudflare (kalau static asset) → verify |
+| Rebuild checklist wajib | `npx tailwindcss` + `webpack` → `composer install` (Docker, kalau composer.lock berubah) → `docker build` → `docker compose up -d --no-deps --force-recreate app daemon` → migration auto-run masa boot → `app:cache:render:clear` → purge Cloudflare (kalau static asset) → verify |
+| Merge upstream checklist | `git fetch upstream` → `git diff --name-only <last-merge>..upstream/master` vs senarai fail custom kita (rujuk commit merge untuk senarai) → `git merge` → **selalu re-check `docker/app/Dockerfile`** secara manual (upstream kerap reorder layer, auto-merge boleh letak RUN step custom kita di tempat salah tanpa flag conflict) → rebuild penuh (checklist atas) |
 | Warna `#fc5200` | Kekal **hanya** untuk logo/brand Strava rasmi yang **confirmed** via render-check — jangan assume hex = brand tanpa check visual dulu |
 | Strava Brand Guidelines | Rujuk [CLAUDE.md](CLAUDE.md) — nama app tak boleh ada "Strava", dsb |
 
@@ -29,13 +30,34 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 | Isu | Status |
 |---|---|
-| Upstream `dreeveapp/dreeve` ada release baru (v5.9.3) | Dikesan 2026-12-03 via `git fetch upstream` — **belum di-review/merge**, belum confirm dgn user bila nak buat |
 | Hosting 24/7 (Oracle Cloud Always Free) | **Ditangguh** — 2x signup gagal + 2 kad kena verification hold. Jangan push topik ni melainkan user bawa balik sendiri |
 | Logo OG image (`icon-512.png`) masih oren asal | Rendah priority, out of scope — boleh regenerate guna teknik GD blend-ratio (rujuk arkib) kalau user nak match 100% |
+| Base image Docker (`golang:1.27-alpine`, `frankenphp`) tak dicache lokal | Punca: `docker builder prune` (25-11-2026) rupanya buang base image layer, bukan build cache je — rebuild akan datang (terutama lepas merge upstream yang bump versi base image) jadi **cold build** (~40 min, bukan ~10-20 min biasa). Accept as tradeoff, tak perlu fix |
 
 ---
 
 ## Log Round
+
+## 2026-12-03 — Merge upstream v5.9.3
+
+User minta "merge upstream" (isu terbuka yang dicatat round sebelum ni). Rujuk [CHANGELOG.md](CHANGELOG.md) untuk senarai penuh — user-facing: letak gambar aktiviti di atas route guna timestamp atau AI, filter admin "Has images", filter gear pada heatmap, fix chart HR distribution. Internal: refactor besar (Input reader #3164, sport-type value object #3162), Symfony 8.1→8.2, **import mutex tukar dari skema custom `KeyValue`/`Mutex.php` ke Symfony Lock component rasmi** (table baru `LockKey`, migration auto-run masa container boot).
+
+**Pra-check risiko (sebelum merge):** `git diff --name-only <last-merge>..upstream/master` (460 fail) vs senarai lengkap semua fail yang kita pernah custom — **cuma 2 overlap**: `docker/app/Dockerfile` dan `top-nav-bar.html.twig` (2 baris, fungsi rename `isAIIntegrationEnabled()`→`isAIChatEnabled()`, tak clash). Semua fail custom lain (tailwind.css, dark-mode.js/css, app-shell.html.twig, 60 sport-type SVG, 6 chart PHP class, dsb) **tak disentuh upstream langsung** — risiko rendah confirmed sebelum mula.
+
+**Merge:** `git merge upstream/master` — auto-merge bersih kecuali 3 fail compiled asset (`tailwind.min.css`, `app.min.js`, `admin.min.js` — expected, kita regenerate dari source lepas merge, bukan isu).
+
+**🐛 Jumpa bug senyap dari auto-merge (penting untuk future merge):** `docker/app/Dockerfile` auto-merge **tiada conflict marker**, tapi hasil dia SALAH — upstream restructure susunan `COPY` layer (untuk cache locality, "ordered least to most frequently changed"), dan git letak `RUN bin/console app:geography:build-countries-asset` custom kita **SEBELUM** semua `COPY` (resources/vendor/src/dll) — maksudnya command tu akan gagal (`bin/console` tak wujud lagi) kalau build terus macam tu. **Punca:** context line di sekeliling RUN step kita dah banyak berubah posisi upstream, git 3-way merge letak based on diff context yang dah tak relevant. **Fix:** pindah RUN step tu ke selepas semua COPY (sebelum ENTRYPOINT), sama logic macam asal (perlukan app code + vendor dulu). **Pelajaran:** lepas merge yang sentuh Dockerfile (atau fail struktur/order-sensitive lain), **jangan percaya auto-merge "tiada conflict" bermaksud betul** — baca balik fail tu manual, check logic/order, bukan cuma check conflict marker.
+
+**Rebuild penuh (checklist "Keputusan tetap" atas):**
+1. `npx @tailwindcss/cli` + `webpack` — dari source yang dah merged (moss colors dsb tak terjejas, confirmed tak disentuh upstream)
+2. `composer install` (Docker `composer:2`, `--ignore-platform-req=php` juga — base image composer:2 bawa PHP 8.5, requirement kita dah naik ke >=8.6) — regenerate `vendor/` dengan `symfony/lock` baru
+3. `docker build` — **cold build ~40 minit** (bukan ~10-20 min biasa) sebab base image `golang:1.27-alpine` (naik dari 1.25) + `frankenphp` **tak ada dalam cache lokal** (`docker builder prune` 25-11-2026 rupanya buang base image layer sekali, bukan build cache je — dicatat di "Isu terbuka")
+4. `docker compose up -d --no-deps --force-recreate app daemon` → migration `Version20261201200240` (create table `LockKey`) **auto-run masa container boot**, confirmed `doctrine:migrations:migrate` manual lapor "Already at the latest version"
+5. `app:cache:render:clear`
+
+**Verified (browser pane, localhost):** footer tunjuk **v5.9.3**, dashboard (moss + naratif custom utuh), theme switcher (Light default tetap terpilih), Gear page (moss chart bars). `localhost:8080/dashboard` & `https://metrain.brodynhq.com/dashboard` dua-dua HTTP 200.
+
+**Commit:** `d8a5ab872`, pushed.
 
 ## 2026-12-03 — Rutin tamat sesi: integrity check + restructure PROGRESS.md
 
