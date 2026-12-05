@@ -10,7 +10,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — tunnel connect, tapi 2026-12-05 bagi **302 ke Cloudflare Access login** (bukan 200 awam) — lihat Isu terbuka.
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (rebuild image 2026-12-05).
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, clean, up to date dgn origin (kecuali kemasan akhir sesi 2026-12-05 yang di-commit selepas ini).
-- **Laptop 24 jam:** sleep/hibernate (plug in) dimatikan, `.wslconfig` 3GB/2 CPU. Docker Desktop "start on sign in" + Active hours Windows Update belum dibuat user.
+- **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
+- **PC ni = server Docker khas** (kerja user dibuat di PC lain): sleep/hibernate (plug in) dimatikan, `.wslconfig` 3GB/2 CPU, bateri mati (kekal plug AC — kuasa putus = PC terus padam). Docker Desktop "start on sign in" + Active hours Windows Update belum dibuat user.
 - **Data Strava:** 1038/1038 aktiviti synced.
 - **Versi Dreeve semasa:** **v5.9.3** (merge 2026-12-03, pushed — lihat Log Round).
 
@@ -24,6 +25,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Theme | Moss accent + neutral hue-matched (bukan oren asal), default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
 | Rebuild checklist wajib | `npx tailwindcss` + `webpack` → `composer install` (Docker, kalau composer.lock berubah) → `docker build` → `docker compose up -d --no-deps --force-recreate app daemon` → migration auto-run masa boot → `app:cache:render:clear` → purge Cloudflare (kalau static asset) → verify |
 | Merge upstream checklist | `git fetch upstream` → `git diff --name-only <last-merge>..upstream/master` vs senarai fail custom kita (rujuk commit merge untuk senarai) → `git merge` → **selalu re-check `docker/app/Dockerfile`** secara manual (upstream kerap reorder layer, auto-merge boleh letak RUN step custom kita di tempat salah tanpa flag conflict) → rebuild penuh (checklist atas) → **kalau conflict dist file (`*.min.css`/`*.min.js`) diresolve guna `--theirs`/`--ours`, WAJIB `git status` semula lepas rebuild sebelum commit** — jangan assume rebuild auto ter-stage (insiden 2026-12-03: commit merge sempat bawa CSS oren upstream sebab ni) |
+| Lokasi database | **Di luar OneDrive** (`D:/docker-data/dreeve/database`, mount dalam `deploy/docker-compose.yml`). Sebab: SQLite WAL (`.db`+`-shm`+`-wal`) tak selamat disync fail-demi-fail oleh OneDrive (risiko salinan rosak / "database is locked"). Folder lain (`files`, `backups`, `watch`, `build`) kekal dalam OneDrive. Ubah `volumes` compose **tak berkesan** sampai container di-recreate (`docker compose up -d`) — restart/auto-start Docker Desktop guna mount lama |
 | Warna `#fc5200` | Kekal **hanya** untuk logo/brand Strava rasmi yang **confirmed** via render-check — jangan assume hex = brand tanpa check visual dulu |
 | Strava Brand Guidelines | Rujuk [CLAUDE.md](CLAUDE.md) — nama app tak boleh ada "Strava", dsb |
 
@@ -33,13 +35,31 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 |---|---|
 | Hosting 24/7 (Oracle Cloud Always Free) | **Ditangguh** — 2x signup gagal + 2 kad kena verification hold. Jangan push topik ni melainkan user bawa balik sendiri |
 | `metrain.brodynhq.com` redirect ke Cloudflare Access login (2026-12-05) | Belum settle — user kena semak polisi Access di Cloudflare Zero Trust (nak awam atau sengaja private) |
-| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan |
+| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan. Semakan 2026-12-06: `deploy/` (634 fail) **semua pinned, 0 placeholder** — mount runtime selamat. `vendor/`, `node_modules/` belum disemak |
+| Folder DB lama dalam OneDrive (`deploy/storage/database/`) | Simpan 1-2 hari lepas pindah 2026-12-06, kemudian rename `database.lama` dulu, baru padam. `deploy/docker-compose.yml.bak-sebelum-pindah-db` boleh dibuang bila stabil |
+| Backup dreeve (`deploy/backups`) | Dalam OneDrive yang sama dgn PC server — tiada salinan di cakera/NAS lain. Cloud OneDrive dikira cukup buat masa ni |
 | Logo OG image (`icon-512.png`) masih oren asal | Rendah priority, out of scope — boleh regenerate guna teknik GD blend-ratio (rujuk arkib) kalau user nak match 100% |
 | Base image Docker (`golang:1.27-alpine`, `frankenphp`) tak dicache lokal | Punca: `docker builder prune` (25-11-2026) rupanya buang base image layer, bukan build cache je — rebuild akan datang (terutama lepas merge upstream yang bump versi base image) jadi **cold build** (~40 min, bukan ~10-20 min biasa). Accept as tradeoff, tak perlu fix |
 
 ---
 
 ## Log Round
+
+## 2026-12-06 — Semak tenaga PC server + pindah database dreeve keluar OneDrive
+
+PC ni dah ditetapkan **khas untuk Docker** (kerja user di PC lain). Semakan tenaga/hardware (baca sahaja): i7-8550U, RAM 7.9GB (ketat tapi cukup), 2 SSD sihat, power plan Balanced, sleep AC = tak pernah (betul untuk server). 5 container ringan (~150MB RAM, CPU ~0%). Bateri mati (user tahu, plug AC je). OneDrive nampak boros CPU (10,526s) tapi itu jumlah terkumpul sejak start — beban sebenar 0.6%, bukan masalah.
+
+**Startup:** `Microsoft.Lists` dimatikan (HKCU StartupApproved, boleh undur). Teams/Adobe/Edge/Brave/Garmin memang dah disabled. 4 entri HKLM (Realtek `RTHDVCPL`, `RtHDVBg_Dolby`, `RtHDVBg_PushButton`, On Screen Display Utility) **belum** — perlu admin; user boleh disable manual di Task Manager → Startup apps. Docker Desktop, OneDrive, SecurityHealth dibiar.
+
+**Pindah database (kenapa):** `docker inspect` tunjuk dreeve/daemon bind-mount `deploy/storage/database` (SQLite WAL, 62MB) terus dari folder OneDrive. WAL + sync OneDrive fail-demi-fail = risiko salinan rosak/lock. Disahkan SQLite: header `SQLite format 3`, fail `dreeve.db`+`-shm`+`-wal`, tiada env `DB_*`.
+
+**Langkah dibuat:** container dihentikan (WAL 0 byte = checkpoint penuh) → salin 3 fail ke `D:\docker-data\dreeve\database` → banding SHA256 (ketiga-tiga SAMA) → backup `docker-compose.yml.bak-sebelum-pindah-db` → ubah 2 mount (`app` + `daemon`) ke `D:/docker-data/dreeve/database` → `docker compose up -d`.
+
+**⚠️ Pelajaran:** bila Docker Desktop distart semula, container **auto-naik dgn mount LAMA** (`restart: unless-stopped` guna config container sedia ada, bukan compose baru) dan sempat jalan ~1 minit atas DB lama. Hash banding semula selepas stop = tiada perubahan, jadi tiada data terpecah. Mesti `docker compose up -d` untuk recreate. Selepas recreate: mount sah `D:/docker-data/dreeve/database`, dreeve + daemon healthy, `localhost:8080` = 200, migrasi "Already at the latest version", fail DB lama berhenti berubah.
+
+**Semakan lain:** semua fail mount dalam `deploy/` (Strava) dan folder mount Financial tracker (`dashboard`, `deploy`, `receipts`, `receipt_data`, `statements/raw`) = **pinned, 0 placeholder** (tak perlu "Always keep on this device" lagi). `fintracker-web` = nginx statik, tiada SQLite. Domain awam: `metrain.brodynhq.com/dashboard` masih 302 ke Cloudflare Access (isu terbuka lama, tak berubah); `trainlog.brodynhq.com` **tak resolve** — domain lama, dah digantikan `metrain` (komen dalam `deploy/docker-compose.yml` masih sebut `trainlog`, lapuk).
+
+**Belum selesai:** rename/padam folder DB lama (tunggu 1-2 hari stabil); disable 4 startup HKLM (admin); polisi Cloudflare Access.
 
 ## 2026-12-05 — Setup Docker 24 jam di laptop + rebuild image yang hilang
 
