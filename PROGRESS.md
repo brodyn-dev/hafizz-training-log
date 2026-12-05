@@ -11,6 +11,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (rebuild image 2026-12-05).
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, clean, up to date dgn origin (kecuali kemasan akhir sesi 2026-12-05 yang di-commit selepas ini).
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
+- **⚠️ Untuk PC kerja (bukan server):** `git pull` dulu. **Jangan** jalankan `docker compose up` dalam `deploy/` di PC lain — mount DB `D:/docker-data/dreeve/database` hanya wujud di PC server; di PC lain ia cipta DB kosong baru atau gagal. Edit kod/nota boleh di mana-mana, tapi rebuild image + `compose up` dibuat di PC server sahaja. Jangan sentuh folder `deploy/storage/database/` (salinan lama beku).
 - **PC ni = server Docker khas** (kerja user dibuat di PC lain): sleep/hibernate (plug in) dimatikan, `.wslconfig` 3GB/2 CPU, bateri mati (kekal plug AC — kuasa putus = PC terus padam). Docker Desktop "start on sign in" + Active hours Windows Update belum dibuat user.
 - **Data Strava:** 1038/1038 aktiviti synced.
 - **Versi Dreeve semasa:** **v5.9.3** (merge 2026-12-03, pushed — lihat Log Round).
