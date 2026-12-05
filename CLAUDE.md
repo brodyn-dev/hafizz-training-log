@@ -2,11 +2,34 @@
 
 > **Wajib:** baca [PROGRESS.md](PROGRESS.md) dulu sebelum mula kerja, dan update dia lepas keputusan/pembetulan penting.
 
-## Tentang projek
+## 1. Tentang projek
 
-(Belum ditentukan — update section ni bila skop projek dah jelas: analisis data Strava, integrasi API, dsb.)
+Fork **Dreeve** (AGPL-3.0, PHP/Symfony + FrankenPHP/Docker) — dashboard latihan Strava single-user, tema **Moss**, branding "Hafizz's Training Log". Production: `https://metrain.brodynhq.com` (Cloudflare Tunnel). Local: `http://localhost:8080`.
 
-## Peraturan/arahan tetap projek
+## 2. Peta fail
+
+| Path | Fungsi |
+|---|---|
+| `src/`, `templates/`, `public/`, `migrations/` | Kod app (custom: tema Moss, widget intro, OG image dashboard) |
+| `docker/app/Dockerfile` | Build image `dreeve-custom:local` (bukan published image) |
+| `deploy/docker-compose.yml`, `deploy/.env` | Stack 3 container: `dreeve`, `dreeve-daemon`, `dreeve-cloudflared` (`.env` = secret, gitignored) |
+| `deploy/storage/` | Data runtime: `database/dreeve.db`, `files/` — **jangan padam** |
+| `PROGRESS.md`, `PROGRESS-ARCHIVE.md` | Log, keputusan, isu terbuka (arkib di root, bukan `docs/` — `docs/` ialah source upstream) |
+
+## 3. Arahan lazim
+
+- Start/stop stack: `docker compose up -d` / `down` dalam folder `deploy/` (root `docker-compose.yml` tak dipakai — perlukan `.env.local`).
+- Sync Strava: `docker compose exec app bin/console app:import:strava`, kemudian `app:cache:render:clear`.
+- Rebuild & merge upstream: ikut checklist dalam PROGRESS.md §Keputusan tetap.
+
+## 4. Peraturan tetap
+
+- **OneDrive (Files On-Demand):** projek duduk dalam OneDrive. Sebelum `docker build`, pastikan 0 fail placeholder (atribut `0x400000`/`0x40000`/`0x1000`) dalam `deploy/`, `vendor/`, `node_modules/`. Tanda hijau OneDrive tak jamin fail dah turun.
+- **Jangan** `docker builder prune`/`docker system prune` — buang base image, rebuild jadi cold build ~40 min.
+- **Git:** repo awam, GitHub block email peribadi (GH007). Guna `335613517+brodyn-dev@users.noreply.github.com` untuk author. Tiada identiti git global di laptop ni. Jangan `push --force`/`--no-verify`.
+- **Hosting 24/7 (Oracle/VPS):** ditangguh — jangan bangkitkan melainkan user bawa balik.
+- **Warna `#fc5200`:** jangan assume = brand Strava; render-check dulu.
+- Selepas ubah template/CSS/JS: recreate container dgn `--no-deps` dan jalankan `app:cache:render:clear`.
 
 ### Strava API Brand Guidelines (wajib patuh — https://developers.strava.com/guidelines/)
 - **Nama aplikasi/app tak boleh ada perkataan "Strava" di dalamnya** dan tak boleh bagi kesan ia official app Strava. Guna nama neutral (contoh: "Dreeve", bukan "My Strava Dashboard").
