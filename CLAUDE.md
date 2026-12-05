@@ -13,7 +13,8 @@ Fork **Dreeve** (AGPL-3.0, PHP/Symfony + FrankenPHP/Docker) — dashboard latiha
 | `src/`, `templates/`, `public/`, `migrations/` | Kod app (custom: tema Moss, widget intro, OG image dashboard) |
 | `docker/app/Dockerfile` | Build image `dreeve-custom:local` (bukan published image) |
 | `deploy/docker-compose.yml`, `deploy/.env` | Stack 3 container: `dreeve`, `dreeve-daemon`, `dreeve-cloudflared` (`.env` = secret, gitignored) |
-| `deploy/storage/` | Data runtime: `database/dreeve.db`, `files/` — **jangan padam** |
+| `D:/docker-data/dreeve/database/` | **Database SQLite live** (`dreeve.db`+`-shm`+`-wal`), di luar OneDrive — **jangan padam, jangan salin `.db` sahaja semasa container hidup** |
+| `deploy/storage/` | `files/` runtime — **jangan padam**. `database/` di sini = salinan lama beku (jangan guna) |
 | `PROGRESS.md`, `PROGRESS-ARCHIVE.md` | Log, keputusan, isu terbuka (arkib di root, bukan `docs/` — `docs/` ialah source upstream) |
 
 ## 3. Arahan lazim
@@ -25,6 +26,7 @@ Fork **Dreeve** (AGPL-3.0, PHP/Symfony + FrankenPHP/Docker) — dashboard latiha
 ## 4. Peraturan tetap
 
 - **OneDrive (Files On-Demand):** projek duduk dalam OneDrive. Sebelum `docker build`, pastikan 0 fail placeholder (atribut `0x400000`/`0x40000`/`0x1000`) dalam `deploy/`, `vendor/`, `node_modules/`. Tanda hijau OneDrive tak jamin fail dah turun.
+- **Database SQLite jangan letak dalam OneDrive** (WAL tak selamat disync). Path live: `D:/docker-data/dreeve/database`. Lepas ubah `volumes` compose, mesti `docker compose up -d` (recreate) — restart biasa guna mount lama.
 - **Jangan** `docker builder prune`/`docker system prune` — buang base image, rebuild jadi cold build ~40 min.
 - **Git:** repo awam, GitHub block email peribadi (GH007). Guna `335613517+brodyn-dev@users.noreply.github.com` untuk author. Tiada identiti git global di laptop ni. Jangan `push --force`/`--no-verify`.
 - **Hosting 24/7 (Oracle/VPS):** ditangguh — jangan bangkitkan melainkan user bawa balik.

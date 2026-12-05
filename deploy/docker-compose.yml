@@ -6,7 +6,8 @@ services:
     restart: unless-stopped
     volumes:
       - ./build:/var/www/build
-      - ./storage/database:/var/www/storage/database
+      # Dipindah keluar OneDrive (SQLite WAL tak sesuai disync). Asal: ./storage/database
+      - D:/docker-data/dreeve/database:/var/www/storage/database
       - ./storage/files:/var/www/storage/files
       # Drop your .fit/.tcx/.gpx files in ./watch to have them imported.
       - ./watch:/var/www/watch
@@ -28,7 +29,8 @@ services:
     restart: unless-stopped
     volumes:
       - ./build:/var/www/build
-      - ./storage/database:/var/www/storage/database
+      # Dipindah keluar OneDrive (SQLite WAL tak sesuai disync). Asal: ./storage/database
+      - D:/docker-data/dreeve/database:/var/www/storage/database
       - ./storage/files:/var/www/storage/files
       - ./watch:/var/www/watch
       - ./backups:/var/www/backups
