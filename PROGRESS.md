@@ -7,8 +7,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ## Status semasa
 
 - **App:** Dreeve (fork Strava dashboard single-user), tema **Moss**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
-- **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — confirmed HTTP 200.
-- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — confirmed healthy.
+- **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — tunnel connect, tapi 2026-12-05 bagi **302 ke Cloudflare Access login** (bukan 200 awam) — lihat Isu terbuka.
+- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (rebuild image 2026-12-05).
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork), `upstream` = `dreeveapp/dreeve`. Branch `master`, clean, up to date dgn origin.
 - **Data Strava:** 1038/1038 aktiviti synced.
 - **Versi Dreeve semasa:** **v5.9.3** (merge 2026-12-03, pushed — lihat Log Round).
@@ -31,12 +31,26 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Isu | Status |
 |---|---|
 | Hosting 24/7 (Oracle Cloud Always Free) | **Ditangguh** — 2x signup gagal + 2 kad kena verification hold. Jangan push topik ni melainkan user bawa balik sendiri |
+| `metrain.brodynhq.com` redirect ke Cloudflare Access login (2026-12-05) | Belum settle — user kena semak polisi Access di Cloudflare Zero Trust (nak awam atau sengaja private) |
+| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan |
 | Logo OG image (`icon-512.png`) masih oren asal | Rendah priority, out of scope — boleh regenerate guna teknik GD blend-ratio (rujuk arkib) kalau user nak match 100% |
 | Base image Docker (`golang:1.27-alpine`, `frankenphp`) tak dicache lokal | Punca: `docker builder prune` (25-11-2026) rupanya buang base image layer, bukan build cache je — rebuild akan datang (terutama lepas merge upstream yang bump versi base image) jadi **cold build** (~40 min, bukan ~10-20 min biasa). Accept as tradeoff, tak perlu fix |
 
 ---
 
 ## Log Round
+
+## 2026-12-05 — Setup Docker 24 jam di laptop + rebuild image yang hilang
+
+User nak Docker jalan 24 jam kat laptop. **Setting laptop:** sleep/hibernate bila plug in = tak pernah (`powercfg`); `C:\Users\hafiz\.wslconfig` baru (memory=3GB, processors=2, swap=2GB, sebab RAM 7.9GB). Setting lid-close tak wujud dalam power plan laptop ni (tak dapat set). Belum dibuat user: tick "Start Docker Desktop when you sign in", set Active hours Windows Update.
+
+**Jumpa:** image `dreeve-custom:local` + 3 container Dreeve **hilang dari Docker** (cuma `cloudflared`/`nginx` tinggal; container `fintracker-*` projek lain). Data `deploy/storage/database/dreeve.db` (64MB) selamat. `deploy/docker-compose.yml` dah ada `restart: unless-stopped` — tak diubah.
+
+**⚠️ Pelajaran OneDrive (Files On-Demand):** projek ni duduk dalam OneDrive. Sebelum build, `vendor/` ada ~5,300 fail placeholder (belum download) dan `node_modules/` ~1,200. Build pertama dihentikan atas arahan user. Tanda hijau OneDrive **tak jamin** fail dah turun — ada fail ber-atribut `RecallOnDataAccess` yang gagal dibaca ("cloud operation was unsuccessful"). **Cara semak betul:** kira fail dgn atribut `0x400000`/`0x40000`/`0x1000` dalam `deploy/`, `vendor/`, `node_modules/` — mesti 0 sebelum `docker build`. Cadangan (belum diputuskan user): pindah projek keluar OneDrive (`C:\dev\Strava`).
+
+**Rebuild:** `docker build -f docker/app/Dockerfile -t dreeve-custom:local .` (cold build, siap, 569MB) → `docker compose up -d` dalam `deploy/` → `app:cache:render:clear`. 3 container healthy, restart policy `unless-stopped` confirmed. `localhost:8080/dashboard` = HTTP 200.
+
+**Isu baru (belum settle):** `https://metrain.brodynhq.com/dashboard` kini bagi **302 ke login Cloudflare Access** (`*.cloudflareaccess.com`), bukan 200 awam macam sebelum ni. Tunnel `dreeve-cloudflared` connect OK. Ini polisi Cloudflare Zero Trust (Access application) — tetapan dalam dashboard Cloudflare, bukan dalam code/container. Perlu user putuskan: buang/ubah polisi supaya awam, atau memang sengaja.
 
 ## 2026-12-03 — Rutin tamat sesi: tangkap bug "commit stale dist file" dari merge
 
