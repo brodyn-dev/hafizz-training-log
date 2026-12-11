@@ -14,7 +14,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **⚠️ Untuk PC kerja (bukan server):** `git pull` dulu. **Jangan** jalankan `docker compose up` dalam `deploy/` di PC lain — mount DB `D:/docker-data/dreeve/database` hanya wujud di PC server; di PC lain ia cipta DB kosong baru atau gagal. Edit kod/nota boleh di mana-mana, tapi rebuild image + `compose up` dibuat di PC server sahaja. Jangan sentuh folder `deploy/storage/database/` (salinan lama beku).
 - **PC ni = server Docker khas** (kerja user dibuat di PC lain): sleep/hibernate (plug in) dimatikan, `.wslconfig` 3GB/2 CPU, bateri mati (kekal plug AC — kuasa putus = PC terus padam). Docker Desktop "start on sign in" + Active hours Windows Update belum dibuat user.
 - **Data Strava:** 1038/1038 aktiviti synced.
-- **Versi Dreeve semasa:** **v5.9.3** (merge 2026-12-03, pushed — lihat Log Round).
+- **Versi Dreeve semasa:** **v5.9.4** — merge dikomit lokal 2026-12-11 (commit `bb82e8fbc`), **belum push, belum rebuild image/recreate container** (menunggu PC server). Container yang jalan masih v5.9.3. Lihat Log Round.
 
 ## Keputusan tetap
 
@@ -45,6 +45,14 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-11 — Merge upstream v5.9.4 (kod sahaja, belum deploy)
+
+79 commit upstream (OG image dark + dropdown share #3203, best efforts restyle #3191/#3195, tema System ikut OS live #3204, Rector strict types #3216). Dibuat di **PC kerja** (`Desk-Hafizz`, tiada `D:\docker-data`), jadi kod di-merge dan CSS/JS dist dibina semula di sini, tapi **tiada docker build / compose up**.
+
+**Conflict & keputusan:** `OpenGraphImageCanvas.php` = latar ikut `OpenGraphImageTheme` upstream, bar bawah kekal Moss `0x5F7A4D` (bukan oren upstream). `dark-mode.js` = kekal default `light` + `syncCheckedState` kita, tambah listener `prefers-color-scheme` upstream (fallback `light`, bukan `system`). `svg-zwift-badge.html.twig` = padam (dipadam upstream, tiada rujukan). `tailwind.min.css`/`app.min.js` = `--ours` lalu rebuild (`@tailwindcss/cli` + webpack); disahkan 34x `#5F7A4D`, 0x `#F26722`. `Dockerfile` auto-merge OK (cuma Shoutrrr 0.25.1→0.26.0). `composer.lock` berubah banyak.
+
+**TODO di PC server:** `git pull` → semak `git status` bersih → rebuild image (cold build ~40 min; `composer.lock` berubah) → `docker compose up -d --no-deps --force-recreate app daemon` → `app:cache:render:clear` → verify visual (Moss, OG image, tema Light default, halaman best efforts) → purge Cloudflare.
 
 ## 2026-12-06 — Semak tenaga PC server + pindah database dreeve keluar OneDrive
 
