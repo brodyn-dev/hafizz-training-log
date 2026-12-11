@@ -26,6 +26,8 @@ Fork **Dreeve** (AGPL-3.0, PHP/Symfony + FrankenPHP/Docker) — dashboard latiha
 ## 4. Peraturan tetap
 
 - **OneDrive (Files On-Demand):** projek duduk dalam OneDrive. Sebelum `docker build`, pastikan 0 fail placeholder (atribut `0x400000`/`0x40000`/`0x1000`) dalam `deploy/`, `vendor/`, `node_modules/`. Tanda hijau OneDrive tak jamin fail dah turun.
+- **Build image dari salinan luar OneDrive:** `docker build` terus dari OneDrive gagal (`invalid file request`, fail reparse-point `0x400` lepas composer tulis `vendor/`). Salin dgn `robocopy` ke `D:\docker-build\strava` (`/XD` guna **path penuh root** sahaja — nama biasa seperti `tests`/`docs` turut buang folder dalam `vendor/` & rosakkan autoload; tanpa `.git`, `node_modules`, `var`, `deploy`, `.env*`), build dari situ. `vendor/` dikemas guna `composer:2` Docker dgn `--no-dev --no-scripts --ignore-platform-req=php` (+ ext bcmath/gd/intl/zstd).
+- **Lepas merge upstream:** merge bersih tak jamin kod custom selamat — semak `DashboardOpenGraphImage` & `DashboardOgImageRequestHandler` terhadap API upstream (`OpenGraphImageCanvas`, `CachePolicy`, dependency yang dibuang dari `composer.lock`) sebelum build.
 - **Database SQLite jangan letak dalam OneDrive** (WAL tak selamat disync). Path live: `D:/docker-data/dreeve/database`. Lepas ubah `volumes` compose, mesti `docker compose up -d` (recreate) — restart biasa guna mount lama.
 - **Jangan** `docker builder prune`/`docker system prune` — buang base image, rebuild jadi cold build ~40 min.
 - **Git:** repo awam, GitHub block email peribadi (GH007). Guna `335613517+brodyn-dev@users.noreply.github.com` untuk author. Tiada identiti git global di laptop ni. Jangan `push --force`/`--no-verify`.

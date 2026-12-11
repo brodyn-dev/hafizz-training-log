@@ -7,13 +7,13 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ## Status semasa
 
 - **App:** Dreeve (fork Strava dashboard single-user), tema **Moss**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
-- **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — tunnel connect, tapi 2026-12-05 bagi **302 ke Cloudflare Access login** (bukan 200 awam) — lihat Isu terbuka.
-- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (rebuild image 2026-12-05).
-- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, clean, up to date dgn origin (kecuali kemasan akhir sesi 2026-12-05 yang di-commit selepas ini).
+- **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — tunnel connect, tapi masih **302 ke Cloudflare Access login** (disemak 2026-12-11; `/dashboard` dan `/dashboard/og-image.png`) — lihat Isu terbuka.
+- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (image v5.9.4 dibina 2026-12-11).
+- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (disemak akhir sesi 2026-12-11).
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
 - **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop **tak auto-start** — user belum tick "Start Docker Desktop when you sign in" dan set Active hours. Sehingga siap, lepas restart kena buka Docker Desktop manual.
-- **Data Strava:** 1038/1038 aktiviti synced.
+- **Data Strava:** 1040 aktiviti (sync 2026-12-11, terbaru 2026-12-06).
 - **Versi Dreeve semasa:** **v5.9.4** — merge 2026-12-11, image dibina semula dan container dah recreate di PC server (Desk-Hafizz). Lihat Log Round.
 
 ## Keputusan tetap
@@ -35,8 +35,10 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Isu | Status |
 |---|---|
 | Hosting 24/7 (Oracle Cloud Always Free) | **Ditangguh** — 2x signup gagal + 2 kad kena verification hold. Jangan push topik ni melainkan user bawa balik sendiri |
-| `metrain.brodynhq.com` redirect ke Cloudflare Access login (2026-12-05) | Belum settle — user kena semak polisi Access di Cloudflare Zero Trust (nak awam atau sengaja private) |
-| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan. Semakan 2026-12-06: `deploy/` (634 fail) **semua pinned, 0 placeholder** — mount runtime selamat. `vendor/`, `node_modules/` belum disemak |
+| `metrain.brodynhq.com` redirect ke Cloudflare Access login (2026-12-05, disahkan semula 2026-12-11) | Keputusan user: dashboard untuk kongsi atau peribadi? Kalau kongsi → buka polisi (atau bypass path `/dashboard/og-image.png` sahaja supaya preview link jalan). Kalau peribadi → biar, OG image tak berguna. Tetapan di Cloudflare Zero Trust, bukan kod |
+| Laptop lama masih (mungkin) sambung ke tunnel sama | Pelawat boleh kena DB lama (setakat 2026-12-06, v5.9.3). Pilihan: `docker compose down` di laptop lama, atau roll token tunnel di Cloudflare lalu kemas kini `deploy/.env` di PC ni. User malas buka laptop lama — belum buat |
+| Docker Desktop tak auto-start + Windows Update restart sendiri | Docker Desktop mati sendiri sekali masa kerja 2026-12-11. User belum tick "Start Docker Desktop when you sign in" dan set Active hours |
+| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder/reparse masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan. Sementara ini: build dari salinan `D:\docker-build\strava` (lihat CLAUDE.md §4). Semakan 2026-12-11: `deploy/`, `vendor/`, `node_modules/` 0 placeholder |
 | Folder DB lama dalam OneDrive (`deploy/storage/database/`) | Simpan 1-2 hari lepas pindah 2026-12-06, kemudian rename `database.lama` dulu, baru padam. `deploy/docker-compose.yml.bak-sebelum-pindah-db` boleh dibuang bila stabil |
 | Backup dreeve (`deploy/backups`) | Dalam OneDrive yang sama dgn PC server — tiada salinan di cakera/NAS lain. Cloud OneDrive dikira cukup buat masa ni |
 | Logo OG image (`icon-512.png`) masih oren asal | Rendah priority, out of scope — boleh regenerate guna teknik GD blend-ratio (rujuk arkib) kalau user nak match 100% |
