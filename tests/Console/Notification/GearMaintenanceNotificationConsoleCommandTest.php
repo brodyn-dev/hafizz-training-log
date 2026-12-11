@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Console\Notification;
 
 use App\Application\AppUrl;
@@ -48,7 +50,7 @@ class GearMaintenanceNotificationConsoleCommandTest extends ConsoleCommandTestCa
         $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('1'))
-                ->withName(Name::fromString('chain-lubed'))
+                ->withName('chain-lubed')
                 ->withGearId($gear->getId())
                 ->withStartDateTime(SerializableDateTime::fromString('2025-01-01 00:00:00'))
                 ->build(),

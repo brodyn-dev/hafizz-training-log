@@ -20,6 +20,14 @@ export default class DarkModeManager {
         });
 
         document.addEventListener('dropdown:opened', () => this.syncCheckedState());
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if ((localStorage.getItem(this.storageKey) || 'light') !== 'system') {
+                return;
+            }
+
+            this.setPreference('system');
+        });
     }
 
     syncCheckedState() {

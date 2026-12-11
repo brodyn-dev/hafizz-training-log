@@ -28,12 +28,14 @@ Activity: Aktivitet
 'Aero sensor': 'Aero sensor'
 Afternoon: Eftermiddag
 All: Alla
+'All distances': 'All distances'
 'All time': 'Från start'
 'Alpine Ski': Alpint
 'Analyze with WindAhead': 'Analyze with WindAhead'
 Apr: Apr
 'Ask Mark something...': 'Fråga Mark någonting...'
 'Athlete profile': 'Athlete profile'
+Attempts: Attempts
 Aug: Aug
 Average: Average
 'Average gradient': 'Average gradient'
@@ -184,6 +186,7 @@ Fri.: Fri.
 'Front rings': 'Front rings'
 'Front shifts': 'Front shifts'
 GAP: GAP
+Gap: Gap
 Gear: Utrustning
 'Gear maintenance': 'Utrustning underhåll'
 'Gear that is retired is disabled by default.': 'Utrustning som är avställd blir inaktiverad.'
@@ -251,6 +254,7 @@ Lap: Varv
 'Last used': 'Last used'
 'Last week': 'Last week'
 'Last {numberOfDays} days': 'Senaste {numberOfDays} dagarna'
+'Latest records': 'Latest records'
 Lifetime: Lifetime
 Light: Light
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Light fatigue with good readiness. A great balance for quality training or longer efforts'
@@ -375,7 +379,6 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: Tävling
-'Racing Score': Tävlingspoäng
 'Racquet & Paddle Sports': 'Rack & Paddel Sporter'
 'Racquet Ball': Racketboll
 Rank: Rank
@@ -658,7 +661,6 @@ Yoga: Yoga
 "You weren't alone out there": "You weren't alone out there"
 'Your Dreeve badge': 'Ditt Dreeve märke'
 'Your PB badge': 'Ditt PB märke'
-'Your Zwift badge': 'Ditt Zwift märke'
 'Your badge(s)': 'Ditt/Dina märke(n)'
 Z1: Z1
 'Z1-2 (Low)': 'Z1-2 (Låg)'
@@ -673,8 +675,6 @@ Z5: Z5
 'Zone 3': 'Zone 3'
 'Zone 4': 'Zone 4'
 'Zone 5': 'Zone 5'
-'Zwift Statistics': 'Sammanställning Zwift'
-'Zwift badge': 'Zwift märke'
 'Zwift stats': 'Sammanställning Zwift'
 'Zwift world': 'Zwift world'
 activities: aktiviteter

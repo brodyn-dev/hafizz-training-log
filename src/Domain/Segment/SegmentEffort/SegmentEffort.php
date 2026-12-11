@@ -16,6 +16,7 @@ use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
 use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -29,24 +30,24 @@ final class SegmentEffort implements SupportsAITooling
     use RecordsEvents;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly SegmentEffortId $segmentEffortId,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly SegmentId $segmentId,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly ActivityId $activityId,
-        #[ORM\Column(type: 'datetime_immutable')]
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
         private readonly SerializableDateTime $startDateTime,
         private readonly string $name,
-        #[ORM\Column(type: 'float')]
+        #[ORM\Column(type: Types::FLOAT)]
         private readonly float $elapsedTimeInSeconds,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private readonly Kilometer $distance,
-        #[ORM\Column(type: 'float', nullable: true)]
+        #[ORM\Column(type: Types::FLOAT, nullable: true)]
         private readonly ?float $averageWatts,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $averageHeartRate,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $maxHeartRate,
         private readonly ?int $rank,
     ) {
@@ -68,7 +69,7 @@ final class SegmentEffort implements SupportsAITooling
             segmentId: $segment->getId(),
             activityId: $activityId,
             startDateTime: $startDateTime,
-            name: (string) $segment->getOriginalName(),
+            name: (string) $segment->getName(),
             elapsedTimeInSeconds: $elapsedTimeInSeconds,
             distance: $distance,
             averageWatts: $averageWatts,
@@ -142,6 +143,11 @@ final class SegmentEffort implements SupportsAITooling
     public function getElapsedTimeFormatted(): string
     {
         return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()));
+    }
+
+    public function getElapsedTimeGapFormatted(SegmentEffort $bestEffort): string
+    {
+        return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()) - (int) round($bestEffort->getElapsedTimeInSeconds()));
     }
 
     public function getAverageWatts(): ?float

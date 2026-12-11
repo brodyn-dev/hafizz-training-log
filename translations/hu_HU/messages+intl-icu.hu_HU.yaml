@@ -28,12 +28,14 @@ Activity: Tevékenység
 'Aero sensor': 'Aero szenzor'
 Afternoon: Délután
 All: Mind
+'All distances': 'All distances'
 'All time': Összesített
 'Alpine Ski': 'Alpesi sí'
 'Analyze with WindAhead': 'Analyze with WindAhead'
 Apr: Ápr
 'Ask Mark something...': 'Kérdezz Marktól...'
 'Athlete profile': 'Sportoló profil'
+Attempts: Attempts
 Aug: Aug
 Average: Átlag
 'Average gradient': 'Átlagos lejtés'
@@ -184,6 +186,7 @@ Fri.: Pén.
 'Front rings': 'Első lánckerekek'
 'Front shifts': 'Első váltások'
 GAP: GAP
+Gap: Gap
 Gear: Felszerelés
 'Gear maintenance': 'Felszerelés karbantartás'
 'Gear that is retired is disabled by default.': 'A visszavont felszerelés alapértelmezés szerint le van tiltva.'
@@ -251,6 +254,7 @@ Lap: Kör
 'Last used': 'Last used'
 'Last week': 'Előző hét'
 'Last {numberOfDays} days': 'Utolsó {numberOfDays} nap'
+'Latest records': 'Latest records'
 Lifetime: 'Teljes időszak'
 Light: Light
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Enyhe fáradtság jó készenléti állapottal. Kiváló egyensúly a minőségi edzéshez vagy hosszabb erőfeszítésekhez'
@@ -375,7 +379,6 @@ Previous: Előző
 Progress: Progress
 'Purchase price': Vételár
 Race: Verseny
-'Racing Score': Versenypontszám
 'Racquet & Paddle Sports': 'Ütős sportok'
 'Racquet Ball': 'Squash labda'
 Rank: Helyezés
@@ -658,7 +661,6 @@ Yoga: Jóga
 "You weren't alone out there": 'Nem voltál egyedül odakint'
 'Your Dreeve badge': 'Dreeve kitűződ'
 'Your PB badge': 'Személyes rekord kitűződ'
-'Your Zwift badge': 'Zwift kitűződ'
 'Your badge(s)': Kitűződ(ök)
 Z1: Z1
 'Z1-2 (Low)': 'Z1-2 (Alacsony)'
@@ -673,8 +675,6 @@ Z5: Z5
 'Zone 3': 'Zone 3'
 'Zone 4': 'Zone 4'
 'Zone 5': 'Zone 5'
-'Zwift Statistics': 'Zwift statisztikák'
-'Zwift badge': 'Zwift kitűző'
 'Zwift stats': 'Zwift statisztikák'
 'Zwift world': 'Zwift world'
 activities: tevékenységek

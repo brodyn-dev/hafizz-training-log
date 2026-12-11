@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Domain\Activity;
 
 use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\GuzzleException;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class ActivityOpenGraphImage
@@ -19,25 +20,30 @@ final readonly class ActivityOpenGraphImage
     public function __construct(
         private SettingsRepository $settingsRepository,
         private TranslatorInterface $translator,
-        private Client $client,
+        private HttpClientInterface $httpClient,
         private KernelProjectDir $kernelProjectDir,
     ) {
     }
 
-    public function render(Activity $activity): string
-    {
+    public function render(
+        Activity $activity,
+        OpenGraphImageTheme $theme,
+    ): string {
         $general = $this->settingsRepository->general();
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
 
         $profilePicture = null;
         if ('' !== ($profilePictureUrl = (string) $general->getProfilePictureUrl())) {
             try {
-                $profilePicture = (string) $this->client->get($profilePictureUrl, ['timeout' => 3])->getBody();
-            } catch (GuzzleException) {
+                $profilePicture = $this->httpClient->request('GET', $profilePictureUrl, ['max_duration' => 3])->getContent();
+            } catch (ExceptionInterface) {
             }
         }
 
-        $canvas = new OpenGraphImageCanvas($this->kernelProjectDir);
+        $canvas = new OpenGraphImageCanvas(
+            kernelProjectDir: $this->kernelProjectDir,
+            theme: $theme,
+        );
         $canvas->drawHeader(
             athleteName: (string) $general->getAthlete()->getName(),
             profilePicture: $profilePicture
@@ -51,14 +57,14 @@ final readonly class ActivityOpenGraphImage
             size: 24,
             y: 262,
             weight: 'Regular',
-            color: OpenGraphImageCanvas::MUTED,
+            color: $theme->mutedColor(),
         );
         $canvas->drawText(
             text: $activity->getName(),
             size: 48,
             y: 336,
             weight: 'Bold',
-            color: OpenGraphImageCanvas::DARK,
+            color: $theme->textColor(),
             maxLines: 2,
             lineHeight: 70,
         );

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Console\Strava;
 
 use App\Console\Strava\StravaViewWebhookSubscriptionConsoleCommand;
@@ -54,7 +56,7 @@ class StravaViewWebhookSubscriptionConsoleCommandTest extends ConsoleCommandTest
         );
         $command->run($this->createStub(Input::class), $output);
 
-        $this->assertStringContainsString('No webhook subscriptions found', $output);
+        $this->assertStringContainsString('No webhook subscriptions found', (string) $output);
     }
 
     #[\Override]

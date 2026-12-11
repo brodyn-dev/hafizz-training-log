@@ -49,6 +49,7 @@ final readonly class FindBestEffortsQueryHandler implements QueryHandler
                 INNER JOIN Activity ON ActivityBestEffort.activityId = Activity.activityId
                 WHERE ActivityBestEffort.sportType IN (:sportTypes)
                 AND (:distanceInMeter IS NULL OR ActivityBestEffort.distanceInMeter = :distanceInMeter)
+                AND (:workoutType IS NULL OR Activity.workoutType = :workoutType)
                 AND NOT EXISTS (SELECT 1 FROM json_each(Activity.excludedFrom) WHERE json_each.value = :excludedFrom)
                 ORDER BY ActivityBestEffort.timeInSeconds ASC,
                          Activity.startDateTime ASC,
@@ -57,6 +58,7 @@ final readonly class FindBestEffortsQueryHandler implements QueryHandler
             [
                 'sportTypes' => $sportTypes->toValues(),
                 'distanceInMeter' => $distanceInMeter,
+                'workoutType' => $query->getWorkoutType()?->value,
                 'excludedFrom' => ActivityExclusion::BEST_EFFORTS->value,
             ],
             [
@@ -65,24 +67,17 @@ final readonly class FindBestEffortsQueryHandler implements QueryHandler
         )->fetchAllAssociative();
 
         $bestEfforts = ActivityBestEfforts::empty();
-        $startDateTimePerActivity = [];
 
         foreach ($results as $result) {
-            $activityId = ActivityId::fromString((string) $result['activityId']);
-
             $bestEfforts->add(ActivityBestEffort::fromState(
-                activityId: $activityId,
+                activityId: ActivityId::fromString((string) $result['activityId']),
                 distanceInMeter: Meter::from((float) $result['distanceInMeter']),
                 sportType: SportType::from((string) $result['sportType']),
                 timeInSeconds: (int) $result['timeInSeconds'],
+                startDateTime: SerializableDateTime::fromString((string) $result['startDateTime']),
             ));
-
-            $startDateTimePerActivity[(string) $activityId] = SerializableDateTime::fromString((string) $result['startDateTime']);
         }
 
-        return new FindBestEffortsResponse(
-            bestEfforts: $bestEfforts,
-            startDateTimePerActivity: $startDateTimePerActivity,
-        );
+        return new FindBestEffortsResponse($bestEfforts);
     }
 }

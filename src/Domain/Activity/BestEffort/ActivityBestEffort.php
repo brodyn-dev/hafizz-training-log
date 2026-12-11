@@ -8,7 +8,12 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
 use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
+use App\Infrastructure\Measurement\Velocity\SecPerKm;
+use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -18,14 +23,15 @@ final readonly class ActivityBestEffort
     use ProvideTimeFormats;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'integer')]
+        #[ORM\Id, ORM\Column(type: Types::INTEGER)]
         private Meter $distanceInMeter,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private SportType $sportType,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $timeInSeconds,
+        private SerializableDateTime $startDateTime,
     ) {
     }
 
@@ -34,12 +40,14 @@ final readonly class ActivityBestEffort
         Meter $distanceInMeter,
         SportType $sportType,
         int $timeInSeconds,
+        SerializableDateTime $startDateTime,
     ): self {
         return new self(
             activityId: $activityId,
             distanceInMeter: $distanceInMeter,
             sportType: $sportType,
-            timeInSeconds: $timeInSeconds
+            timeInSeconds: $timeInSeconds,
+            startDateTime: $startDateTime,
         );
     }
 
@@ -48,12 +56,14 @@ final readonly class ActivityBestEffort
         Meter $distanceInMeter,
         SportType $sportType,
         int $timeInSeconds,
+        SerializableDateTime $startDateTime,
     ): self {
         return new self(
             activityId: $activityId,
             distanceInMeter: $distanceInMeter,
             sportType: $sportType,
-            timeInSeconds: $timeInSeconds
+            timeInSeconds: $timeInSeconds,
+            startDateTime: $startDateTime,
         );
     }
 
@@ -77,9 +87,24 @@ final readonly class ActivityBestEffort
         return $this->timeInSeconds;
     }
 
+    public function getStartDateTime(): SerializableDateTime
+    {
+        return $this->startDateTime;
+    }
+
     public function getFormattedTime(): string
     {
         return $this->formatDurationAsPaddedClock($this->getTimeInSeconds());
+    }
+
+    public function getAverageVelocity(): Velocity
+    {
+        $velocity = MetersPerSecond::from($this->getDistanceInMeter()->toFloat() / $this->getTimeInSeconds());
+        if ($this->getSportType()->getVelocityDisplayPreference() instanceof SecPerKm) {
+            return $velocity->toSecPerKm();
+        }
+
+        return $this->getSportType()->toDisplaySpeed($velocity->toKmPerHour());
     }
 
     public function getBestEffortDistance(): ?ConvertableToMeter

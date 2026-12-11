@@ -28,12 +28,14 @@ Activity: 活动
 'Aero sensor': 'Aero sensor'
 Afternoon: 下午
 All: All
+'All distances': 'All distances'
 'All time': 所有时间
 'Alpine Ski': 高山滑雪
 'Analyze with WindAhead': 'Analyze with WindAhead'
 Apr: 四月
 'Ask Mark something...': 问问Mark...
 'Athlete profile': 'Athlete profile'
+Attempts: Attempts
 Aug: 八月
 Average: Average
 'Average gradient': 'Average gradient'
@@ -184,6 +186,7 @@ Fri.: Fri.
 'Front rings': 'Front rings'
 'Front shifts': 'Front shifts'
 GAP: GAP
+Gap: Gap
 Gear: 装备
 'Gear maintenance': 装备维护
 'Gear that is retired is disabled by default.': 退役的装备默认禁用。
@@ -251,6 +254,7 @@ Lap: 圈
 'Last used': 'Last used'
 'Last week': 'Last week'
 'Last {numberOfDays} days': '最近{numberOfDays}天'
+'Latest records': 'Latest records'
 Lifetime: Lifetime
 Light: Light
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Light fatigue with good readiness. A great balance for quality training or longer efforts'
@@ -375,7 +379,6 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: 比赛
-'Racing Score': 赛车成绩
 'Racquet & Paddle Sports': 球拍和桨类运动
 'Racquet Ball': 壁球
 Rank: Rank
@@ -658,7 +661,6 @@ Yoga: 瑜伽
 "You weren't alone out there": "You weren't alone out there"
 'Your Dreeve badge': Dreeve徽章
 'Your PB badge': PB徽章
-'Your Zwift badge': Zwift徽章
 'Your badge(s)': 徽章
 Z1: Z1
 'Z1-2 (Low)': Z1-2（低）
@@ -673,8 +675,6 @@ Z5: Z5
 'Zone 3': 'Zone 3'
 'Zone 4': 'Zone 4'
 'Zone 5': 'Zone 5'
-'Zwift Statistics': Zwift统计
-'Zwift badge': Zwift徽章
 'Zwift stats': Zwift统计
 'Zwift world': 'Zwift world'
 activities: 活动

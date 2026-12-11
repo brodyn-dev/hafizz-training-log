@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Infrastructure\Twig;
 
 use App\Domain\Activity\ActivityIdRepository;
@@ -23,8 +25,7 @@ class NavigationTwigExtensionTest extends TestCase
         array $rules,
         bool $expected,
     ): void {
-        $requestStack = new RequestStack();
-        $requestStack->push(Request::create($currentPath));
+        $requestStack = new RequestStack([Request::create($currentPath)]);
 
         self::assertSame(
             $expected,

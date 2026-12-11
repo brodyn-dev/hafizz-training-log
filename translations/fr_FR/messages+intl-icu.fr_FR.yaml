@@ -28,12 +28,14 @@ Activity: Activité
 'Aero sensor': 'Capteur aero'
 Afternoon: Après-midi
 All: Tous
+'All distances': 'All distances'
 'All time': 'Depuis toujours'
 'Alpine Ski': 'Ski alpin'
 'Analyze with WindAhead': 'Analyser avec WindAhead'
 Apr: Avr
 'Ask Mark something...': 'Demandez quelque chose à Mark...'
 'Athlete profile': "Profil de l'athlète"
+Attempts: Attempts
 Aug: Aoû
 Average: Moyen
 'Average gradient': 'Pente moyenne'
@@ -184,6 +186,7 @@ Fri.: Ven.
 'Front rings': Plateaux
 'Front shifts': 'Changements de plateau'
 GAP: GAP
+Gap: Gap
 Gear: Matériel
 'Gear maintenance': 'Maintenance du matériel'
 'Gear that is retired is disabled by default.': 'Le matériel retiré est désactivé par défaut.'
@@ -251,6 +254,7 @@ Lap: Tour
 'Last used': 'Last used'
 'Last week': 'Semaine dernière'
 'Last {numberOfDays} days': 'Derniers {numberOfDays} jours'
+'Latest records': 'Latest records'
 Lifetime: 'Depuis toujours'
 Light: Light
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Fatigue légère avec une bonne préparation. Un super équilibre pour un entraînement de qualité ou des efforts plus longs'
@@ -375,7 +379,6 @@ Previous: Précédent
 Progress: Progress
 'Purchase price': "Prix d'achat"
 Race: Course
-'Racing Score': 'Score de course'
 'Racquet & Paddle Sports': 'Sports de raquette et paddle'
 'Racquet Ball': Racquetball
 Rank: Rang
@@ -658,7 +661,6 @@ Yoga: Yoga
 "You weren't alone out there": "Vous n'étiez pas seul"
 'Your Dreeve badge': 'Votre badge Dreeve'
 'Your PB badge': 'Votre badge PB'
-'Your Zwift badge': 'Votre badge Zwift'
 'Your badge(s)': 'Vos badge(s)'
 Z1: Z1
 'Z1-2 (Low)': 'Z1-2 (Bas)'
@@ -673,8 +675,6 @@ Z5: Z5
 'Zone 3': 'Zone 3'
 'Zone 4': 'Zone 4'
 'Zone 5': 'Zone 5'
-'Zwift Statistics': 'Statistiques Zwift'
-'Zwift badge': 'Badge Zwift'
 'Zwift stats': 'Statistiques Zwift'
 'Zwift world': 'Zwift world'
 activities: activités

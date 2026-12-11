@@ -72,6 +72,7 @@ Admin: Admin
 'App subtitle': "Sous-titre de l'application"
 'App update available notification': 'Notification de mise à jour disponible'
 Appearance: Apparance
+'Application errors': 'Application errors'
 Applied: Appliqué
 Apply: Appliquer
 'Apply to existing activities': 'Appliquer aux activités existantes'
@@ -103,6 +104,7 @@ Birthday: Anniversaire
 'Bundle your activities into trips and events.': 'Bundle your activities into trips and events.'
 'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.': 'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.'
 'CA certificate': 'CA certificate'
+'CLI output': 'CLI output'
 'Calculate energy (kJ)': "Calculer l'energie (kJ)"
 Cancel: Annuler
 'Challenge name': 'Nom du challenge'
@@ -146,6 +148,7 @@ Configured: Configuré
 'Cron expression': 'Expression Cron'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Expression Cron définissant comment l'action doit s'executer, par exemple '0 14 * * *' s'execute chaque jour a 14h00. Se reporter à crontab.guru pour de l'aide."
 Custom: Custom
+Daemon: Daemon
 'Dashboard layout': 'Disposition du tableau de bord'
 'Date & time': 'Date & time'
 'Date range': 'Date range'
@@ -175,6 +178,7 @@ Distance: Distance
 'Do not download activity photos': 'Ne pas télécharger les photos des activités'
 Done: Fait
 'Download backup': 'Download backup'
+'Download log file': 'Download log file'
 'Download original file': 'Télécharger le fichier original'
 'Drag the start and end markers along the route to select the segment.': 'Drag the start and end markers along the route to select the segment.'
 'Drag to reorder': 'Glisser pour réorganiser'
@@ -300,6 +304,7 @@ Locale: Langue
 'Location set': 'Location set'
 Log: Journal
 'Log maintenance': 'Enregistrer une maintenance'
+Logs: Logs
 'Long date format': 'Long date format'
 Longitude: Longitude
 'MCP access': 'MCP access'
@@ -346,6 +351,7 @@ Monday: Lundi
 'No files imported yet.': 'Aucun fichier importé pour le moment.'
 'No gears added yet.': 'Aucun matériel ajouté pour le moment.'
 'No location': 'No location'
+'No logs yet.': 'No logs yet.'
 'No maintenance logs yet.': 'Aucune entrée de maintenance pour le moment.'
 'No recording devices yet.': "Aucun appareil d'enregistrement pour le moment."
 'No rule applies': "Aucune règle ne s'applique"
@@ -371,6 +377,7 @@ Notifications: Notifications
 'Number of widgets of this type you already have configured.': 'Nombre de widgets de ce type déjà configurés.'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Afficher uniquement les activités avec une carte'
+'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
 "Oops, looks like you've wandered off the map! 🗺️": 'Oups, on dirait que vous êtes sorti de la carte ! 🗺️'
 Operator: Operateur
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'YAML optionnel pour des zones spécifiques à une plage de dates ou à un type de sport. Laissez vide sauf si vous savez en avoir besoin.'
@@ -379,8 +386,6 @@ Operator: Operateur
 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': "Sous-titre optionnel à afficher dans la barre de navigation. Utile pour distinguer plusieurs instances de l'application. Laissez vide pour désactiver."
 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': "Optionnel. Aucune activité enregistrée avant cette date ne sera importée. Laissez vide pour désactiver. ⚠️ Modifier cette valeur après l'import d'activités supprimera les activités enregistrées avant cette date."
 'Optional. Leave empty to always apply this goal.': 'Optionnel. Laissez vide pour toujours appliquer cet objectif.'
-'Optional. Your current Zwift level (1 or higher). Leave empty to hide the Zwift badge.': 'Optionnel. Votre niveau Zwift actuel (1 ou plus). Laissez vide pour masquer le badge Zwift.'
-'Optional. Your current Zwift racing score (between 0 and 1000).': 'Optionnel. Votre racing score Zwift actuel (entre 0 et 1000).'
 'PHP date format documentation': 'PHP date format documentation'
 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.'
 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'Format de date PHP pour les dates normales, par ex. d-m-Y donne 01-01-2025.'
@@ -529,6 +534,7 @@ Source: Source
 'Strava client secret': 'Secret client Strava'
 'Strava import': 'Import Strava'
 'Strava refresh token': "Jeton d'actualisation Strava"
+'Strava webhooks': 'Strava webhooks'
 Subtitle: Sous-titre
 Success: Succès
 'Suggest with AI': 'Suggest with AI'
@@ -663,10 +669,6 @@ Weigh-ins: Weigh-ins
 'Your measured resting heart rate, applied from the given date onwards.': 'Votre fréquence cardiaque au repos mesurée, appliquée à partir de la date indiquée.'
 Zone: Zone
 'Zoom level': 'Niveau de zoom'
-Zwift: Zwift
-'Zwift level': 'Niveau Zwift'
-'Zwift profile': 'Zwift profile'
-'Zwift racing score': 'Racing score Zwift'
 'active days': 'jours actifs'
 after: après
 'at least': 'au moins'

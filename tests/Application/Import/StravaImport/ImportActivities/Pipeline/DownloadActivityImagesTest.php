@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Application\Import\StravaImport\ImportActivities\Pipeline;
 
 use App\Application\Import\StravaImport\ImportActivities\Pipeline\ActivityImportContext;
@@ -14,6 +16,7 @@ use App\Domain\Media\MediaItemStorage;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -22,8 +25,6 @@ use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
 use App\Tests\Domain\Strava\SpyStrava;
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Psr7\Request;
 use League\Flysystem\FilesystemOperator;
 
 class DownloadActivityImagesTest extends ContainerTestCase
@@ -161,7 +162,7 @@ class DownloadActivityImagesTest extends ContainerTestCase
         $mediaItemRepository
             ->expects($this->once())
             ->method('update')
-            ->willThrowException(new RequestException('The error', new Request('GET', 'uri')));
+            ->willThrowException(new StravaApiRequestFailed(message: 'The error', statusCode: null, previous: null));
 
         $downloadActivityImages = new DownloadActivityImages(
             strava: $this->strava,

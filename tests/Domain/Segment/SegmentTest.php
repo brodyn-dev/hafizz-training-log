@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Segment;
 
 use App\Domain\Activity\SportType\SportType;
@@ -59,10 +61,10 @@ class SegmentTest extends TestCase
             ->withName(Name::fromString('New name'))
             ->withIsFavourite(true);
 
-        $this->assertEquals(Name::fromString('New name'), $updatedSegment->getOriginalName());
+        $this->assertEquals(Name::fromString('New name'), $updatedSegment->getName());
         $this->assertTrue($updatedSegment->isFavourite());
         $this->assertEquals([new SegmentWasUpdated(SegmentId::fromUnprefixed('1'))], $updatedSegment->getRecordedEvents());
-        $this->assertEquals(Name::fromString('Old name'), $segment->getOriginalName());
+        $this->assertEquals(Name::fromString('Old name'), $segment->getName());
         $this->assertEmpty($segment->getRecordedEvents());
     }
 
