@@ -11,10 +11,10 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (rebuild image 2026-12-05).
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, clean, up to date dgn origin (kecuali kemasan akhir sesi 2026-12-05 yang di-commit selepas ini).
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
-- **⚠️ Untuk PC kerja (bukan server):** `git pull` dulu. **Jangan** jalankan `docker compose up` dalam `deploy/` di PC lain — mount DB `D:/docker-data/dreeve/database` hanya wujud di PC server; di PC lain ia cipta DB kosong baru atau gagal. Edit kod/nota boleh di mana-mana, tapi rebuild image + `compose up` dibuat di PC server sahaja. Jangan sentuh folder `deploy/storage/database/` (salinan lama beku).
-- **PC ni = server Docker khas** (kerja user dibuat di PC lain): sleep/hibernate (plug in) dimatikan, `.wslconfig` 3GB/2 CPU, bateri mati (kekal plug AC — kuasa putus = PC terus padam). Docker Desktop "start on sign in" + Active hours Windows Update belum dibuat user.
+- **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
+- **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop **tak auto-start** — user belum tick "Start Docker Desktop when you sign in" dan set Active hours. Sehingga siap, lepas restart kena buka Docker Desktop manual.
 - **Data Strava:** 1038/1038 aktiviti synced.
-- **Versi Dreeve semasa:** **v5.9.4** — merge dikomit lokal 2026-12-11 (commit `bb82e8fbc`), **belum push, belum rebuild image/recreate container** (menunggu PC server). Container yang jalan masih v5.9.3. Lihat Log Round.
+- **Versi Dreeve semasa:** **v5.9.4** — merge dikomit lokal 2026-12-11 (commit `bb82e8fbc`), **dah push; belum rebuild image** — container masih image v5.9.3. Lihat Log Round.
 
 ## Keputusan tetap
 
@@ -45,6 +45,14 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-11 — Server berpindah ke Desk-Hafizz + sync Strava + DB keluar OneDrive
+
+Laptop lama panas → PC ni jadi server. Sync Strava dijalankan di sini (1038→**1040** aktiviti, terbaru 2026-12-06). Import pertama terputus kerana **Windows Update restart**; DB selamat (integrity `ok`), import diulang berjaya. Docker Desktop dihidupkan manual.
+
+**DB dipindah:** `deploy/storage/database` (OneDrive) → `D:/docker-data/dreeve/database`. Henti app+daemon → salin 3 fail → SHA256 sama → `docker compose up -d` (recreate). Disahkan kedua-dua container mount path baru, `integrity_check` ok, 1040 aktiviti, `localhost:8080` = 200. Folder lama `deploy/storage/database` kekal sebagai backup beku (rename `database.lama` dulu lepas 1-2 hari, baru padam).
+
+**Belum:** matikan stack di laptop lama; tick Docker auto-start + Active hours; rebuild image v5.9.4 (cold build ~40 min); polisi Cloudflare Access.
 
 ## 2026-12-11 — Merge upstream v5.9.4 (kod sahaja, belum deploy)
 
