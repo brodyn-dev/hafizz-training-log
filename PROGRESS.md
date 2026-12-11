@@ -14,7 +14,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop **tak auto-start** — user belum tick "Start Docker Desktop when you sign in" dan set Active hours. Sehingga siap, lepas restart kena buka Docker Desktop manual.
 - **Data Strava:** 1038/1038 aktiviti synced.
-- **Versi Dreeve semasa:** **v5.9.4** — merge dikomit lokal 2026-12-11 (commit `bb82e8fbc`), **dah push; belum rebuild image** — container masih image v5.9.3. Lihat Log Round.
+- **Versi Dreeve semasa:** **v5.9.4** — merge 2026-12-11, image dibina semula dan container dah recreate di PC server (Desk-Hafizz). Lihat Log Round.
 
 ## Keputusan tetap
 
@@ -45,6 +45,18 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-11 — Rebuild & deploy v5.9.4 (3 pelajaran)
+
+Image `dreeve-custom:local` dibina semula, `app`+`daemon` recreate, migrasi `Version20261209161831` jalan, `/dashboard` 200, OG image light + `?theme=dark` disahkan visual (bar Moss). Rollback: `dreeve-custom:v5.9.3-backup`.
+
+**1. Merge bersih ≠ kod selamat.** Kod custom bergantung pada API yang upstream ubah: Guzzle dibuang dari `composer.lock` (`DashboardOpenGraphImage` guna `GuzzleHttp\Client` → ganti `HttpClientInterface`); `OpenGraphImageCanvas` kini perlukan `theme` & konstanta `MUTED`/`DARK` dibuang (guna `$theme->mutedColor()/textColor()`); `CachePolicy::maxAge()` kini terima `Duration`, bukan int. **Checklist merge: selepas merge, `grep` kelas custom (`DashboardOpenGraphImage`, `DashboardOgImageRequestHandler`) terhadap API upstream sebelum build.**
+
+**2. Composer di Docker:** `docker run --rm -v "$PWD:/app" composer:2 install --no-dev --no-scripts --optimize-autoloader --ignore-platform-req=php --ignore-platform-req=ext-{bcmath,gd,intl,zstd}` (image composer cuma PHP 8.5, projek perlu 8.6 — `--ignore-platform-req=php` wajib; `--no-scripts` sebab `cache:clear` gagal di PHP 8.5).
+
+**3. Build dari salinan LUAR OneDrive.** `docker build` terus dari folder OneDrive gagal (`invalid file request vendor/...`): fail yang baru ditulis composer kena atribut reparse-point OneDrive (`0x400`), ~7,400 fail dalam `vendor/`. Penyelesaian: `robocopy` ke `D:\docker-build\strava` lalu build dari situ. **Jangan guna `/XD docs tests build`** (nama sahaja) — ia buang folder sama nama dalam `vendor/` dan autoload rosak (`include(): Failed to open stream`); guna **path penuh root** sahaja. Cold build tak ambil 40 min kali ini (layer base masih ada).
+
+**Belum:** matikan stack laptop lama; Docker auto-start + Active hours (Docker Desktop sempat mati sendiri sekali masa kerja); purge Cloudflare kalau asset nampak lama; polisi Cloudflare Access.
 
 ## 2026-12-11 — Server berpindah ke Desk-Hafizz + sync Strava + DB keluar OneDrive
 
