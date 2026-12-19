@@ -7,14 +7,14 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ## Status semasa
 
 - **App:** Dreeve (fork Strava dashboard single-user), tema **Moss**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
-- **Domain production:** `metrain.brodynhq.com` (via Cloudflare Tunnel `dreeve-trainlog`) — tunnel connect, tapi masih **302 ke Cloudflare Access login** (disemak 2026-12-11; `/dashboard` dan `/dashboard/og-image.png`) — lihat Isu terbuka.
-- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` app + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200 (image v5.9.4 dibina 2026-12-11).
-- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (disemak akhir sesi 2026-12-11).
+- **Domain production:** `metrain.brodynhq.com` (Cloudflare Tunnel `dreeve-trainlog`) — dilindungi **Cloudflare Access** (302 ke login). **Keputusan user 2026-12-19: kekal peribadi** (sebab Strava API Agreement) — jangan buka.
+- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200, **v5.9.6** (image dibina 2026-12-19).
+- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-19). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
 - **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop hanya start **selepas log masuk** (`AutoStart: true` + entri Startup sudah ada, disahkan 2026-12-19). PC reboot 2026-12-18 04:09 tapi container baru hidup 2026-12-19 ~16:17 → backup 03:00 pada 12-18 & 12-19 terlepas. Active hours belum diset (perlu admin).
 - **Data Strava:** 1042 aktiviti (sync 2026-12-19, terbaru 2026-12-18).
-- **Audit 2026-12-19:** email git local ditukar ke noreply; PROGRESS.md dikecilkan (log lama → arkib); `NOTICE.md` + `.claude/` dalam `.gitignore`. Baki audit: lihat Isu terbuka (email lama dalam 51 commit, backup luar PC, upstream +87 commit).
+- **Backup:** nightly 03:00 dalam `deploy/backups` (OneDrive) + tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00) salin ke `E:\Backups\dreeve` (cakera fizikal lain). Restore diuji 2026-12-19. Windows 10: PC **sudah didaftar ESU** hingga 2027-10-12.
 - **Versi Dreeve semasa:** **v5.9.6** — merge + deploy 2026-12-19 (image dibina dari `D:\docker-build\strava`, rollback: `dreeve-custom:v5.9.4-backup`). Lihat Log Round.
 
 ## Keputusan tetap
@@ -35,24 +35,28 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 | Isu | Status |
 |---|---|
-| ~~Email peribadi dalam 51 commit awam~~ — **selesai 2026-12-19** | Sejarah ditulis semula (filter-branch, 5204 commit, tree sama persis, 0 email lama), `push --force-with-lease`. Sandaran penuh pra-rewrite: `E:\Backups\strava-repo-before-rewrite-20261219.bundle` (**mengandungi email lama** — padam bila yakin). Klon sementara `D:\git-rewrite-tmp` boleh dipadam. Hash commit lama masih boleh dicapai di GitHub melalui SHA/cache sehingga GC; fork orang lain tak berubah. Nama penuh dalam commit tak diubah |
+| ~~Email peribadi dalam 51 commit awam~~ — **selesai 2026-12-19** | Sejarah ditulis semula + `push --force-with-lease`; bundle sandaran dipadam. **Tinggal:** padam klon sementara `D:\git-rewrite-tmp` (masih ada email lama; user padam sendiri — sistem menyekat padam oleh Claude). Hash commit lama mungkin masih boleh dicapai di GitHub melalui SHA sehingga GC. Nama penuh dalam commit tak diubah |
 | Backup: restore **sudah diuji** (2026-12-19) | Restore `dreeve-2026-12-19-165845` dalam container sekali pakai: integrity ok, 1042 aktiviti, terbaru 12-18. Salinan satu kali di `E:\Backups\dreeve` (cakera fizikal berbeza, hash sama). **Automatik:** tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00, `StartWhenAvailable`, robocopy tanpa padam) salin backup baru ke `E:\Backups\dreeve`; log `E:\Backups\dreeve-copy.log`. Exit code 1 = berjaya salin (normal). Tiada retention di E: — bersihkan manual bila perlu. Masih satu PC; salinan luar PC = OneDrive sahaja |
 | **Strava API Agreement (Nov 2024): data aktiviti tak boleh dipapar kepada pengguna lain** | **Keputusan user 2026-12-19: dashboard kekal PERIBADI** (Cloudflare Access). Jangan buka polisi / bypass `/dashboard/og-image.png` tanpa semak semula perjanjian Strava. Sumber: support.strava.com "API Agreement Update: How Data Appears on 3rd Party Apps" |
 | AGPL §13: fork diubah + pengguna jauh guna → mesti tawar source kepada pengguna dari server | Repo awam sudah ada; **belum disahkan** ada pautan source dalam UI app |
-| ~~Upstream ketinggalan 87 commit~~ — **selesai 2026-12-19** (v5.9.6) | Image lama `dreeve-custom:v5.9.3-backup` boleh dibuang dengan `docker rmi` bila v5.9.6 stabil (jangan `prune`) |
 | Hosting 24/7 (Oracle Cloud Always Free) | **Ditangguh** — 2x signup gagal + 2 kad kena verification hold. Jangan push topik ni melainkan user bawa balik sendiri |
-| `metrain.brodynhq.com` redirect ke Cloudflare Access login (2026-12-05, disahkan semula 2026-12-11) | Keputusan user: dashboard untuk kongsi atau peribadi? Kalau kongsi → buka polisi (atau bypass path `/dashboard/og-image.png` sahaja supaya preview link jalan). Kalau peribadi → biar, OG image tak berguna. Tetapan di Cloudflare Zero Trust, bukan kod |
 | Laptop lama masih (mungkin) sambung ke tunnel sama | Pelawat boleh kena DB lama (setakat 2026-12-06, v5.9.3). Pilihan: `docker compose down` di laptop lama, atau roll token tunnel di Cloudflare lalu kemas kini `deploy/.env` di PC ni. User malas buka laptop lama — belum buat |
 | Selepas reboot, app mati sehingga user log masuk; Windows 10 EOL | Auto-start Docker ON tapi perlu sesi log masuk. **Polisi WU diset 2026-12-19** (HKLM\...\WindowsUpdate\AU: `AUOptions=4`, `NoAutoRebootWithLoggedOnUsers=1`) — MS Learn label polisi ini *legacy*; **kesan belum disahkan**, semak selepas kitaran update seterusnya. Active hours tak dipakai (max 18 jam, tak berkesan bersama polisi ni). **Windows 11:** perkakasan nampak layak (Ryzen 5 3600, UEFI+GPT, TPM 2.0 ready, Secure Boot ON, RAM 16 GB); percubaan upgrade 2026-08-20 (Windows Installation Assistant) gagal selepas reboot dan di-rollback: **0xC1900101 / bugcheck 0x1000007E, pemacu `amdkmdag.sys` (AMD Radeon RX 5700)** — log: `C:\$WINDOWS.~BT\Sources\Rollback\setupact.log`. Pemacu GPU kini 32.0.21045.29003 (17-11-2026, lebih baru dari masa percubaan) — mungkin dah selesai tapi belum dicuba semula. Kalau gagal lagi: clean install pemacu AMD (DDU) dan SetupDiag. Tak perlu gopoh — ESU cukup hingga 2027-10-12; buat dalam tetingkap penyelenggaraan selepas backup. **ESU Windows 10: PC ini SUDAH didaftar** (disahkan screenshot Settings 2026-12-19: "Your PC is enrolled to get Extended Security Updates"), sah hingga 2027-10-12. Active hours semasa 10:00–02:00 (reboot 12-18 04:09 jatuh di luar tetingkap itu). Auto-login belum diputuskan |
-| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder/reparse masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan. Sementara ini: build dari salinan `D:\docker-build\strava` (lihat CLAUDE.md §4). Semakan 2026-12-11: `deploy/`, `vendor/`, `node_modules/` 0 placeholder |
-| Folder DB lama dalam OneDrive (`deploy/storage/database/`) | Simpan 1-2 hari lepas pindah 2026-12-06, kemudian rename `database.lama` dulu, baru padam. `deploy/docker-compose.yml.bak-sebelum-pindah-db` boleh dibuang bila stabil |
-| Backup dreeve (`deploy/backups`) | Dalam OneDrive yang sama dgn PC server — tiada salinan di cakera/NAS lain. Cloud OneDrive dikira cukup buat masa ni |
-| Logo OG image (`icon-512.png`) masih oren asal | Rendah priority, out of scope — boleh regenerate guna teknik GD blend-ratio (rujuk arkib) kalau user nak match 100% |
+| Projek dalam OneDrive (Files On-Demand) | Risiko fail placeholder/reparse masa `docker build`; cadangan pindah ke `C:\dev\Strava` — belum diputuskan. Sementara ini: build dari salinan `D:\docker-build\strava` (CLAUDE.md §4). Semakan 2026-12-19: 0 placeholder |
+| Folder DB lama dalam OneDrive (`deploy/storage/database/`, snapshot 2026-12-11) | Rename `database.lama` dulu, baru padam (risiko salah guna makin tinggi bila makin lapuk) |
 | Base image Docker (`golang:1.27-alpine`, `frankenphp`) tak dicache lokal | Punca: `docker builder prune` (25-11-2026) rupanya buang base image layer, bukan build cache je — rebuild akan datang (terutama lepas merge upstream yang bump versi base image) jadi **cold build** (~40 min, bukan ~10-20 min biasa). Accept as tradeoff, tak perlu fix |
 
 ---
 
 ## Log Round
+
+## 2026-12-19 — Audit penuh + pengerasan (sesi panjang)
+
+Audit (git, Docker, disk, keselamatan, token, struktur) → pembetulan: email git local → noreply & sejarah ditulis semula (51 commit); PROGRESS.md 27→12 KB (log lama ke arkib); `NOTICE.md` + `.claude/` dalam `.gitignore`; backup baru + **restore diuji** (container sekali pakai: integrity ok, 1042 aktiviti) + tugas jadual salin ke `E:`; polisi Windows Update diset (UAC; kesan belum disahkan); punca upgrade Windows 11 gagal = `amdkmdag.sys` (0xC1900101, 2026-08-20); ESU disahkan aktif; merge upstream v5.9.6 + deploy (entri di bawah).
+
+**Keputusan:** dashboard kekal peribadi (Strava API Agreement Nov 2024 larang papar data kepada pengguna lain). Peraturan kerja: bila user kata "profesional bertauliah" → rujuk internet (memory).
+
+**Belum:** padam `D:\git-rewrite-tmp` (user); semak Windows Update selepas kitaran seterusnya; AGPL §13 (pautan source dalam UI) belum disahkan; upgrade Windows 11 belum dicuba semula (pemacu AMD kini lebih baru).
 
 ## 2026-12-19 — Merge upstream v5.9.6 + deploy (3 pelajaran)
 
