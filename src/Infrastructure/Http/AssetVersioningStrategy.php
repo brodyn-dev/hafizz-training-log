@@ -22,7 +22,15 @@ final readonly class AssetVersioningStrategy implements VersionStrategyInterface
     public function getVersion(string $path): string
     {
         if (!$this->devMode->isEnabled()) {
-            return AppVersion::getSemanticVersion();
+            // Custom: append a short content hash so a rebuilt CSS/JS file gets a new URL.
+            // Without it the URL only changes per release and browsers/CDN keep the old
+            // file for a year (assets are served as immutable).
+            $file = \dirname(__DIR__, 3).'/public/'.ltrim($path, '/');
+            $hash = is_file($file) ? md5_file($file) : false;
+
+            return false === $hash
+                ? AppVersion::getSemanticVersion()
+                : AppVersion::getSemanticVersion().'-'.substr($hash, 0, 8);
         }
 
         return $this->uuidFactory->random();
