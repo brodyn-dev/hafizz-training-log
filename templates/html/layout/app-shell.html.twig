@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="js-dist-url" content="{{ relativeUrl('js/dist/') }}">
     <meta name="js-dist-version" content="{{ assetVersion() }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ relativeUrl('assets/images/manifest/icon-apple-180.maskable.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ relativeUrl(asset('assets/images/manifest/icon-apple-180.maskable.png')) }}">
     <link href="{{ relativeUrl('manifest.json') }}" rel="manifest" crossorigin="use-credentials">
-    <link rel="icon" type="image/x-icon" href="{{ relativeUrl('assets/images/logo.svg') }}">
+    <link rel="icon" type="image/x-icon" href="{{ relativeUrl(asset('assets/images/logo.svg')) }}">
     <script>
         const themePreference = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', themePreference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : themePreference);

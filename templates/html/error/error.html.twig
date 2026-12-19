@@ -6,7 +6,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width">
         <meta name="theme-color" content="#F26822">
-        <link rel="icon" type="image/x-icon" href="{{ relativeUrl('assets/images/logo.svg') }}">
+        <link rel="icon" type="image/x-icon" href="{{ relativeUrl(asset('assets/images/logo.svg')) }}">
         <script>
             const themePreference = localStorage.getItem('theme') || 'system';
             document.documentElement.setAttribute('data-theme', themePreference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : themePreference);

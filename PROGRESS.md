@@ -50,6 +50,12 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Log Round
 
+## 2026-12-19 — Logo/favicon masih hijau: versi URL logo
+
+**Punca:** `assets/images/logo.svg` (header + favicon tab/bookmark) dan `icon-apple-180` dirujuk tanpa `asset()`, jadi tiada versi dan di-cache browser (`max-age=86400`) + cache favicon browser sendiri. **Fix:** 13 template guna `relativeUrl(asset('assets/images/logo.svg'))` (juga apple-touch) → `?v5.9.6-<hash>`. Diuji di 8081, deploy (backup baru, rollback `dreeve-custom:v5.9.6-hashcss-backup`). **Had:** ikon bookmark/favicon disimpan dalam pangkalan favicon browser dan boleh lambat kemas kini; manifest PWA (`icon-*.png`) tak berversi — perlu pasang semula PWA.
+
+---
+
 ## 2026-12-19 — Cache-busting aset (hash kandungan) + deploy
 
 **Punca warna separuh selepas deploy RULED:** URL aset `?v5.9.6` tak berubah dan dihidang `Cache-Control: max-age=31536000, immutable`, jadi browser/Cloudflare kekal dgn CSS/JS lama. **Fix:** `AssetVersioningStrategy::getVersion()` (fail upstream, ubahan kecil kita) kini tambah 8 aksara `md5_file` kandungan fail dalam mod bukan-dev: `?v5.9.6-80394b44`. Fail tak wujud = jatuh ke versi semantik (ujian sedia ada guna `/test/file`, tak terjejas; ujian PHPUnit **tidak dijalankan** — vendor dev tiada dlm image). Diuji di container 8081 (hash sepadan `md5sum`), lalu deploy (backup `dreeve-2026-12-19-193943`, rollback `dreeve-custom:v5.9.6-ruled-backup`). **Merge upstream:** semak semula fail ni (ubahan custom).  Purge Cloudflare sekali masih disyorkan untuk HTML cache lama, tapi deploy akan datang tak perlu.
