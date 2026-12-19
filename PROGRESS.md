@@ -15,7 +15,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop hanya start **selepas log masuk** (`AutoStart: true` + entri Startup sudah ada, disahkan 2026-12-19). PC reboot 2026-12-18 04:09 tapi container baru hidup 2026-12-19 ~16:17 → backup 03:00 pada 12-18 & 12-19 terlepas. Active hours belum diset (perlu admin).
 - **Data Strava:** 1042 aktiviti (sync 2026-12-19, terbaru 2026-12-18).
 - **Audit 2026-12-19:** email git local ditukar ke noreply; PROGRESS.md dikecilkan (log lama → arkib); `NOTICE.md` + `.claude/` dalam `.gitignore`. Baki audit: lihat Isu terbuka (email lama dalam 51 commit, backup luar PC, upstream +87 commit).
-- **Versi Dreeve semasa:** **v5.9.4** — merge 2026-12-11, image dibina semula dan container dah recreate di PC server (Desk-Hafizz). Lihat Log Round.
+- **Versi Dreeve semasa:** **v5.9.6** — merge + deploy 2026-12-19 (image dibina dari `D:\docker-build\strava`, rollback: `dreeve-custom:v5.9.4-backup`). Lihat Log Round.
 
 ## Keputusan tetap
 
@@ -39,7 +39,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Backup: restore **sudah diuji** (2026-12-19) | Restore `dreeve-2026-12-19-165845` dalam container sekali pakai: integrity ok, 1042 aktiviti, terbaru 12-18. Salinan satu kali di `E:\Backups\dreeve` (cakera fizikal berbeza, hash sama). **Automatik:** tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00, `StartWhenAvailable`, robocopy tanpa padam) salin backup baru ke `E:\Backups\dreeve`; log `E:\Backups\dreeve-copy.log`. Exit code 1 = berjaya salin (normal). Tiada retention di E: — bersihkan manual bila perlu. Masih satu PC; salinan luar PC = OneDrive sahaja |
 | **Strava API Agreement (Nov 2024): data aktiviti tak boleh dipapar kepada pengguna lain** | **Keputusan user 2026-12-19: dashboard kekal PERIBADI** (Cloudflare Access). Jangan buka polisi / bypass `/dashboard/og-image.png` tanpa semak semula perjanjian Strava. Sumber: support.strava.com "API Agreement Update: How Data Appears on 3rd Party Apps" |
 | AGPL §13: fork diubah + pengguna jauh guna → mesti tawar source kepada pengguna dari server | Repo awam sudah ada; **belum disahkan** ada pautan source dalam UI app |
-| Upstream ketinggalan 87 commit (2026-12-19) | Merge ikut checklist; semak `DashboardOpenGraphImage` |
+| ~~Upstream ketinggalan 87 commit~~ — **selesai 2026-12-19** (v5.9.6) | Image lama `dreeve-custom:v5.9.3-backup` boleh dibuang dengan `docker rmi` bila v5.9.6 stabil (jangan `prune`) |
 | Hosting 24/7 (Oracle Cloud Always Free) | **Ditangguh** — 2x signup gagal + 2 kad kena verification hold. Jangan push topik ni melainkan user bawa balik sendiri |
 | `metrain.brodynhq.com` redirect ke Cloudflare Access login (2026-12-05, disahkan semula 2026-12-11) | Keputusan user: dashboard untuk kongsi atau peribadi? Kalau kongsi → buka polisi (atau bypass path `/dashboard/og-image.png` sahaja supaya preview link jalan). Kalau peribadi → biar, OG image tak berguna. Tetapan di Cloudflare Zero Trust, bukan kod |
 | Laptop lama masih (mungkin) sambung ke tunnel sama | Pelawat boleh kena DB lama (setakat 2026-12-06, v5.9.3). Pilihan: `docker compose down` di laptop lama, atau roll token tunnel di Cloudflare lalu kemas kini `deploy/.env` di PC ni. User malas buka laptop lama — belum buat |
@@ -54,6 +54,15 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Log Round
 
+## 2026-12-19 — Merge upstream v5.9.6 + deploy (3 pelajaran)
+
+Merge 87 commit (v5.9.5, v5.9.6), build, recreate `app`+`daemon`; migrasi `Version20261214194734` (padam best effort 21097/42194m — data terbitan, dikira semula) jalan; `/dashboard`, OG image light+dark, gear, activities, heatmap, photos, best-efforts = 200; footer v5.9.6. Backup sebelum deploy: `dreeve-2026-12-19-181817`.
+
+**1. Tulis semula sejarah (buang email) memutuskan identiti commit upstream.** `filter-branch` buang tandatangan GPG commit awal upstream → semua hash upstream berubah → `git merge-base` hilang ("ketinggalan 5182 commit"). Pembetulan tanpa force push: `git merge -s ours <commit upstream asal yang terakhir di-merge>` (ambil dari `refs/original`/bundle: parent ke-2 merge v5.9.4 = `5ccb60041`) sebagai penghubung, kemudian merge biasa. **Lain kali tulis semula sejarah, hadkan kepada commit kita sahaja** (`-- master --not upstream/master`) supaya hash upstream kekal.
+
+**2. Upstream refactor API OG image:** `OpenGraphImageTheme` dibuang; kini `OpenGraphCard` (value object) + `OpenGraphImageRenderer` (proses berasingan `bin/render-og-image`) + `Infrastructure\Theme\ImageTheme`/`Palette`. `DashboardOpenGraphImage` & handler diport; bar bawah Moss `#5F7A4D` kini dalam `OpenGraphImageCanvas::draw()`. Lencana SVG direka semula upstream (guna palette tema) — kekal upstream, hanya logo `fill` ditukar Moss.
+
+**3. Perubahan tingkah laku upstream:** purata harian/mingguan/bulanan dalam widget intro kini **masa bergerak** (string), bukan jarak. Teks/gaya custom dikekalkan. Lupa `git add` fail yang diport sebelum commit merge sekali — semak `git status` selepas resolve sebelum commit.
 ## 2026-12-11 — Rebuild & deploy v5.9.4 (3 pelajaran)
 
 Image `dreeve-custom:local` dibina semula, `app`+`daemon` recreate, migrasi `Version20261209161831` jalan, `/dashboard` 200, OG image light + `?theme=dark` disahkan visual (bar Moss). Rollback: `dreeve-custom:v5.9.3-backup`.
