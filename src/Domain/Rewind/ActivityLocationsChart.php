@@ -50,7 +50,7 @@ final readonly class ActivityLocationsChart
                 'coordinateSystem' => 'geo',
                 'symbolSize' => EChartsCallback::symbolSize(),
                 'itemStyle' => [
-                    'color' => '#5F7A4D',
+                    'color' => '#3E6AE1',
                 ],
                 'encode' => [
                     'tooltip' => 2,

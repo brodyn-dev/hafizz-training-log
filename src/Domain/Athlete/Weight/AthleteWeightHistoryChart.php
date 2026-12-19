@@ -156,7 +156,7 @@ final readonly class AthleteWeightHistoryChart
                 [
                     'name' => $this->translator->trans('Weight'),
                     'color' => [
-                        '#5F7A4D',
+                        '#3E6AE1',
                     ],
                     'type' => 'line',
                     'smooth' => false,

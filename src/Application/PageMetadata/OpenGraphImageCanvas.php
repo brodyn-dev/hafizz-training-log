@@ -23,7 +23,7 @@ final readonly class OpenGraphImageCanvas
         $palette = $card->getTheme()->palette();
         $image = imagecreatetruecolor(self::WIDTH, self::HEIGHT);
         imagefill($image, 0, 0, $this->color($image, $palette->getBackground()));
-        imagefilledrectangle($image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color($image, '#5F7A4D'));
+        imagefilledrectangle($image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color($image, '#3E6AE1'));
 
         $athleteX = self::PADDING;
         if (($avatar = $this->avatar($card->getProfilePicture())) instanceof \GdImage) {

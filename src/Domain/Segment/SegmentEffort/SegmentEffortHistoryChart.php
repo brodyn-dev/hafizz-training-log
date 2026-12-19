@@ -88,7 +88,7 @@ final readonly class SegmentEffortHistoryChart
             'series' => [
                 [
                     'color' => [
-                        '#5F7A4D',
+                        '#3E6AE1',
                     ],
                     'type' => 'scatter',
                     'symbolSize' => 6,

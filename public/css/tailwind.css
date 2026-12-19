@@ -34,23 +34,23 @@
 
 @theme {
     --font-sans: Manrope, ui-sans-serif, system-ui;
-    --font-heading: "Hanken Grotesk", ui-sans-serif, system-ui;
+    --font-heading: Manrope, ui-sans-serif, system-ui;
     --text-xxs: 0.625rem;
-    --color-primary: #5F7A4D;
-    --color-primary-soft: #E6EBE0;
+    --color-primary: #08359B;
+    --color-primary-soft: #E4EAF8;
     --color-grey-yo: #cccccc;
 
-    /* Moss theme: every neutral carries the same green hue bias as the accent, not plain grey. */
-    --color-gray-50: #F9FBF9;
-    --color-gray-100: #F0F4F1;
-    --color-gray-200: #E2E9E3;
-    --color-gray-300: #CCD7CD;
-    --color-gray-400: #9AAC9C;
-    --color-gray-500: #68826B;
-    --color-gray-600: #4C614E;
-    --color-gray-700: #354637;
-    --color-gray-800: #232F25;
-    --color-gray-900: #151E17;
+    /* Ruled-style theme: neutrals carry a slate-blue hue bias (~222deg), accent is a deep blue. */
+    --color-gray-50: #FAFAFA;
+    --color-gray-100: #F1F3F8;
+    --color-gray-200: #E3E7F0;
+    --color-gray-300: #CDD4E3;
+    --color-gray-400: #9BA8C2;
+    --color-gray-500: #5F6F92;
+    --color-gray-600: #46557A;
+    --color-gray-700: #2F3C5E;
+    --color-gray-800: #1D2745;
+    --color-gray-900: #0F1730;
 }
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));

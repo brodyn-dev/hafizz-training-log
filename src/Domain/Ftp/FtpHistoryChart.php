@@ -141,7 +141,7 @@ final readonly class FtpHistoryChart
                 [
                     'name' => 'FTP watts',
                     'color' => [
-                        '#5F7A4D',
+                        '#3E6AE1',
                     ],
                     'type' => 'line',
                     'smooth' => false,

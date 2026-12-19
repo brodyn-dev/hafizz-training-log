@@ -43,7 +43,7 @@ final readonly class EddingtonChart
         $timesCompletedDataForChart[$eddingtonNumber] = [
             'value' => $timesCompletedData[$eddingtonNumber],
             'itemStyle' => [
-                'color' => 'rgba(95, 122, 77, 0.8)',
+                'color' => 'rgba(62, 106, 225, 0.8)',
             ],
         ];
 
@@ -119,7 +119,7 @@ final readonly class EddingtonChart
                     ],
                     'showBackground' => false,
                     'itemStyle' => [
-                        'color' => 'rgba(95, 122, 77, 0.3)',
+                        'color' => 'rgba(62, 106, 225, 0.3)',
                     ],
                     'markPoint' => [
                         'symbol' => 'pin',
@@ -128,7 +128,7 @@ final readonly class EddingtonChart
                             -5,
                         ],
                         'itemStyle' => [
-                            'color' => 'rgba(95, 122, 77, 0.8)',
+                            'color' => 'rgba(62, 106, 225, 0.8)',
                         ],
                         'data' => [
                             [
@@ -154,7 +154,7 @@ final readonly class EddingtonChart
                     ],
                     'showBackground' => false,
                     'itemStyle' => [
-                        'color' => '#5F7A4D',
+                        'color' => '#3E6AE1',
                     ],
                     'data' => range(1, $longestDistanceInADay),
                 ],

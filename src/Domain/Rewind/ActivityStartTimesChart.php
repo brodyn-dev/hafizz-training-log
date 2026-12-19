@@ -84,14 +84,14 @@ final readonly class ActivityStartTimesChart
             'series' => [
                 [
                     'color' => [
-                        '#5F7A4D',
+                        '#3E6AE1',
                     ],
                     'label' => [
                         'show' => true,
                     ],
                     'areaStyle' => [
                         'opacity' => 0.3,
-                        'color' => 'rgba(95, 122, 77, 0.3)',
+                        'color' => 'rgba(62, 106, 225, 0.3)',
                     ],
                     'type' => 'line',
                     'smooth' => false,

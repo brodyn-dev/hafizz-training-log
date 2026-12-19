@@ -57,7 +57,7 @@ final readonly class EddingtonHistoryChart
                     -15,
                 ],
                 'itemStyle' => [
-                    'color' => 'rgba(95, 122, 77, 0.8)',
+                    'color' => 'rgba(62, 106, 225, 0.8)',
                 ],
                 'label' => [
                     'color' => '#FFFFFF',
@@ -118,7 +118,7 @@ final readonly class EddingtonHistoryChart
                 [
                     'name' => 'Eddington',
                     'color' => [
-                        '#5F7A4D',
+                        '#3E6AE1',
                     ],
                     'type' => 'line',
                     'smooth' => true,
@@ -139,7 +139,7 @@ final readonly class EddingtonHistoryChart
                             'color' => 'transparent',
                         ],
                         'label' => [
-                            'color' => '#5F7A4D',
+                            'color' => '#3E6AE1',
                         ],
                         'data' => $markPoints,
                     ],

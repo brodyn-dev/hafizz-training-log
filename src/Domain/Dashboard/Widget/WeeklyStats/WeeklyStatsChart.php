@@ -93,7 +93,7 @@ final readonly class WeeklyStatsChart
             'showSymbol' => true,
             'areaStyle' => [
                 'opacity' => 0.3,
-                'color' => 'rgba(95, 122, 77, 0.3)',
+                'color' => 'rgba(62, 106, 225, 0.3)',
             ],
             'emphasis' => [
                 'focus' => 'series',
@@ -142,7 +142,7 @@ final readonly class WeeklyStatsChart
             'animation' => true,
             'backgroundColor' => null,
             'color' => [
-                '#5F7A4D',
+                '#3E6AE1',
             ],
             'grid' => [
                 'left' => '10px',

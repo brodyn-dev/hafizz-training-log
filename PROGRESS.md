@@ -50,6 +50,20 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Log Round
 
+## 2026-12-19 — Branch `theme/ruled` (tema gaya RULED, BELUM deploy)
+
+Inspirasi: case study Behance "RULED" (konsep). Ambil **palette + prinsip typography sahaja**, bukan logo/robot 3D/gambar/copy. Moss kekal di `master`; tukar balik = tukar branch.
+
+**Token:** primary `#08359B` (kontras 10.5:1 atas putih), `primary-soft` `#E4EAF8`, skala gray tint biru-slate (gray-50 `#FAFAFA` … gray-900 `#0F1730`), dark mode `#0F1730` bg + primary `#8FA8F5` (7.7:1). Chart/peta/ikon sukan/logo SVG guna `#3E6AE1` (>=3:1 atas light dan dark; `#08359B` hilang atas latar gelap). Heading font Hanken Grotesk dibuang, Manrope sahaja (tambah weight 300). Lime `#CDFA00` & Vermilion `#FA2815` **belum dipakai** dalam app (Lime hanya fill dgn teks gelap; putih atas Vermilion cuma 3.9:1 = teks besar sahaja).
+
+**Disapu (sama macam retheme Moss):** `tailwind.css`, `dark-mode.css`, `scroll-to.css`, 10 chart PHP (hex + rgba), `map-colors.js`, `OpenGraphImageCanvas` (bar), meta `theme-color`, 2 lencana SVG, 60 ikon `sport-types/*.svg`, `logo.svg`, `logo-square.svg`. Dist dibina semula (`@tailwindcss/cli` 4.3.5 via npx, webpack): 0 baki `5F7A4D`/`95,122,77`.
+
+**Disahkan:** halaman preview statik (token dari `tailwind.min.css` baru) light + dark, font Manrope load. **Belum disahkan:** app penuh (tiada docker build/up; production tak disentuh), halaman sebenar, OG image.
+
+**Isu terbuka:** logo raster (`public/assets/images/manifest/icon-*.png`, favicon/PWA, OG logo) masih Moss — perlu regenerate dari `logo-square.svg`. Kalau nak deploy: ikut Rebuild checklist + backup dulu + semak merge upstream (banyak fail disentuh).
+
+---
+
 ## 2026-12-19 — Audit penuh + pengerasan (sesi panjang)
 
 Audit (git, Docker, disk, keselamatan, token, struktur) → pembetulan: email git local → noreply & sejarah ditulis semula (51 commit); PROGRESS.md 27→12 KB (log lama ke arkib); `NOTICE.md` + `.claude/` dalam `.gitignore`; backup baru + **restore diuji** (container sekali pakai: integrity ok, 1042 aktiviti) + tugas jadual salin ke `E:`; polisi Windows Update diset (UAC; kesan belum disahkan); punca upgrade Windows 11 gagal = `amdkmdag.sys` (0xC1900101, 2026-08-20); ESU disahkan aktif; merge upstream v5.9.6 + deploy (entri di bawah).

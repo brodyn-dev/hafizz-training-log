@@ -2,20 +2,21 @@
     html[data-theme=dark] {
         color-scheme: dark;
 
-        --color-gray-50: #19241B;
-        --color-gray-100: #273529;
-        --color-gray-200: #394C3B;
-        --color-gray-300: #899F8B;
-        --color-gray-400: #A1AFA3;
-        --color-gray-500: #899F8B;
-        --color-gray-600: #899F8B;
-        --color-gray-700: #E7EFE7;
-        --color-gray-800: #E7EFE7;
-        --color-gray-900: #E7EFE7;
+        --color-gray-50: #0F1730;
+        --color-gray-100: #1A2547;
+        --color-gray-200: #2A3760;
+        --color-gray-300: #8D9CC0;
+        --color-gray-400: #A6B3D1;
+        --color-gray-500: #8D9CC0;
+        --color-gray-600: #8D9CC0;
+        --color-gray-700: #E8ECF7;
+        --color-gray-800: #E8ECF7;
+        --color-gray-900: #E8ECF7;
 
-        --color-black: #E7EFE7;
-        --color-white: #19241B;
+        --color-black: #E8ECF7;
+        --color-white: #0F1730;
 
+        --color-primary: #8FA8F5;
         --color-primary-soft: color-mix(in oklch, var(--color-primary) 10%, transparent);
 
         --color-amber-100: #78350F;
@@ -57,22 +58,22 @@
     .no-dark {
         color-scheme: light;
 
-        --color-gray-50: #F9FBF9;
-        --color-gray-100: #F0F4F1;
-        --color-gray-200: #E2E9E3;
-        --color-gray-300: #CCD7CD;
-        --color-gray-400: #9AAC9C;
-        --color-gray-500: #68826B;
-        --color-gray-600: #4C614E;
-        --color-gray-700: #354637;
-        --color-gray-800: #232F25;
-        --color-gray-900: #151E17;
+        --color-gray-50: #FAFAFA;
+        --color-gray-100: #F1F3F8;
+        --color-gray-200: #E3E7F0;
+        --color-gray-300: #CDD4E3;
+        --color-gray-400: #9BA8C2;
+        --color-gray-500: #5F6F92;
+        --color-gray-600: #46557A;
+        --color-gray-700: #2F3C5E;
+        --color-gray-800: #1D2745;
+        --color-gray-900: #0F1730;
 
         --color-black: #000000;
         --color-white: #ffffff;
 
         --color-blue-600: #2563EB;
-        --color-primary-soft: #E6EBE0;
+        --color-primary-soft: #E4EAF8;
     }
 }
 

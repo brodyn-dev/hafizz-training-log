@@ -16,7 +16,7 @@ final readonly class SegmentEffortVsHeartRateChart
     /** @var array{int, int, int} */
     private const array COLOR_OLDEST = [212, 212, 212];
     /** @var array{int, int, int} */
-    private const array COLOR_RECENT = [95, 122, 77];
+    private const array COLOR_RECENT = [62, 106, 225];
 
     private function __construct(
         private SegmentEfforts $segmentEfforts,
@@ -151,7 +151,7 @@ final readonly class SegmentEffortVsHeartRateChart
                 'itemWidth' => 12,
                 'itemHeight' => 100,
                 'inRange' => [
-                    'color' => ['#d4d4d4', '#5F7A4D'],
+                    'color' => ['#d4d4d4', '#3E6AE1'],
                 ],
                 'textStyle' => [
                     'fontSize' => 11,
