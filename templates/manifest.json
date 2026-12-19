@@ -17,8 +17,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "theme_color": "#F26822",
-  "background_color": "#f9fafb",
+  "theme_color": "#08359B",
+  "background_color": "#FAFAFA",
   "icons": [
     {
       "src": "[APP_BASE_PATH]/assets/images/manifest/icon-192.png",

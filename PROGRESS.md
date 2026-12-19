@@ -50,6 +50,12 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Log Round
 
+## 2026-12-19 — Bar sistem fon masih oren: manifest theme_color
+
+**Punca:** `templates/manifest.json` `theme_color` = `#F26822` (oren upstream) + 9 template (login, error, strava-oauth, finish-setup, admin) `<meta name="theme-color">` yang sama; bar navigasi/status Android ikut nilai ni. Retheme Moss/RULED hanya ubah `app-shell`. **Fix:** semua `#F26822` → `#08359B`, `background_color` → `#FAFAFA`. Deploy (rollback `dreeve-custom:v5.9.6-logover-backup`). **Had:** PWA yang dah dipasang simpan manifest lama; Android semak semula berkala (boleh ambil masa) — padam dan pasang semula PWA untuk terus nampak.
+
+---
+
 ## 2026-12-19 — Logo/favicon masih hijau: versi URL logo
 
 **Punca:** `assets/images/logo.svg` (header + favicon tab/bookmark) dan `icon-apple-180` dirujuk tanpa `asset()`, jadi tiada versi dan di-cache browser (`max-age=86400`) + cache favicon browser sendiri. **Fix:** 13 template guna `relativeUrl(asset('assets/images/logo.svg'))` (juga apple-touch) → `?v5.9.6-<hash>`. Diuji di 8081, deploy (backup baru, rollback `dreeve-custom:v5.9.6-hashcss-backup`). **Had:** ikon bookmark/favicon disimpan dalam pangkalan favicon browser dan boleh lambat kemas kini; manifest PWA (`icon-*.png`) tak berversi — perlu pasang semula PWA.
