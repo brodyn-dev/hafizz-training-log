@@ -60,7 +60,9 @@ Inspirasi: case study Behance "RULED" (konsep). Ambil **palette + prinsip typogr
 
 **Disahkan:** halaman preview statik (token dari `tailwind.min.css` baru) light + dark, font Manrope load. **Belum disahkan:** app penuh (tiada docker build/up; production tak disentuh), halaman sebenar, OG image.
 
-**Isu terbuka:** logo raster (`public/assets/images/manifest/icon-*.png`, favicon/PWA, OG logo) masih Moss — perlu regenerate dari `logo-square.svg`. Kalau nak deploy: ikut Rebuild checklist + backup dulu + semak merge upstream (banyak fail disentuh).
+**Logo raster (selesai):** 5 PNG `public/assets/images/manifest/icon-*.png` (PWA, apple-touch, logo OG) dijana semula ke `#08359B` dengan recolor piksel (campuran putih/latar dipetakan semula, alpha kekal; 0 piksel di luar model) — glyph sama seperti `logo-square.svg`. Logo SVG guna `#3E6AE1`, ikon raster guna `#08359B` (nak seragam: tukar `B` dalam skrip dan ulang). `assets/app-icon.png` (ikon app Strava API, dimuat naik ke Strava) **sengaja tak disentuh**.
+
+**Isu terbuka:** OG image belum diuji visual. Kalau nak deploy: ikut Rebuild checklist + backup dulu + semak merge upstream (banyak fail disentuh).
 
 ---
 
