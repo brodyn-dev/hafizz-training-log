@@ -90,6 +90,7 @@ Components: Components
 'Consider reducing load': 'Valuta di ridurre il carico'
 Consistency: Consistency
 Copied: Copied
+Copy: Copy
 'Copy link': 'Copy link'
 Cost: Cost
 'Could not determine your location': 'Could not determine your location'
@@ -117,7 +118,7 @@ Density: Density
 Descent: Descent
 Details: Dettagli
 Device: Dispositivo
-Disc Golf: Disc Golf
+'Disc Golf': 'Disc Golf'
 Dist.: Dist.
 Distance: Distanza
 'Distance & Elevation': 'Distanza e dislivello'
@@ -706,6 +707,7 @@ per: per
 'per hour': 'per ora'
 'reached Eddington number {number}': 'raggiunto numero di Eddington {number}'
 rpm: rpm
+'since {date}': 'since {date}'
 to: a
 total: totale
 watts: watts

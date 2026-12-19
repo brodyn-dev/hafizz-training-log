@@ -4,24 +4,22 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Velocity;
 
-use App\Infrastructure\Measurement\Imperial;
-use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class SecPerMile implements Pace, Imperial
+final readonly class SecPerMile implements Pace
 {
     use ProvideMeasurementUnit;
 
     public function getSymbol(): string
     {
-        return 'sec/mi';
+        return '/mi';
     }
 
     public function toSecPerKm(): SecPerKm
     {
-        return SecPerKm::from($this->value * Kilometer::FACTOR_TO_MILES);
+        return SecPerKm::from($this->value / Mile::FACTOR_TO_KM);
     }
 
     public function toUnitSystem(UnitSystem $unitSystem): Pace
@@ -30,11 +28,6 @@ final readonly class SecPerMile implements Pace, Imperial
             return $this;
         }
 
-        return $this->toSecPerKm();
-    }
-
-    public function toMetric(): Unit
-    {
         return $this->toSecPerKm();
     }
 }

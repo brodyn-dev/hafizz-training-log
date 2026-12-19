@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Domain\Dashboard;
 
-use App\Application\PageMetadata\OpenGraphImageCanvas;
-use App\Application\PageMetadata\OpenGraphImageTheme;
+use App\Application\PageMetadata\OpenGraphCard;
+use App\Application\PageMetadata\OpenGraphImageRenderer;
 use App\Domain\Activity\FindActivityTotals\FindActivityTotals;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\Time\Hour;
-use App\Infrastructure\ValueObject\String\KernelProjectDir;
+use App\Infrastructure\Theme\ImageTheme;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -25,11 +25,11 @@ final readonly class DashboardOpenGraphImage
         private TranslatorInterface $translator,
         private QueryBus $queryBus,
         private HttpClientInterface $httpClient,
-        private KernelProjectDir $kernelProjectDir,
+        private OpenGraphImageRenderer $openGraphImageRenderer,
     ) {
     }
 
-    public function render(OpenGraphImageTheme $theme = OpenGraphImageTheme::LIGHT): string
+    public function render(ImageTheme $theme = ImageTheme::LIGHT): string
     {
         $general = $this->settingsRepository->general();
         $appearance = $this->settingsRepository->appearance();
@@ -44,41 +44,21 @@ final readonly class DashboardOpenGraphImage
             }
         }
 
-        $canvas = new OpenGraphImageCanvas(
-            kernelProjectDir: $this->kernelProjectDir,
-            theme: $theme,
+        return $this->openGraphImageRenderer->render(
+            card: new OpenGraphCard(
+                theme: $theme,
+                athleteName: (string) $general->getAthlete()->getName(),
+                profilePicture: $profilePicture,
+                subtitle: $this->translator->trans('Training overview'),
+                title: (string) ($appearance->getAppSubTitle() ?? $general->getAthlete()->getName()),
+                stats: [
+                    $this->translator->trans('Activities') => $this->formatNumber($activityTotals->getTotalActivities(), 0),
+                    $this->translator->trans('Distance') => $this->formatUnitWithSymbol($activityTotals->getTotalDistance()->toUnitSystem($unitSystem), 0),
+                    $this->translator->trans('Moving time') => $this->formatUnitWithSymbol(Hour::from($activityTotals->getMovingTimeInHours()), 0),
+                ],
+                statsValueY: 550,
+                statsValueSize: 40,
+            ),
         );
-        $canvas->drawHeader(
-            athleteName: (string) $general->getAthlete()->getName(),
-            profilePicture: $profilePicture
-        );
-        $canvas->drawText(
-            text: $this->translator->trans('Training overview'),
-            size: 24,
-            y: 262,
-            weight: 'Regular',
-            color: $theme->mutedColor(),
-        );
-        $canvas->drawText(
-            text: (string) ($appearance->getAppSubTitle() ?? $general->getAthlete()->getName()),
-            size: 48,
-            y: 336,
-            weight: 'Bold',
-            color: $theme->textColor(),
-            maxLines: 2,
-            lineHeight: 70,
-        );
-        $canvas->drawStats(
-            stats: [
-                $this->translator->trans('Activities') => $this->formatNumber($activityTotals->getTotalActivities(), 0),
-                $this->translator->trans('Distance') => $this->formatUnitWithSymbol($activityTotals->getTotalDistance()->toUnitSystem($unitSystem), 0),
-                $this->translator->trans('Moving time') => $this->formatUnitWithSymbol(Hour::from($activityTotals->getMovingTimeInHours()), 0),
-            ],
-            labelY: 486,
-            valueY: 550,
-            valueSize: 40,
-        );
-
-        return $canvas->toPng();
     }
 }

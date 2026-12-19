@@ -42,6 +42,10 @@ class MeasurementTwigExtensionTest extends ContainerTestCase
             '10:00',
             $extension->formatPace(SecPerKm::from(600))
         );
+        $this->assertEquals(
+            '5:00',
+            $extension->formatPace(SecPerKm::from(299.8))
+        );
     }
 
     #[DataProvider('provideVelocities')]
@@ -135,7 +139,7 @@ class MeasurementTwigExtensionTest extends ContainerTestCase
         return [
             [Meter::from(3.048), UnitSystem::METRIC, Foot::from(10)],
             [Meter::from(10), UnitSystem::METRIC, Meter::from(10)],
-            [Foot::from(9.998964), UnitSystem::IMPERIAL, Meter::from(3.048)],
+            [Foot::from(10), UnitSystem::IMPERIAL, Meter::from(3.048)],
             [Foot::from(10), UnitSystem::IMPERIAL, Foot::from(10)],
         ];
     }

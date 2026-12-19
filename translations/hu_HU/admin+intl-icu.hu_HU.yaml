@@ -117,9 +117,6 @@ Clear: Törlés
 'Clear filters': 'Szűrők törlése'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Kattints a térképre a középpont beállításához, vagy húzd a jelölőt a finomhangoláshoz.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Kattints a térképre a hely beállításához, vagy húzd a jelölőt a finomhangoláshoz.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Bezárás
@@ -141,10 +138,10 @@ Configured: Beállítva
 'Continues to next rule': 'Folytatja a következő szabállyal'
 'Copy this API key': 'Másold ki ezt az API-kulcsot'
 'Copy this MCP key': 'Copy this MCP key'
-'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cover image': 'Cover image'
 'Create collection': 'Create collection'
 'Created on': 'Created on'
+'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cron expression': 'Cron kifejezés'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": 'Cron kifejezés, amely megadja, mikor fusson a művelet, pl. a „0 14 * * *" minden nap 14:00-kor fut. Segítségért lásd: crontab.guru.'
 Custom: Custom
@@ -205,6 +202,8 @@ Enable: Enable
 'Enable Strava webhooks': 'Strava webhookok engedélyezése'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.'
 Enabled: Engedélyezve
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
 Endpoint: Végpont
 'Ends near': 'A közelében ér véget'
 'Ends near start': 'A kezdőpont közelében ér véget'
@@ -250,7 +249,8 @@ General: Általános
 'Group activities into trips and events, and they will appear here.': 'Group activities into trips and events, and they will appear here.'
 'Group activity': 'Csoportos tevékenység'
 'Has images': 'Has images'
-Heatmap: Hőtérkép
+'Heatmap style': 'Heatmap style'
+'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Fotók elrejtése sporttípusonként'
 'History of cycling FTP. Needed to calculate activity stress level.': 'A kerékpáros FTP előzményei. A tevékenység terhelési szintjének kiszámításához szükséges.'
 'History of running FTP. Needed to calculate activity stress level.': 'A futó FTP előzményei. A tevékenység terhelési szintjének kiszámításához szükséges.'
@@ -300,7 +300,7 @@ Latitude: Szélesség
 'Local backup': 'Local backup'
 Locale: Nyelv
 'Locate by time': 'Locate by time'
-'Locating...': 'Locating...'
+Locating...: Locating...
 'Location set': 'Location set'
 Log: Napló
 'Log maintenance': 'Karbantartás naplózása'
@@ -371,10 +371,14 @@ Notifications: Notifications
 'Notify when an import was successful': 'Értesítés sikeres importáláskor'
 'Number of activities to display': 'Megjelenítendő tevékenységek száma'
 'Number of challenges to display': 'Megjelenítendő kihívások száma'
+'Number of days to display': 'Number of days to display'
 'Number of milestones to display': 'Megjelenítendő mérföldkövek száma'
+'Number of months to display': 'Number of months to display'
 'Number of new activities to process per import': 'Importálásonként feldolgozandó új tevékenységek száma'
 'Number of tasks to display': 'Megjelenítendő feladatok száma'
+'Number of weeks to display': 'Number of weeks to display'
 'Number of widgets of this type you already have configured.': 'Az ilyen típusú, már beállított widgetek száma.'
+'Number of years to display': 'Number of years to display'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Csak térképpel rendelkező tevékenységek megjelenítése'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
@@ -418,7 +422,7 @@ Radius: Sugár
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Karbantartás rögzítése'
 'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for 7 days': 'Emlékezz rám 7 napig'
+'Remember me for {days} days': 'Emlékezz rám {days} napig'
 Remove: Eltávolítás
 'Remove Eddington': 'Eddington eltávolítása'
 'Remove action': 'Művelet eltávolítása'
@@ -498,7 +502,6 @@ Settings: Beállítások
 'Short date format': 'Rövid dátumformátum'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Gyorsparancsok, amelyeket a felhasználó kiválaszthat az edzésasszisztensben. Ne tedd perjel elé a parancsot.'
 'Show in dashboard widget': 'Megjelenítés a dashboard widgetben'
-'Show last X years by default': 'Alapértelmezés szerint az utolsó X év megjelenítése'
 'Show options': 'Beállítások megjelenítése'
 'Show password': 'Jelszó megjelenítése'
 'Showing {first} - {last} of {total}': '{first} – {last} megjelenítve, összesen {total}'
@@ -540,7 +543,7 @@ Success: Sikeres
 'Suggest with AI': 'Suggest with AI'
 Suggested: Suggested
 'Suggested trips': 'Suggested trips'
-'Suggesting...': 'Suggesting...'
+Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Vasárnap
 'Supported types': 'Támogatott típusok'
@@ -600,6 +603,7 @@ Tasks: Feladatok
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Ez a komponens több felszerelésre is fel van szerelve, válaszd ki azt, amelyiket szervizelted.'
+'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'Ez csak az importálási rekordot távolítja el, az importált tevékenység megmarad.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Ez az oldal minden megnyitáskor más kulcsot mutat, és csak a környezeti fájlodban lévő érvényesül.'
 'This photo could not be read.': 'This photo could not be read.'
@@ -632,6 +636,7 @@ Until: Until
 'Upload files': 'Fájlok feltöltése'
 Uploaded: Feltöltve
 Uploading...: Feltöltés...
+'Use a different map style for the heatmap': 'Use a different map style for the heatmap'
 'Use the route map as cover': 'Use the route map as cover'
 'Used to calculate the training load of this activity': 'Used to calculate the training load of this activity'
 Username: Felhasználónév
@@ -650,6 +655,7 @@ Weigh-ins: Weigh-ins
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Ha be van jelölve, ennek a szabálynak az illeszkedése után nem kerül feldolgozásra több szabály. Szüntesd meg a jelölést, hogy a későbbi szabályok is fussanak. Ezek felülírhatják ennek a szabálynak a módosításait.'
 'When disabled, gear marked as retired is left out of the chart.': 'Ha ki van kapcsolva, a nyugdíjazottként megjelölt felszerelés kimarad a diagramból.'
 'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'Ha ki van kapcsolva, a térkép feletti görgetés nagyítja azt, ahelyett hogy az oldalt görgetné.'
+'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'When disabled, the heatmap uses the same map style and tile layers as the other maps.'
 'When enabled, activities without a route, like indoor rides, are left out.': 'Ha be van kapcsolva, az útvonal nélküli tevékenységek, például a beltéri edzések, kimaradnak.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Ha be van kapcsolva, a nyugdíjazottként megjelölt felszerelés kihagyásra kerül. A komponensei nem növelik a használatot, és nem történik karbantartás-követés rájuk.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Ha be van állítva, az adminfelületre bármely más IP-címről érkező kérések elutasításra kerülnek.'
@@ -688,7 +694,7 @@ exactly: pontosan
 'exactly at': 'pontosan ekkor'
 ftp: ftp
 'greater than': 'nagyobb mint'
-'high': 'high'
+high: high
 'hours used': 'felhasznált órák'
 is: egyenlő
 'is none of': 'egyike sem'
@@ -696,9 +702,9 @@ is: egyenlő
 'is one of': 'egyike a következőknek'
 'kilometers used': 'felhasznált kilométerek'
 'less than': 'kevesebb mint'
-'low': 'low'
+low: low
 'max {max} MB each': 'egyenként max. {max} MB'
-'medium': 'medium'
+medium: medium
 'miles used': 'felhasznált mérföldek'
 minutes: perc
 'on': 'on'

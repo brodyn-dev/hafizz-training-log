@@ -7,15 +7,16 @@ namespace App\Domain\Activity\BestEffort;
 use App\Domain\Activity\ActivityType;
 use App\Domain\Theme\Theme;
 use App\Infrastructure\ECharts\EChartsCallback;
+use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class BestEffortChart
 {
+    use ProvideMeasurementFormats;
     use ProvideTimeFormats;
 
     private function __construct(
@@ -63,8 +64,8 @@ final readonly class BestEffortChart
 
         foreach ($sportTypes as $sportType) {
             $sportTypeName = $sportType->trans($this->translator);
-            $showsPace = $sportType->getVelocityDisplayPreference() instanceof SecPerKm;
-            $velocityUnit = $showsPace ? $this->unitSystem->paceSymbol() : $sportType->speedSymbol($this->unitSystem);
+            $showsPace = $sportType->getVelocityUnit()->isPace();
+            $velocityUnit = $showsPace ? $this->unitSystem->paceSymbol() : $sportType->getVelocityUnit()->speedSymbol($this->unitSystem);
             $yAxisName = $velocityUnit;
 
             $data = [];
@@ -84,7 +85,7 @@ final readonly class BestEffortChart
                     $value = (int) round($velocity->toSecPerKm()->toUnitSystem($this->unitSystem)->toFloat());
                     $formattedValue = $this->formatDurationAsPaddedClock($value);
                 } else {
-                    $value = round($sportType->toDisplaySpeed($velocity->toKmPerHour())->toUnitSystem($this->unitSystem)->toFloat(), 1);
+                    $value = round($sportType->getVelocityUnit()->toSpeed($velocity->toKmPerHour())->toUnitSystem($this->unitSystem)->toFloat(), 1);
                     $formattedValue = (string) $value;
                 }
 
@@ -153,7 +154,7 @@ final readonly class BestEffortChart
                         'show' => false,
                     ],
                     'data' => array_map(
-                        $this->formatDistance(...),
+                        fn (Unit $distance): string => sprintf('%s%s', $this->formatDistance($distance), $distance->getSymbol()),
                         $distances
                     ),
                 ],
@@ -161,10 +162,5 @@ final readonly class BestEffortChart
             'yAxis' => $yAxis,
             'series' => $series,
         ];
-    }
-
-    private function formatDistance(Unit $distance): string
-    {
-        return sprintf('%s%s', $distance->isLowerThanOne() ? round($distance->toFloat(), 1) : $distance->toInt(), $distance->getSymbol());
     }
 }

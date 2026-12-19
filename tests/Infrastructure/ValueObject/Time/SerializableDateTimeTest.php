@@ -48,6 +48,27 @@ class SerializableDateTimeTest extends TestCase
         );
     }
 
+    public function testNamedDateHelpers(): void
+    {
+        $sunday = SerializableDateTime::fromString('2026-12-13 15:45:10.123456');
+
+        $this->assertSame('2026-12-07 00:00:00', $sunday->startOfWeek()->iso());
+        $this->assertSame('2026-12-13 00:00:00', $sunday->lastDayOfWeek()->iso());
+        $this->assertSame('2026-12-31 00:00:00', $sunday->lastDayOfMonth()->iso());
+        $this->assertSame('2026-12-31 00:00:00', $sunday->lastDayOfYear()->iso());
+        $this->assertSame('2026-12-13 23:59:59.000000', $sunday->endOfDay()->format('Y-m-d H:i:s.u'));
+        $this->assertSame('2026-12-10 15:45:10', $sunday->addDays(-3)->iso());
+        $this->assertSame('2026-11-29 15:45:10', $sunday->subWeeks(2)->iso());
+
+        $leapDay = SerializableDateTime::fromString('2024-02-29 12:00:00');
+        $this->assertSame('2024-02-29 00:00:00', $leapDay->lastDayOfMonth()->iso());
+        $this->assertSame('2024-02-01 00:00:00', $leapDay->startOfMonth()->iso());
+
+        $endOfMonth = SerializableDateTime::fromString('2023-10-31 16:15:04');
+        $this->assertSame('2023-09-01 00:00:00', $endOfMonth->startOfMonth()->subMonths(1)->iso());
+        $this->assertSame('2023-12-01 16:15:04', $endOfMonth->addMonths(1)->iso());
+    }
+
     public function testFromTimeStamp(): void
     {
         $this->assertEquals(

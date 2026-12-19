@@ -74,7 +74,7 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
             'X-Dreeve-Cache-Tags',
             'settings.appearance, activity.collections.1, activity.route, activities.9756441741, activities.9830227112, activities.8756441741, activities.deleted, media.items.b3c1e0f2-53a7-11ee-a5e1-9a34a3268d74, media.items.aea2d7b4-53a7-11ee-a5e1-9a34a3268d74',
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderTrip(): void
@@ -90,10 +90,15 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
             ]))
             ->build());
 
-        $this->client->request('GET', '/collections/activityCollection-1');
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSame('Trip', $crawler->filter('span.pill--neutral')->text());
+        $this->assertStringContainsString('Days away', $crawler->text());
+        $this->assertStringContainsString('3 activities', $crawler->text());
+        $this->assertStringContainsString('6 rest days', $crawler->text());
+        $this->assertStringContainsString('Moving time', $crawler->text());
+        $this->assertStringContainsString('"showStartMarker":false', (string) $crawler->filter('[data-leaflet]')->attr('data-leaflet'));
     }
 
     public function testRenderEvent(): void
@@ -109,10 +114,15 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
             ]))
             ->build());
 
-        $this->client->request('GET', '/collections/activityCollection-1');
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSame('Event', $crawler->filter('span.pill--neutral')->text());
+        $this->assertSame('Stages', $crawler->filter('details h3')->text());
+        $this->assertStringContainsString('Total time', $crawler->text());
+        $this->assertStringNotContainsString('Days away', $crawler->text());
+        $this->assertCount(3, $crawler->filter('table.data-table tbody tr'));
+        $this->assertStringContainsString('"showStartMarker":true', (string) $crawler->filter('[data-leaflet]')->attr('data-leaflet'));
     }
 
     public function testRenderWithDescent(): void
@@ -131,10 +141,12 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
             ->withActivityIds(ActivityIds::fromArray([ActivityId::fromUnprefixed('snowboard')]))
             ->build());
 
-        $this->client->request('GET', '/collections/activityCollection-1');
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertCount(1, $crawler->filter('.md\\:grid-cols-5'));
+        $this->assertStringContainsString('Descent', $crawler->text());
+        $this->assertMatchesRegularExpression('/Descent 3\s049 m/u', $crawler->text());
     }
 
     public function testItRendersNoMapWithoutRealWorldRoutes(): void

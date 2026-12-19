@@ -27,28 +27,33 @@ class MonthRequestHandlerTest extends ControllerWebTestCase
             'monthly-stats.2023-06',
             (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderJanuary(): void
     {
         $this->provideFullTestSet();
 
-        $this->client->request('GET', '/monthly-stats/2023-01');
+        $crawler = $this->client->request('GET', '/monthly-stats/2023-01');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertCount(1, $crawler->filter('a[href="/monthly-stats/2022-12"]'));
+        $this->assertCount(1, $crawler->filter('a[href="/monthly-stats/2023-02"]'));
+        $this->assertCount(31, $crawler->filter('div.min-h-23:not(.opacity-45)'));
+        $this->assertCount(11, $crawler->filter('div.min-h-23.opacity-45'));
     }
 
-    public function testItSummarisesEachActivityOnHover(): void
+    public function testItSummarisesEachActivityOnHoverAndSelectsNoDay(): void
     {
         $this->provideFullTestSet();
 
-        $this->client->request('GET', '/monthly-stats/2023-07');
+        $crawler = $this->client->request('GET', '/monthly-stats/2023-07');
 
         $content = (string) $this->client->getResponse()->getContent();
         $this->assertStringContainsString('title="Morning Ride&#10;31:56 · 112 km"', $content);
         $this->assertStringContainsString('title="Virtual ride Zwift&#10;1:03:06"', $content);
+        $this->assertCount(4, $crawler->filter('button[role="tab"]'));
+        $this->assertCount(0, $crawler->filter('button[role="tab"][aria-selected="true"]'));
     }
 
     public function testItIsTaggedWithTheMonthsItRenders(): void

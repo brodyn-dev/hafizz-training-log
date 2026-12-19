@@ -1,3 +1,7 @@
+<div>
+    <label for="config-weeksToDisplay">{{ "Number of weeks to display"|trans({}, 'admin') }}</label>
+    <input type="number" min="1" step="1" required id="config-weeksToDisplay" name="config[weeksToDisplay]" value="{{ configuration.get('weeksToDisplay') }}">
+</div>
 {% set metrics = configuration.get('metricsDisplayOrder') %}
 <div>
     <label>{{ "Metric display order"|trans({}, 'admin') }}</label>

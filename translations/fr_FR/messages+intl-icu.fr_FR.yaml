@@ -90,6 +90,7 @@ Components: Composants
 'Consider reducing load': 'Envisagez de réduire la charge'
 Consistency: Uniformité
 Copied: Copied
+Copy: Copy
 'Copy link': 'Copy link'
 Cost: Cost
 'Could not determine your location': 'Could not determine your location'
@@ -117,7 +118,7 @@ Density: Densité
 Descent: Descent
 Details: Détails
 Device: Appareil
-Disc Golf: Disc Golf
+'Disc Golf': 'Disc Golf'
 Dist.: Dist.
 Distance: Distance
 'Distance & Elevation': 'Distance & dénivelé'
@@ -581,7 +582,7 @@ Time: Temps
 'Time in zone': 'Temps dans la zone'
 'Times completed': 'Fois accompli'
 Title: Titre
-'To enable it, configure this in the admin panel': "Pour l'activer, cofigurer dans le panneau d'administration"
+'To enable it, configure this in the admin panel': "Pour l'activer, configurez-le dans le panneau d'administration"
 'Toggle sidebar': 'Basculer la barre latérale'
 'Top 10': 'Top 10'
 'Total distance per month': 'Distance totale par mois'
@@ -706,6 +707,7 @@ per: par
 'per hour': 'par heure'
 'reached Eddington number {number}': "a atteint le nombre d'Eddington {number}"
 rpm: rpm
+'since {date}': 'since {date}'
 to: à
 total: total
 watts: watts

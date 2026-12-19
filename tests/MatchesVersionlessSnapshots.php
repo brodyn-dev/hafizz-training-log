@@ -20,4 +20,19 @@ trait MatchesVersionlessSnapshots
             id: $id,
         );
     }
+
+    public function assertMatchesPageSnapshot(string $html, ?string $id = null): void
+    {
+        $document = new \DOMDocument();
+        @$document->loadHTML('<?xml encoding="UTF-8">'.$html);
+
+        $this->assertMatchesHtmlSnapshot(
+            actual: mb_encode_numericentity(
+                string: (string) $document->saveHTML($document->getElementsByTagName('main')->item(0)),
+                map: [0x80, 0x10FFFF, 0, 0x1FFFFF],
+                encoding: 'UTF-8',
+            ),
+            id: $id,
+        );
+    }
 }

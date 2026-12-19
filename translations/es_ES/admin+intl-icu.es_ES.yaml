@@ -117,9 +117,6 @@ Clear: Borrar
 'Clear filters': 'Borrar filtros'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Haz clic en el mapa para establecer el centro o arrastra el marcador para ajustarlo.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Haz clic en el mapa para establecer la ubicación o arrastra el marcador para ajustarla.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Cerrar
@@ -141,10 +138,10 @@ Configured: Configurado
 'Continues to next rule': 'Continúa con la siguiente regla'
 'Copy this API key': 'Copiar esta clave API'
 'Copy this MCP key': 'Copy this MCP key'
-'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cover image': 'Cover image'
 'Create collection': 'Create collection'
 'Created on': 'Created on'
+'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cron expression': 'Expresión cron'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Expresión cron que especifica cuándo debe ejecutarse la acción, por ejemplo, '0 14 * * *' se ejecuta todos los días a las 14:00. Visita crontab.guru para obtener ayuda."
 Custom: Custom
@@ -205,6 +202,8 @@ Enable: Enable
 'Enable Strava webhooks': 'Activar webhooks de Strava'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.'
 Enabled: Activado
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
 Endpoint: Endpoint
 'Ends near': 'Termina cerca de'
 'Ends near start': 'Termina cerca del inicio'
@@ -250,7 +249,8 @@ General: General
 'Group activities into trips and events, and they will appear here.': 'Group activities into trips and events, and they will appear here.'
 'Group activity': 'Actividad en grupo'
 'Has images': 'Has images'
-Heatmap: 'Mapa de calor'
+'Heatmap style': 'Heatmap style'
+'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Ocultar fotos para tipos de deporte'
 'History of cycling FTP. Needed to calculate activity stress level.': 'Historial de FTP de ciclismo. Necesario para calcular el nivel de estrés de la actividad.'
 'History of running FTP. Needed to calculate activity stress level.': 'Historial de FTP de carrera. Necesario para calcular el nivel de estrés de la actividad.'
@@ -300,7 +300,7 @@ Latitude: Latitud
 'Local backup': 'Local backup'
 Locale: Idioma
 'Locate by time': 'Locate by time'
-'Locating...': 'Locating...'
+Locating...: Locating...
 'Location set': 'Location set'
 Log: Registro
 'Log maintenance': 'Registrar mantenimiento'
@@ -371,10 +371,14 @@ Notifications: Notifications
 'Notify when an import was successful': 'Notificar cuando una importación sea exitosa'
 'Number of activities to display': 'Número de actividades a mostrar'
 'Number of challenges to display': 'Número de retos a mostrar'
+'Number of days to display': 'Number of days to display'
 'Number of milestones to display': 'Número de hitos a mostrar'
+'Number of months to display': 'Number of months to display'
 'Number of new activities to process per import': 'Número de nuevas actividades a procesar por importación'
 'Number of tasks to display': 'Número de tareas a mostrar'
+'Number of weeks to display': 'Number of weeks to display'
 'Number of widgets of this type you already have configured.': 'Número de widgets de este tipo que ya tienes configurados.'
+'Number of years to display': 'Number of years to display'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Mostrar solo actividades con mapa'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
@@ -418,7 +422,7 @@ Radius: Radio
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Registrar mantenimiento'
 'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for 7 days': 'Recordarme durante 7 días'
+'Remember me for {days} days': 'Recordarme durante {days} días'
 Remove: Quitar
 'Remove Eddington': 'Quitar Eddington'
 'Remove action': 'Quitar acción'
@@ -498,7 +502,6 @@ Settings: Ajustes
 'Short date format': 'Formato de fecha corta'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Atajos que el usuario puede elegir en el asistente de entrenamiento. No añadas una barra inclinada al principio del comando.'
 'Show in dashboard widget': 'Mostrar en el widget del panel de control'
-'Show last X years by default': 'Mostrar los últimos X años por defecto'
 'Show options': 'Mostrar opciones'
 'Show password': 'Mostrar contraseña'
 'Showing {first} - {last} of {total}': 'Mostrando del {first} al {last} de {total}'
@@ -540,7 +543,7 @@ Success: Éxito
 'Suggest with AI': 'Suggest with AI'
 Suggested: Suggested
 'Suggested trips': 'Suggested trips'
-'Suggesting...': 'Suggesting...'
+Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Domingo
 'Supported types': 'Tipos soportados'
@@ -600,6 +603,7 @@ Tasks: Tareas
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Este componente está montado en múltiples equipamientos, elige al que le hiciste el mantenimiento.'
+'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'Esto solo elimina el registro de importación, la actividad importada se mantiene.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Esta página muestra una clave diferente cada vez que se abre, y solo se aplica la que está en tu archivo de entorno.'
 'This photo could not be read.': 'This photo could not be read.'
@@ -632,6 +636,7 @@ Until: Until
 'Upload files': 'Subir archivos'
 Uploaded: Subido
 Uploading...: Subiendo...
+'Use a different map style for the heatmap': 'Use a different map style for the heatmap'
 'Use the route map as cover': 'Use the route map as cover'
 'Used to calculate the training load of this activity': 'Used to calculate the training load of this activity'
 Username: 'Nombre de usuario'
@@ -650,6 +655,7 @@ Weigh-ins: Weigh-ins
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Si está marcado, no se procesarán más reglas una vez que esta coincida. Desmárcalo para permitir que también se ejecuten las reglas posteriores. Éstas pueden sobrescribir los cambios de esta regla.'
 'When disabled, gear marked as retired is left out of the chart.': 'Si está desactivado, el equipamiento marcado como retirado no se incluye en el gráfico.'
 'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'Si está desactivado, hacer scroll sobre un mapa hace zoom en lugar de desplazar la página.'
+'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'When disabled, the heatmap uses the same map style and tile layers as the other maps.'
 'When enabled, activities without a route, like indoor rides, are left out.': 'Si está activado, se omiten las actividades sin ruta, como el ciclismo indoor.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Si está activado, se omite el equipamiento marcado como retirado. Sus componentes no aumentarán el uso y no se hará seguimiento de su mantenimiento.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Si está configurado, las peticiones al panel de administración desde cualquier otra dirección IP serán rechazadas.'
@@ -688,7 +694,7 @@ exactly: exactamente
 'exactly at': 'exactamente a las'
 ftp: ftp
 'greater than': 'mayor que'
-'high': 'high'
+high: high
 'hours used': 'horas usadas'
 is: es
 'is none of': 'no es ninguno de'
@@ -696,9 +702,9 @@ is: es
 'is one of': 'es uno de'
 'kilometers used': 'kilómetros usados'
 'less than': 'menor que'
-'low': 'low'
+low: low
 'max {max} MB each': 'máx {max} MB cada uno'
-'medium': 'medium'
+medium: medium
 'miles used': 'millas usadas'
 minutes: minutos
 'on': el

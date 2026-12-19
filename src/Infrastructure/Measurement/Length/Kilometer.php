@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Length;
 
-use App\Infrastructure\Measurement\Metric;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class Kilometer implements ConvertableToMeter, Metric
+final readonly class Kilometer implements ConvertableToMeter, ConvertableToUnitSystem
 {
     use ProvideMeasurementUnit;
 
-    public const float FACTOR_TO_MILES = 0.621371;
     public const float FACTOR_TO_NAUTICAL_MILES = 0.5399568;
 
     public function getSymbol(): string
@@ -23,7 +21,7 @@ final readonly class Kilometer implements ConvertableToMeter, Metric
 
     public function toMiles(): Mile
     {
-        return Mile::from($this->value * self::FACTOR_TO_MILES);
+        return Mile::from($this->value / Mile::FACTOR_TO_KM);
     }
 
     public function toNauticalMiles(): NauticalMile
@@ -37,11 +35,6 @@ final readonly class Kilometer implements ConvertableToMeter, Metric
             return $this;
         }
 
-        return $this->toMiles();
-    }
-
-    public function toImperial(): Unit
-    {
         return $this->toMiles();
     }
 

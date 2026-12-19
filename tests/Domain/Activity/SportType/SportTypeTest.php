@@ -25,20 +25,19 @@ class SportTypeTest extends ContainerTestCase
         $this->assertMatchesJsonSnapshot($snapshot);
     }
 
-    public function testGetVelocityDisplayPreference(): void
+    public function testGetVelocityUnit(): void
     {
         $snapshot = [];
         foreach (SportType::cases() as $sportType) {
-            $snapshot[$sportType->value] = $sportType->getVelocityDisplayPreference()::class;
+            $snapshot[$sportType->value] = $sportType->getVelocityUnit()->name;
 
-            $this->assertInstanceOf($sportType->getVelocityDisplayPreference()::class, $sportType->toDisplayVelocity(KmPerHour::from(10)));
-            $this->assertSame($sportType->getVelocityDisplayPreference() instanceof Pace, $sportType->displaysPace());
+            $this->assertSame($sportType->getVelocityUnit()->convert(KmPerHour::from(10)) instanceof Pace, $sportType->getVelocityUnit()->isPace());
         }
         $this->assertMatchesJsonSnapshot($snapshot);
 
-        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm(), SportType::RUN->toDisplayVelocity(KmPerHour::from(10)));
-        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter(), SportType::POOL_SWIM->toDisplayVelocity(KmPerHour::from(10)));
-        $this->assertEquals(KmPerHour::from(10)->toKnots(), SportType::SAIL->toDisplayVelocity(KmPerHour::from(10)));
+        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm(), SportType::RUN->getVelocityUnit()->convert(KmPerHour::from(10)));
+        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter(), SportType::POOL_SWIM->getVelocityUnit()->convert(KmPerHour::from(10)));
+        $this->assertEquals(KmPerHour::from(10)->toKnots(), SportType::SAIL->getVelocityUnit()->convert(KmPerHour::from(10)));
     }
 
     public function testSupportsShiftingStats(): void
@@ -79,12 +78,19 @@ class SportTypeTest extends ContainerTestCase
             foreach (UnitSystem::cases() as $unitSystem) {
                 $snapshot[$sportType->value][$unitSystem->value] = [
                     'distance' => $sportType->distanceSymbol($unitSystem),
-                    'speed' => $sportType->speedSymbol($unitSystem),
+                    'speed' => $sportType->getVelocityUnit()->speedSymbol($unitSystem),
                     'distancePrecision' => $sportType->getDistancePrecision(),
                 ];
             }
         }
         $this->assertMatchesJsonSnapshot($snapshot);
+
+        $this->assertSame('km/h', SportType::RIDE->getVelocityUnit()->symbol(UnitSystem::METRIC));
+        $this->assertSame('mph', SportType::RIDE->getVelocityUnit()->symbol(UnitSystem::IMPERIAL));
+        $this->assertSame('kn', SportType::SAIL->getVelocityUnit()->symbol(UnitSystem::IMPERIAL));
+        $this->assertSame('/km', SportType::RUN->getVelocityUnit()->symbol(UnitSystem::METRIC));
+        $this->assertSame('/mi', SportType::RUN->getVelocityUnit()->symbol(UnitSystem::IMPERIAL));
+        $this->assertSame('/100m', SportType::POOL_SWIM->getVelocityUnit()->symbol(UnitSystem::IMPERIAL));
     }
 
     public function testGetTranslations(): void

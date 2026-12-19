@@ -42,13 +42,20 @@ RUN set -eux; \
         xml \
         xmlreader \
         xmlwriter \
-        pcntl \
-        zstd;
+        pcntl;
+
+# hadolint ignore=DL3018
+RUN set -eux; \
+	apk add --no-cache --virtual .zstd-build-deps $PHPIZE_DEPS zstd-dev; \
+	curl -fsSL -o pie.phar https://github.com/php/pie/releases/download/1.5.5/pie.phar; \
+	php -d memory_limit=1024M pie.phar install kjdev/zstd; \
+	rm pie.phar; \
+	apk del .zstd-build-deps
 
 # Install Shoutrrr.
 ARG TARGETARCH
 ENV TARGETARCH=${TARGETARCH}
-ARG SHOUTRRR_VERSION="0.26.0"
+ARG SHOUTRRR_VERSION="0.27.0"
 
 RUN if [ "${TARGETARCH}" = "arm64" ]; then \
       curl -fL -o shoutrrr.tar.gz "https://github.com/nicholas-fedor/shoutrrr/releases/download/v$SHOUTRRR_VERSION/shoutrrr_linux_arm64v8_${SHOUTRRR_VERSION}.tar.gz"; \

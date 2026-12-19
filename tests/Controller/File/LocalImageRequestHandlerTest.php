@@ -143,16 +143,28 @@ class LocalImageRequestHandlerTest extends ContainerTestCase
         $this->assertNull($response->getEtag());
     }
 
-    public function testItServesGearImagesWithALongLivedPrivateCacheHeader(): void
+    #[DataProvider('provideServableImages')]
+    public function testItServesImagesWithALongLivedPrivateCacheHeader(string $path): void
     {
-        $this->fileStorage->write('gear/bike.png', self::PNG_BYTES, []);
+        $this->fileStorage->write($path, self::PNG_BYTES, []);
 
         $handler = $this->handler(demoModeIsEnabled: false, loggedIn: false);
-        $response = $handler->handle('gear/bike.png');
+        $response = $handler->handle($path);
 
         $this->assertInstanceOf(StreamedResponse::class, $response);
         $this->assertEquals('immutable, max-age=31536000, private', $response->headers->get('Cache-Control'));
         $this->assertEquals(self::PNG_BYTES, $this->captureStreamedContent($response));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideServableImages(): iterable
+    {
+        yield 'activity collection cover' => ['activity-collections/cover.png'];
+        yield 'challenge logo' => ['challenges/logo.png'];
+        yield 'gear' => ['gear/bike.png'];
+        yield 'gear maintenance' => ['gear-maintenance/chain.png'];
     }
 
     #[DataProvider('provideUnservablePaths')]
@@ -161,6 +173,10 @@ class LocalImageRequestHandlerTest extends ContainerTestCase
         $this->fileStorage->write('logs/strava.log', 'secret', []);
         $this->fileStorage->write('strava-challenge-history.html', '<html></html>', []);
         $this->fileStorage->write('gear/logo.svg', '<svg></svg>', []);
+        $this->fileStorage->write('activities/photo.png', self::PNG_BYTES, []);
+        $this->fileStorage->write('Activities/photo.png', self::PNG_BYTES, []);
+        $this->fileStorage->write('activitieſ/photo.png', self::PNG_BYTES, []);
+        $this->fileStorage->write('logs/photo.png', self::PNG_BYTES, []);
 
         $handler = $this->handler(demoModeIsEnabled: false, loggedIn: false);
 
@@ -178,6 +194,13 @@ class LocalImageRequestHandlerTest extends ContainerTestCase
         yield 'path traversal' => ['../database/dreeve.db'];
         yield 'missing file' => ['gear/missing.png'];
         yield 'svg' => ['gear/logo.svg'];
+        yield 'leading slash' => ['/activities/photo.png'];
+        yield 'current directory segment' => ['./activities/photo.png'];
+        yield 'backslash' => ['.\\activities/photo.png'];
+        yield 'activity photo' => ['activities/photo.png'];
+        yield 'activity photo in other casing' => ['Activities/photo.png'];
+        yield 'activity photo in other unicode casing' => ['activitieſ/photo.png'];
+        yield 'image outside the servable directories' => ['logs/photo.png'];
     }
 
     private function handler(bool $demoModeIsEnabled, bool $loggedIn): LocalImageRequestHandler

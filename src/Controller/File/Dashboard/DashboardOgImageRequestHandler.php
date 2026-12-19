@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller\File\Dashboard;
 
-use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Dashboard\DashboardOpenGraphImage;
 use App\Infrastructure\Http\Response\CachePolicy;
 use App\Infrastructure\Http\Response\PngResponse;
+use App\Infrastructure\Theme\ImageTheme;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
@@ -24,7 +24,7 @@ final readonly class DashboardOgImageRequestHandler
     #[Route(path: '/dashboard/og-image.png', name: 'dashboard_og_image', methods: ['GET'])]
     public function handle(Request $request): PngResponse
     {
-        $theme = OpenGraphImageTheme::tryFrom((string) $request->query->get('theme')) ?? OpenGraphImageTheme::LIGHT;
+        $theme = ImageTheme::fromRequest($request);
 
         return CachePolicy::public()->maxAge(Duration::fromHours(1))->applyTo(
             new PngResponse($this->dashboardOpenGraphImage->render($theme)),

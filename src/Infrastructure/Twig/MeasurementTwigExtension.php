@@ -5,15 +5,11 @@ declare(strict_types=1);
 namespace App\Infrastructure\Twig;
 
 use App\Domain\Settings\SettingsRepository;
-use App\Infrastructure\Measurement\Imperial;
-use App\Infrastructure\Measurement\Metric;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\Time\Seconds;
 use App\Infrastructure\Measurement\Unit;
-use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\Pace;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Twig\Attribute\AsTwigFilter;
@@ -23,6 +19,7 @@ final readonly class MeasurementTwigExtension
 {
     use ProvideMeasurementFormats {
         formatNumber as private formatNumberFromTrait;
+        formatDistance as private formatDistanceFromTrait;
     }
     use ProvideTimeFormats;
 
@@ -34,12 +31,8 @@ final readonly class MeasurementTwigExtension
     #[AsTwigFilter('convertMeasurement')]
     public function convertMeasurement(Unit $measurement): Unit
     {
-        $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
-        if (UnitSystem::IMPERIAL === $unitSystem && $measurement instanceof Metric) {
-            return $measurement->toImperial();
-        }
-        if (UnitSystem::METRIC === $unitSystem && $measurement instanceof Imperial) {
-            return $measurement->toMetric();
+        if ($measurement instanceof ConvertableToUnitSystem) {
+            return $measurement->toUnitSystem($this->settingsRepository->appearance()->getUnitSystem());
         }
 
         return $measurement;
@@ -54,7 +47,7 @@ final readonly class MeasurementTwigExtension
         return $this->formatNumber($measurementInScalar, $precision);
     }
 
-    #[AsTwigFilter('renderMeasurement')]
+    #[AsTwigFilter('renderMeasurement', isSafe: ['html'])]
     public function renderMeasurement(Unit $measurement, int $precision, ?string $symbolSuffix = null): string
     {
         $convertedMeasurement = $this->convertMeasurement($measurement);
@@ -92,7 +85,7 @@ final readonly class MeasurementTwigExtension
     {
         $pace = $pace->toUnitSystem($this->settingsRepository->appearance()->getUnitSystem());
 
-        return $this->formatDurationAsClock($pace->toInt());
+        return $this->formatDurationAsClock((int) round($pace->toFloat()));
     }
 
     #[AsTwigFilter('formatVelocity')]
@@ -108,14 +101,10 @@ final readonly class MeasurementTwigExtension
     #[AsTwigFilter('velocitySymbol')]
     public function velocitySymbol(Velocity $velocity): string
     {
-        return match (true) {
-            $velocity instanceof SecPer100Meter => '/100m',
-            $velocity instanceof SecPerKm => $this->getUnitSymbol('pace'),
-            default => $this->measurementSymbol($velocity),
-        };
+        return $this->measurementSymbol($velocity);
     }
 
-    #[AsTwigFilter('renderVelocity')]
+    #[AsTwigFilter('renderVelocity', isSafe: ['html'])]
     public function renderVelocity(Velocity $velocity): string
     {
         if (!$velocity instanceof Pace) {
@@ -155,6 +144,12 @@ final readonly class MeasurementTwigExtension
     public function formatNumber(?float $number, int $precision): string
     {
         return $this->formatNumberFromTrait($number, $precision);
+    }
+
+    #[AsTwigFilter('formatDistance')]
+    public function formatDistance(Unit $distance): string
+    {
+        return $this->formatDistanceFromTrait($distance);
     }
 
     #[AsTwigFilter('formatSeconds')]

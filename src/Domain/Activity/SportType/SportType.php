@@ -8,12 +8,7 @@ use App\Domain\Activity\ActivityType;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\NauticalMile;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Measurement\Velocity\KmPerHour;
-use App\Infrastructure\Measurement\Velocity\Knot;
-use App\Infrastructure\Measurement\Velocity\Pace;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
-use App\Infrastructure\Measurement\Velocity\Velocity;
+use App\Infrastructure\Measurement\Velocity\VelocityUnit;
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -101,19 +96,19 @@ enum SportType: string implements TranslatableInterface
         ], true);
     }
 
-    public function getVelocityDisplayPreference(): Velocity
+    public function getVelocityUnit(): VelocityUnit
     {
         if ($this->usesNauticalUnits()) {
-            return Knot::zero();
+            return VelocityUnit::KNOT;
         }
 
-        if (ActivityType::RUN === self::getActivityType() || ActivityType::WALK === self::getActivityType()) {
-            return SecPerKm::zero();
+        if (ActivityType::RUN === $this->getActivityType() || ActivityType::WALK === $this->getActivityType()) {
+            return VelocityUnit::SEC_PER_KM;
         }
 
         return match ($this) {
-            self::POOL_SWIM, self::OPEN_WATER_SWIM => SecPer100Meter::zero(),
-            default => KmPerHour::zero(),
+            self::POOL_SWIM, self::OPEN_WATER_SWIM => VelocityUnit::SEC_PER_100_METER,
+            default => VelocityUnit::KM_PER_HOUR,
         };
     }
 
@@ -126,37 +121,9 @@ enum SportType: string implements TranslatableInterface
         return $distance;
     }
 
-    public function displaysPace(): bool
-    {
-        return $this->getVelocityDisplayPreference() instanceof Pace;
-    }
-
-    public function toDisplayVelocity(KmPerHour $speed): Velocity
-    {
-        return match (true) {
-            $this->getVelocityDisplayPreference() instanceof SecPer100Meter => $speed->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter(),
-            $this->getVelocityDisplayPreference() instanceof SecPerKm => $speed->toMetersPerSecond()->toSecPerKm(),
-            default => $this->toDisplaySpeed($speed),
-        };
-    }
-
-    public function toDisplaySpeed(KmPerHour $speed): Knot|KmPerHour
-    {
-        if ($this->usesNauticalUnits()) {
-            return $speed->toKnots();
-        }
-
-        return $speed;
-    }
-
     public function distanceSymbol(UnitSystem $unitSystem): string
     {
         return $this->toDisplayDistance(Kilometer::from(1))->toUnitSystem($unitSystem)->getSymbol();
-    }
-
-    public function speedSymbol(UnitSystem $unitSystem): string
-    {
-        return $this->toDisplaySpeed(KmPerHour::from(1))->toUnitSystem($unitSystem)->getSymbol();
     }
 
     public function getDistancePrecision(): int

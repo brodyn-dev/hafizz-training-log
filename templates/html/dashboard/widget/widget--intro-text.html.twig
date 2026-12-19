@@ -30,12 +30,9 @@
         {% endtrans %}
     </p>
     <p class="mb-3">
-        {% set convertedDailyAverage = intro.getDailyAverage()|convertMeasurement %}
-        {% set convertedWeeklyAverage = intro.getWeeklyAverage()|convertMeasurement %}
-        {% set convertedMonthlyAverage = intro.getMonthlyAverage()|convertMeasurement %}
-        {% set dailyAverage = numberTagOpen ~ convertedDailyAverage.toFloat()|formatNumber(0) ~ ' ' ~ convertedDailyAverage.getSymbol() ~ numberTagClose %}
-        {% set weeklyAverage = numberTagOpen ~ convertedWeeklyAverage.toFloat()|formatNumber(0) ~ ' ' ~ convertedWeeklyAverage.getSymbol() ~ numberTagClose %}
-        {% set monthlyAverage = numberTagOpen ~ convertedMonthlyAverage.toFloat()|formatNumber(0) ~ ' ' ~ convertedMonthlyAverage.getSymbol() ~ numberTagClose %}
+        {% set dailyAverage = numberTagOpen ~ intro.getDailyAverage() ~ numberTagClose %}
+        {% set weeklyAverage = numberTagOpen ~ intro.getWeeklyAverage() ~ numberTagClose %}
+        {% set monthlyAverage = numberTagOpen ~ intro.getMonthlyAverage() ~ numberTagClose %}
         {% trans with {'{dailyAverage}': dailyAverage, '{weeklyAverage}': weeklyAverage, '{monthlyAverage}': monthlyAverage} %}
             On average that's {dailyAverage} a day, {weeklyAverage} a week, and {monthlyAverage} a month.
         {% endtrans %}

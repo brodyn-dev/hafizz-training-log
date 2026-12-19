@@ -27,28 +27,32 @@ class YearlyStatsWidgetTest extends ContainerTestCase
     public static function provideInvalidConfig(): iterable
     {
         $config = WidgetConfiguration::empty();
-        yield 'missing "enableLastXYearsByDefault" key' => [$config, 'Configuration item "enableLastXYearsByDefault" is required for YearlyDistancesWidget.'];
+        yield 'missing "yearsToDisplay" key' => [$config, 'Configuration item "yearsToDisplay" is required for YearlyDistancesWidget.'];
 
         $config = WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 'invalid');
-        yield 'invalid "enableLastXYearsByDefault" key' => [$config, 'Configuration item "enableLastXYearsByDefault" must be an integer.'];
+            ->add('yearsToDisplay', 'invalid');
+        yield 'invalid "yearsToDisplay" key' => [$config, 'Configuration item "yearsToDisplay" must be an integer.'];
 
         $config = WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 5);
+            ->add('yearsToDisplay', 0);
+        yield 'too small "yearsToDisplay" key' => [$config, 'Configuration item "yearsToDisplay" must be set to a value of 1 or greater.'];
+
+        $config = WidgetConfiguration::empty()
+            ->add('yearsToDisplay', 5);
         yield 'missing "metricsDisplayOrder" key' => [$config, 'Configuration item "metricsDisplayOrder" is required for YearlyDistancesWidget.'];
 
         $config = WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 5)
+            ->add('yearsToDisplay', 5)
             ->add('metricsDisplayOrder', 'invalid');
         yield 'invalid "metricsDisplayOrder" key' => [$config, 'Configuration item "metricsDisplayOrder" must be an array.'];
 
         $config = WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 5)
+            ->add('yearsToDisplay', 5)
             ->add('metricsDisplayOrder', [1, 2, 3, 4]);
         yield 'invalid number of items in "metricsDisplayOrder"' => [$config, 'Configuration item "metricsDisplayOrder" must contain all 3 metrics.'];
 
         $config = WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 5)
+            ->add('yearsToDisplay', 5)
             ->add('metricsDisplayOrder', ['test', 2, 3]);
         yield 'invalid value in "metricsDisplayOrder"' => [$config, 'Configuration item "metricsDisplayOrder" contains invalid value "test".'];
     }

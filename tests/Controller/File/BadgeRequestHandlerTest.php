@@ -44,7 +44,35 @@ class BadgeRequestHandlerTest extends ControllerWebTestCase
         );
         $this->assertResponseHeaderSame(
             'X-Dreeve-Cache-Tags',
-            'settings.appearance, activities, challenges, settings.general',
+            'settings.appearance, activities, settings.general',
+        );
+        $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
+    }
+
+    public function testRenderDarkDreeveBadge(): void
+    {
+        $this->provideFullTestSet();
+
+        $this->client->request('GET', '/badge/dreeve.svg?theme=dark');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringEndsWith(
+            'badge.dreeve.dark',
+            (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
+        );
+        $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
+    }
+
+    public function testRenderDarkPersonalBestBadge(): void
+    {
+        $this->provideFullTestSet();
+
+        $this->client->request('GET', '/badge/pb/ride.svg?theme=dark');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringEndsWith(
+            'badge.pb.ride.dark',
+            (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
         $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
     }

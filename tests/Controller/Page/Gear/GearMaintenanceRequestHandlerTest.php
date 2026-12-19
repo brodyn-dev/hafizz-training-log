@@ -34,6 +34,7 @@ use App\Tests\Domain\Gear\Maintenance\GearComponentBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
 use App\Tests\MatchesVersionlessSnapshots;
 use Money\Money;
+use Symfony\Component\DomCrawler\Crawler;
 
 class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
 {
@@ -135,7 +136,7 @@ class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
             'X-Dreeve-Cache-Tags',
             'settings.appearance, gear.maintenance, activities, gear',
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderWithAComponentThatIsNotFitted(): void
@@ -160,11 +161,18 @@ class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
         );
         $this->seedActivity();
 
-        $this->client->request('GET', '/gear/maintenance');
+        $crawler = $this->client->request('GET', '/gear/maintenance');
 
         $this->assertResponseIsSuccessful();
         $this->assertStringNotContainsString('Old chain', (string) $this->client->getResponse()->getContent());
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertCount(1, $crawler->filter('details'));
+        $this->assertStringContainsString('Installed on Winter wheelset', $crawler->filter('details')->text());
+        $notFitted = $crawler->filterXPath('//h3[normalize-space()="Not fitted"]/parent::div');
+        $this->assertCount(1, $notFitted);
+        $this->assertSame(
+            ['Spare wheelset', 'Summer wheelset'],
+            $notFitted->filter('h5')->each(static fn (Crawler $heading): string => trim($heading->text())),
+        );
     }
 
     public function testRenderWhenTheFeatureIsNotEnabled(): void

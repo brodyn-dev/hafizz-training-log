@@ -1,6 +1,10 @@
 const initializedTabLists = new WeakSet();
 
 const showTab = ($tabs, $activeTab) => {
+    if (!$activeTab) {
+        return;
+    }
+
     $tabs.forEach(($tab) => {
         const isActive = $tab === $activeTab;
         $tab.classList.toggle('active', isActive);
@@ -23,7 +27,8 @@ export default function initTabs(rootNode) {
 
         initializedTabLists.add($tabList);
 
-        showTab($tabs, $tabs.find(($tab) => $tab.getAttribute('aria-selected') === 'true') ?? $tabs[0]);
+        const $defaultTab = $tabList.hasAttribute('data-tabs-no-default') ? null : $tabs[0];
+        showTab($tabs, $tabs.find(($tab) => $tab.getAttribute('aria-selected') === 'true') ?? $defaultTab);
 
         $tabs.forEach(($tab) => {
             $tab.addEventListener('click', (event) => {

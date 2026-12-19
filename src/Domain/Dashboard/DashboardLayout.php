@@ -38,7 +38,7 @@ final readonly class DashboardLayout implements \IteratorAggregate
             ['id' => 'dashboardWidget-peakPowerOutputs', 'widget' => 'peakPowerOutputs', 'width' => 50],
             ['id' => 'dashboardWidget-heartRateZones', 'widget' => 'heartRateZones', 'width' => 50],
             ['id' => 'dashboardWidget-monthlyStats', 'widget' => 'monthlyStats', 'width' => 66, 'config' => [
-                'enableLastXYearsByDefault' => 10, 'metricsDisplayOrder' => ['distance', 'movingTime', 'elevation'],
+                'yearsToDisplay' => 10, 'metricsDisplayOrder' => ['distance', 'movingTime', 'elevation'],
             ]],
             ['id' => 'dashboardWidget-mostRecentMilestones', 'widget' => 'mostRecentMilestones', 'width' => 33, 'config' => ['numberOfMilestonesToDisplay' => 5]],
             ['id' => 'dashboardWidget-trainingLoad', 'widget' => 'trainingLoad', 'width' => 100],
@@ -46,7 +46,7 @@ final readonly class DashboardLayout implements \IteratorAggregate
             ['id' => 'dashboardWidget-dayTimeStats', 'widget' => 'dayTimeStats', 'width' => 50],
             ['id' => 'dashboardWidget-distanceBreakdown', 'widget' => 'distanceBreakdown', 'width' => 50],
             ['id' => 'dashboardWidget-gearStats', 'widget' => 'gearStats', 'width' => 50, 'config' => ['includeRetiredGear' => true]],
-            ['id' => 'dashboardWidget-yearlyStats', 'widget' => 'yearlyStats', 'width' => 100, 'config' => ['enableLastXYearsByDefault' => 10, 'metricsDisplayOrder' => ['distance', 'movingTime', 'elevation']]],
+            ['id' => 'dashboardWidget-yearlyStats', 'widget' => 'yearlyStats', 'width' => 100, 'config' => ['yearsToDisplay' => 10, 'metricsDisplayOrder' => ['distance', 'movingTime', 'elevation']]],
             ['id' => 'dashboardWidget-zwiftStats', 'widget' => 'zwiftStats', 'width' => 50],
             ['id' => 'dashboardWidget-ftpHistory', 'widget' => 'ftpHistory', 'width' => 50],
             ['id' => 'dashboardWidget-challengeConsistency', 'widget' => 'challengeConsistency', 'width' => 50, 'config' => ['challenges' => []]],

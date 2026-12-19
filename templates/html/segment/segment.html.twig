@@ -16,7 +16,6 @@
         } %}
     {% endif %}
 </div>
-{% autoescape false %}
 <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-6">
     <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
@@ -148,7 +147,7 @@
                     <div class="grid grid-cols-3 gap-3">
                         <div class="rounded-lg bg-gray-50 p-3">
                             <div class="text-xxs uppercase text-gray-500 tracking-wider">{{ "Speed"|trans }}</div>
-                            {% set bestEffortSpeed = bestEffortActivity.getSportType().toDisplayVelocity(bestEffort.getAverageSpeed()) %}
+                            {% set bestEffortSpeed = bestEffortActivity.getSportType().getVelocityUnit().convert(bestEffort.getAverageSpeed()) %}
                             <div class="flex flex-wrap items-baseline gap-x-1 mt-0.5">
                                 <span class="text-xl font-black tracking-tight text-gray-900">{{ bestEffortSpeed|formatVelocity }}</span>
                                 <span class="text-xs font-medium text-gray-500">{{ bestEffortSpeed|velocitySymbol }}</span>
@@ -214,10 +213,10 @@
                             </div>
                         </td>
                         <td>
-                            {{ activity.getSportType().toDisplayVelocity(segmentEffort.getAverageSpeed())|renderVelocity }}
+                            {{ activity.getSportType().getVelocityUnit().convert(segmentEffort.getAverageSpeed())|renderVelocity }}
                         </td>
                         <td>
-                            {{ segmentEffort.getAverageHeartRate() ?? '<span class="text-gray-300">-</span>' }}
+                            {% if segmentEffort.getAverageHeartRate() is not null %}{{ segmentEffort.getAverageHeartRate() }}{% else %}<span class="text-gray-300">-</span>{% endif %}
                         </td>
                         <td>
                             {% if segmentEffort.getAverageWatts() %}
@@ -253,4 +252,3 @@
         {% endif %}
     </section>
 </div>
-{% endautoescape %}

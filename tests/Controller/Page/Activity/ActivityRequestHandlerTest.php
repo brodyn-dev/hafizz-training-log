@@ -93,7 +93,26 @@ class ActivityRequestHandlerTest extends AdminWebTestCase
             'settings.appearance, activities.9756441741, gear, activity.collections, settings.security, settings.general, settings.athleteWeight, settings.athleteFtp, media.items.aea2d7b4-53a7-11ee-a5e1-9a34a3268d74',
         );
         $this->assertStringNotContainsString('Not this one', (string) $this->client->getResponse()->getContent());
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
+    }
+
+    public function testRenderEscapesTheActivityName(): void
+    {
+        $this->provideFullTestSet();
+        $activityId = ActivityId::fromUnprefixed('123456789');
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            activity: ActivityBuilder::fromDefaults()
+                ->withActivityId($activityId)
+                ->withName('<img src=x onerror=alert(1)>')
+                ->build(),
+            rawData: [],
+        ));
+
+        $this->client->request('GET', '/activities/'.$activityId);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', '<img src=x onerror=alert(1)>');
+        $this->assertSelectorNotExists('img[onerror]');
     }
 
     public function testRenderForAVirtualRide(): void
@@ -103,7 +122,15 @@ class ActivityRequestHandlerTest extends AdminWebTestCase
         $this->client->request('GET', '/activities/activity-9542782314');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSelectorTextContains('h1', 'Morning Ride');
+        $this->assertSelectorTextContains('main', 'Rainy, 18.0');
+        $this->assertSelectorTextContains('main', '82% humidity');
+        $this->assertSelectorTextContains('main', '20.1km/h SW');
+        $this->assertSelectorNotExists('[data-light-gallery]');
+        $this->assertSelectorTextNotContains('main', 'Time in zone');
+        $this->assertSelectorNotExists('[data-leaflet]');
+        $this->assertSelectorNotExists('[data-echarts-options-url]');
+        $this->assertSelectorTextNotContains('main', 'Distribution');
     }
 
     #[DataProvider('provideSportTypesWithTheirOwnTemplate')]
@@ -153,7 +180,7 @@ class ActivityRequestHandlerTest extends AdminWebTestCase
         $this->client->request('GET', '/activities/'.$activityId);
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public static function provideSportTypesWithTheirOwnTemplate(): \Generator

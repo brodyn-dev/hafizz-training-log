@@ -13,56 +13,50 @@ final readonly class OpenGraphImageCanvas
     private const int PADDING = 72;
     private const int AVATAR_SIZE = 112;
 
-    private \GdImage $image;
-
     public function __construct(
         private KernelProjectDir $kernelProjectDir,
-        private OpenGraphImageTheme $theme,
     ) {
-        $this->image = imagecreatetruecolor(self::WIDTH, self::HEIGHT);
-        imagefill($this->image, 0, 0, $this->color($this->theme->backgroundColor()));
-        imagefilledrectangle($this->image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color(0x5F7A4D));
     }
 
-    public function drawHeader(string $athleteName, ?string $profilePicture): void
+    public function draw(OpenGraphCard $card): string
     {
+        $palette = $card->getTheme()->palette();
+        $image = imagecreatetruecolor(self::WIDTH, self::HEIGHT);
+        imagefill($image, 0, 0, $this->color($image, $palette->getBackground()));
+        imagefilledrectangle($image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color($image, '#5F7A4D'));
+
         $athleteX = self::PADDING;
-        if (($avatar = $this->avatar($profilePicture)) instanceof \GdImage) {
-            imagecopy($this->image, $avatar, self::PADDING, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE);
+        if (($avatar = $this->avatar($card->getProfilePicture())) instanceof \GdImage) {
+            imagecopy($image, $avatar, self::PADDING, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE);
             $athleteX += self::AVATAR_SIZE + 28;
         }
-        imagettftext($this->image, 30, 0, $athleteX, self::PADDING + 70, $this->color($this->theme->textColor()), $this->font('Bold'), $this->withoutEmoji($athleteName));
+        imagettftext($image, 30, 0, $athleteX, self::PADDING + 70, $this->color($image, $palette->getText()), $this->font('Bold'), $this->withoutEmoji($card->getAthleteName()));
 
         $logo = imagecreatefrompng($this->kernelProjectDir.'/public/assets/images/manifest/icon-512.png') ?: throw new \RuntimeException('Could not load the Dreeve logo');
-        imagecopyresampled($this->image, $logo, self::WIDTH - self::PADDING - self::AVATAR_SIZE, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE, imagesx($logo), imagesy($logo));
-    }
+        imagecopyresampled($image, $logo, self::WIDTH - self::PADDING - self::AVATAR_SIZE, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE, imagesx($logo), imagesy($logo));
 
-    public function drawText(string $text, int $size, int $y, string $weight, int $color, int $maxLines = 1, int $lineHeight = 0): void
-    {
-        foreach ($this->wrap($this->withoutEmoji($text), $size, $this->font($weight), $maxLines) as $i => $line) {
-            imagettftext($this->image, $size, 0, self::PADDING, $y + $i * $lineHeight, $this->color($color), $this->font($weight), $line);
-        }
-    }
+        $this->drawText($image, $card->getSubtitle(), 24, 262, 'Regular', $palette->getMuted());
+        $this->drawText($image, $card->getTitle(), 48, 336, 'Bold', $palette->getText(), 2, 70);
 
-    /**
-     * @param array<string, string> $stats
-     */
-    public function drawStats(array $stats, int $labelY, int $valueY, int $valueSize): void
-    {
+        $stats = $card->getStats();
         $columnWidth = intdiv(self::WIDTH - 2 * self::PADDING, count($stats));
         foreach (array_keys($stats) as $i => $label) {
             $x = self::PADDING + $i * $columnWidth;
-            imagettftext($this->image, 18, 0, $x, $labelY, $this->color($this->theme->mutedColor()), $this->font('Regular'), mb_strtoupper($label));
-            imagettftext($this->image, $valueSize, 0, $x, $valueY, $this->color($this->theme->textColor()), $this->font('Bold'), $stats[$label]);
+            imagettftext($image, 18, 0, $x, 486, $this->color($image, $palette->getMuted()), $this->font('Regular'), mb_strtoupper((string) $label));
+            imagettftext($image, $card->getStatsValueSize(), 0, $x, $card->getStatsValueY(), $this->color($image, $palette->getText()), $this->font('Bold'), $stats[$label]);
         }
-    }
 
-    public function toPng(): string
-    {
         ob_start();
-        imagepng($this->image);
+        imagepng($image);
 
         return (string) ob_get_clean();
+    }
+
+    private function drawText(\GdImage $image, string $text, int $size, int $y, string $weight, string $color, int $maxLines = 1, int $lineHeight = 0): void
+    {
+        foreach ($this->wrap($this->withoutEmoji($text), $size, $this->font($weight), $maxLines) as $i => $line) {
+            imagettftext($image, $size, 0, self::PADDING, $y + $i * $lineHeight, $this->color($image, $color), $this->font($weight), $line);
+        }
     }
 
     private function avatar(?string $profilePicture): ?\GdImage
@@ -158,8 +152,10 @@ final readonly class OpenGraphImageCanvas
         return $this->kernelProjectDir.'/resources/fonts/Inter-'.$weight.'.ttf';
     }
 
-    private function color(int $hex): int
+    private function color(\GdImage $image, string $hex): int
     {
-        return (int) imagecolorallocate($this->image, ($hex >> 16) & 0xFF, ($hex >> 8) & 0xFF, $hex & 0xFF);
+        $rgb = (int) hexdec(ltrim($hex, '#'));
+
+        return (int) imagecolorallocate($image, ($rgb >> 16) & 0xFF, ($rgb >> 8) & 0xFF, $rgb & 0xFF);
     }
 }

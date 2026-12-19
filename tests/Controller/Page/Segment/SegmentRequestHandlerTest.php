@@ -43,7 +43,7 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
             'X-Dreeve-Cache-Tags',
             'settings.appearance, segments.1, gear, activities.9542782314',
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderWithHeartRateData(): void
@@ -77,10 +77,17 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
                 ->build()
         );
 
-        $this->client->request('GET', '/segments/segment-10');
+        $crawler = $this->client->request('GET', '/segments/segment-10');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSame(
+            [['1', '10s', '-', '145'], ['2', '11s', '+1s', '162']],
+            $crawler->filter('table.data-table tbody tr')->each(
+                fn (Crawler $row): array => [$row->filter('td')->eq(0)->text(), $row->filter('td')->eq(1)->text(), $row->filter('td')->eq(2)->text(), $row->filter('td')->eq(5)->text()],
+            ),
+        );
+        $this->assertCount(2, $crawler->filter('[data-echarts-options]'));
+        $this->assertCount(1, $crawler->filterXPath('//h3[normalize-space()="Effort vs heart rate"]'));
     }
 
     public function testRenderWithASingleHeartRateEffort(): void
@@ -181,6 +188,23 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Custom segment');
         $this->assertSelectorNotExists('a[href^="https://www.strava.com/segments/"]');
+    }
+
+    public function testRenderEscapesTheSegmentName(): void
+    {
+        $this->provideFullTestSet();
+        $this->getContainer()->get(SegmentRepository::class)->add(
+            SegmentBuilder::fromDefaults()
+                ->withSegmentId(SegmentId::fromUnprefixed('20'))
+                ->withName(Name::fromString('<img src=x onerror=alert(1)>'))
+                ->build()
+        );
+
+        $this->client->request('GET', '/segments/segment-20');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', '<img src=x onerror=alert(1)>');
+        $this->assertSelectorNotExists('img[onerror]');
     }
 
     public function testItDoesNotSwallowTheDataTableFragment(): void

@@ -59,7 +59,7 @@ class BestEffortsHistoryRequestHandlerTest extends ControllerWebTestCase
             'X-Dreeve-Cache-Tags',
             'settings.appearance, activities',
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderFilteredOnWorkoutType(): void
@@ -100,14 +100,24 @@ class BestEffortsHistoryRequestHandlerTest extends ControllerWebTestCase
                 ->build()
         );
 
-        $this->client->request('GET', '/best-efforts/Ride/10000?workoutType=race');
+        $crawler = $this->client->request('GET', '/best-efforts/Ride/10000?workoutType=race');
 
         $this->assertResponseIsSuccessful();
         $this->assertStringEndsWith(
             'best-efforts.Ride.10000.race',
             (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertStringContainsString('Workout type: Race', $crawler->filter('.filter-dropdown button')->text());
+        $this->assertSame('Race', $crawler->filter('.filter-dropdown a.text-primary')->text());
+        $this->assertSame(
+            '/best-efforts/Ride/10000?workoutType=race',
+            $crawler->filter('ul.tabs--menu-item a.active')->attr('href'),
+        );
+        $this->assertCount(1, $crawler->filter('ol a[href="/best-efforts?workoutType=race"]'));
+        $content = (string) $this->client->getResponse()->getContent();
+        $this->assertStringContainsString('<span class="font-semibold text-gray-900">25:00</span>', $content);
+        $this->assertStringNotContainsString('23:20', $content);
+        $this->assertStringNotContainsString('Virtual Rides', $content);
     }
 
     public function testItRendersEveryRideDistance(): void

@@ -22,6 +22,7 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $crawler->filter('input[name="_password"]'));
         $this->assertCount(1, $crawler->filter('input[name="_csrf_token"]'));
         $this->assertCount(0, $crawler->filter('a[href$="/admin/login/oidc"]'));
+        $this->assertSame('Remember me for 30 days', $crawler->filter('input[name="_remember_me"] + span')->text());
     }
 
     public function testAuthenticatedUsersAreRedirectedAwayFromTheLoginPage(): void
@@ -62,6 +63,28 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
         $crawler = $this->client->followRedirect();
         $this->assertResponseIsSuccessful();
         $this->assertCount(1, $crawler->filter('.text-red-700'));
+    }
+
+    public function testLoginIsThrottledAfterTooManyFailedAttempts(): void
+    {
+        for ($attempt = 1; $attempt <= 5; ++$attempt) {
+            $crawler = $this->client->request('GET', '/admin/login');
+            $this->client->submit($crawler->filter('form')->form([
+                '_username' => self::ADMIN_USERNAME,
+                '_password' => 'wrong-password',
+            ]));
+        }
+
+        $crawler = $this->client->request('GET', '/admin/login');
+        $this->client->submit($crawler->filter('form')->form([
+            '_username' => self::ADMIN_USERNAME,
+            '_password' => self::ADMIN_PASSWORD,
+        ]));
+
+        $this->assertResponseRedirects('/admin/login');
+
+        $crawler = $this->client->followRedirect();
+        $this->assertStringContainsString('Too many failed login attempts', $crawler->filter('.text-red-700')->text());
     }
 
     public function testLoggingOutRedirectsToTheLoginPage(): void

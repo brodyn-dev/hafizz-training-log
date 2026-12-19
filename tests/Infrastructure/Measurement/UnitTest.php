@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Measurement;
 
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\Length\Foot;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
@@ -61,15 +62,15 @@ class UnitTest extends TestCase
     {
         return [
             [Meter::from(0.6096), Foot::from(2)->toMeter()],
-            [Mile::from(1.242742), Kilometer::from(2)->toMiles()],
-            [Foot::from(6.561), Meter::from(2)->toFoot()],
-            [Kilometer::from(3.21868), Mile::from(2)->toKilometer()],
-            [Pound::from(22.0462), Kilogram::from(10)->toPound()],
+            [Mile::from(1.242742384474668), Kilometer::from(2)->toMiles()],
+            [Foot::from(6.561679790026246), Meter::from(2)->toFoot()],
+            [Kilometer::from(3.218688), Mile::from(2)->toKilometer()],
+            [Pound::from(22.046226218487757), Kilogram::from(10)->toPound()],
             [Kilogram::from(4.535923700000001), Pound::from(10)->toKilogram()],
-            [MilesPerHour::from(6.21371), KmPerHour::from(10)->toMph()],
-            [KmPerHour::from(16.0934), MilesPerHour::from(10)->toKmH()],
-            [Celsius::from(-12.22), Fahrenheit::from(10)->toMetric()],
-            [Fahrenheit::from(10), Celsius::from(-12.22)->toImperial()],
+            [MilesPerHour::from(6.2137119223733395), KmPerHour::from(10)->toMph()],
+            [KmPerHour::from(16.09344), MilesPerHour::from(10)->toKmH()],
+            [Celsius::from(-12.22), Fahrenheit::from(10)->toUnitSystem(UnitSystem::METRIC)],
+            [Fahrenheit::from(10), Celsius::from(-12.22)->toUnitSystem(UnitSystem::IMPERIAL)],
             [KmPerHour::from(57.6), MetersPerSecond::from(16)->toKmPerHour()],
             [SecPerKm::from(62.5), MetersPerSecond::from(16)->toSecPerKm()],
             [MetersPerSecond::from(125), SecPerKm::from(8)->toMetersPerSecond()],
@@ -79,28 +80,27 @@ class UnitTest extends TestCase
             [Meter::from(1852), NauticalMile::from(1)->toMeter()],
             [Knot::from(0.5399568), KmPerHour::from(1)->toKnots()],
             [KmPerHour::from(1.852), Knot::from(1)->toKmPerHour()],
-            [Kilogram::zero(), Pound::zero()->toMetric()],
-            [Pound::zero(), Kilogram::zero()->toImperial()],
-            [Kilometer::zero(), Mile::zero()->toMetric()],
-            [Mile::zero(), Kilometer::zero()->toImperial()],
+            [Kilogram::zero(), Pound::zero()->toUnitSystem(UnitSystem::METRIC)],
+            [Pound::zero(), Kilogram::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
+            [Kilometer::zero(), Mile::zero()->toUnitSystem(UnitSystem::METRIC)],
             [Kilometer::zero(), Kilometer::zero()->toUnitSystem(UnitSystem::METRIC)],
             [Mile::zero(), Kilometer::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
             [Meter::zero(), Meter::zero()->toUnitSystem(UnitSystem::METRIC)],
             [Foot::zero(), Meter::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
-            [Fahrenheit::from(32), Celsius::zero()->toImperial()],
-            [Celsius::from(-17.78), Fahrenheit::zero()->toMetric()],
-            [SecPerKm::from(186.4113), SecPerMile::from(300)->toMetric()],
-            [SecPerKm::from(186.4113), SecPerMile::from(300)->toSecPerKm()],
-            [SecPerKm::from(0), SecPerMile::from(0)->toMetric()],
+            [Fahrenheit::from(32), Celsius::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
+            [Celsius::from(-17.78), Fahrenheit::zero()->toUnitSystem(UnitSystem::METRIC)],
+            [SecPerKm::from(186.41135767120016), SecPerMile::from(300)->toUnitSystem(UnitSystem::METRIC)],
+            [SecPerKm::from(186.41135767120016), SecPerMile::from(300)->toSecPerKm()],
+            [SecPerKm::from(0), SecPerMile::from(0)->toUnitSystem(UnitSystem::METRIC)],
             [MetersPerSecond::from(3.333), SecPerKm::from(300)->toMetersPerSecond()],
             [MetersPerSecond::from(0), SecPerKm::from(0)->toMetersPerSecond()],
-            [SecPerMile::from(482.802), SecPerKm::from(300)->toImperial()],
-            [SecPerMile::from(0), SecPerKm::from(0)->toImperial()],
+            [SecPerMile::from(482.80320000000006), SecPerKm::from(300)->toUnitSystem(UnitSystem::IMPERIAL)],
+            [SecPerMile::from(0), SecPerKm::from(0)->toUnitSystem(UnitSystem::IMPERIAL)],
         ];
     }
 
-    #[DataProvider('provideNauticalMeasurements')]
-    public function testNauticalUnitsAreNeverConverted(NauticalMile|Knot $measurement): void
+    #[DataProvider('provideUnitSystemAgnosticMeasurements')]
+    public function testUnitSystemAgnosticUnitsAreNeverConverted(ConvertableToUnitSystem $measurement): void
     {
         foreach (UnitSystem::cases() as $unitSystem) {
             $this->assertSame(
@@ -111,13 +111,15 @@ class UnitTest extends TestCase
     }
 
     /**
-     * @return list<array{NauticalMile|Knot}>
+     * @return list<array{ConvertableToUnitSystem}>
      */
-    public static function provideNauticalMeasurements(): array
+    public static function provideUnitSystemAgnosticMeasurements(): array
     {
         return [
             [NauticalMile::from(10)],
             [Knot::from(10)],
+            [MetersPerSecond::from(10)],
+            [SecPer100Meter::from(90)],
         ];
     }
 
@@ -148,9 +150,9 @@ class UnitTest extends TestCase
         yield 'MilesPerHour' => [MilesPerHour::from(300), 'mph', '300'];
         yield 'MetersPerSecond' => [MetersPerSecond::from(300), 'm/s', '300'];
         yield 'Knot' => [Knot::from(30), 'kn', '30'];
-        yield 'SecPerKm' => [SecPerKm::from(300), 'sec/km', '300'];
-        yield 'SecPerMile' => [SecPerMile::from(150), 'sec/mi', '150'];
-        yield 'SecPer100Meter' => [SecPer100Meter::from(90), 'sec/100m', '90'];
+        yield 'SecPerKm' => [SecPerKm::from(300), '/km', '300'];
+        yield 'SecPerMile' => [SecPerMile::from(150), '/mi', '150'];
+        yield 'SecPer100Meter' => [SecPer100Meter::from(90), '/100m', '90'];
         yield 'Hour' => [Hour::from(2), 'h', '2'];
         yield 'Minute' => [Minute::from(3), 'min', '3'];
         yield 'Seconds' => [Seconds::from(4), 's', '4'];

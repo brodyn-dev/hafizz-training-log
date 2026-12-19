@@ -56,11 +56,21 @@ final readonly class WeeklyStatsWidget implements Widget, DependsOnCurrentDay
     public function getDefaultConfiguration(): WidgetConfiguration
     {
         return WidgetConfiguration::empty()
+            ->add('weeksToDisplay', 52)
             ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
+        if (!$configuration->exists('weeksToDisplay')) {
+            throw new InvalidDashboardLayout('Configuration item "weeksToDisplay" is required for WeeklyStatsWidget.');
+        }
+        if (!is_int($configuration->get('weeksToDisplay'))) {
+            throw new InvalidDashboardLayout('Configuration item "weeksToDisplay" must be an integer.');
+        }
+        if ($configuration->get('weeksToDisplay') < 1) {
+            throw new InvalidDashboardLayout('Configuration item "weeksToDisplay" must be set to a value of 1 or greater.');
+        }
         if (!$configuration->exists('metricsDisplayOrder')) {
             throw new InvalidDashboardLayout('Configuration item "metricsDisplayOrder" is required for WeeklyStatsWidget.');
         }
@@ -80,7 +90,12 @@ final readonly class WeeklyStatsWidget implements Widget, DependsOnCurrentDay
     public function render(DashboardWidgetId $dashboardWidgetId, SerializableDateTime $now, WidgetConfiguration $configuration): string
     {
         $weeklyDistanceTimeCharts = $weeksPerActivityType = [];
-        $activitiesPerActivityType = $this->activityRepository->findAll()->groupByActivityType($this->activityTypeRepository->findAll());
+        /** @var int $weeksToDisplay */
+        $weeksToDisplay = $configuration->get('weeksToDisplay');
+        $activitiesPerActivityType = $this->activityRepository->findByDateRange(
+            from: $now->startOfWeek()->subWeeks($weeksToDisplay - 1),
+            till: $now->startOfDay()->addDays(1),
+        )->groupByActivityType($this->activityTypeRepository->findAll());
 
         /** @var string[] $metricsDisplayOrder */
         $metricsDisplayOrder = $configuration->get('metricsDisplayOrder');

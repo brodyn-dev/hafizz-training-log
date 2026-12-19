@@ -34,18 +34,20 @@ final readonly class LocalImageRequestHandler
     #[Route(path: '/files/{path}', name: 'local_image', requirements: ['path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function handle(string $path): Response
     {
-        if (!$this->findServableImage($path) instanceof Path) {
+        $directory = MediaItemDirectory::tryFrom(explode('/', $path, 2)[0]);
+
+        if (!$directory?->isPubliclyServable() || !$this->findServableImage($path) instanceof Path) {
             return new Response('', Response::HTTP_NOT_FOUND);
         }
 
         $stream = $this->fileStorage->readStream($path);
 
         return CachePolicy::private()->maxAge(Duration::fromHours(365 * 24))->immutable()->applyTo(new StreamedResponse(
-            function () use ($stream): void {
+            callbackOrChunks: function () use ($stream): void {
                 fpassthru($stream);
             },
-            Response::HTTP_OK,
-            ['Content-Type' => $this->fileStorage->mimeType($path)]
+            status: Response::HTTP_OK,
+            headers: ['Content-Type' => $this->fileStorage->mimeType($path)]
         ));
     }
 
@@ -91,7 +93,7 @@ final readonly class LocalImageRequestHandler
     {
         $image = Path::fromString($path);
 
-        if ($image->containsTraversal() || !$image->isSupportedImage() || !$this->fileStorage->fileExists($path)) {
+        if (!$image->isCanonical() || !$image->isSupportedImage() || !$this->fileStorage->fileExists($path)) {
             return null;
         }
 

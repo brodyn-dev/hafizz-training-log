@@ -1,3 +1,84 @@
+# [v5.9.6](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.6) - 2026-12-17
+
+> [!WARNING]
+> The PHP team, the technology that Dreeve is built with, has announced a **critical security update**.
+> This release includes the security fix. Update to this version as soon as possible, as earlier versions of Dreeve are vulnerable.
+> * https://www.php.net/archive/2026.php#2026-12-17-1
+
+## New features
+* Import multi-sport FIT files as one activity per leg
+* Limit how much history the weekly, monthly, yearly, rolling stats and challenge consistency dashboard widgets show
+
+## Improvements
+* Show moving time instead of distance in the dashboard intro widget
+* Redesigned the badges
+* Throttle admin login attempts
+
+## Bug fixes
+* Fix the segment effort matcher crashing on activities with GPS gaps
+* Show swim pace per 100m and run pace in the right unit in segment effort charts
+* Stop serving activity photos to anonymous visitors in demo mode
+* Fix the automation rules backfill never running in file import mode
+* Fix crashes caused by rendering OG images
+
+## Technical details
+* ISSUE #2555: Import multi-sport FIT files as one activity per leg by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3225
+* ISSUE #3226: Dashboard intro widget should be less distance focused by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3227
+* ISSUE #3228: Simplify how sport types display speed and pace by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3229
+* ISSUE #3230: Measurements units cleanup by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3231
+* ISSUE #3233: Fix segment effort matcher crashing on GPS gaps by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3234
+* ISSUE #3235: Map exceptions to a status code in one place by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3236
+* ISSUE #3238: Stop serving activity photos to anonymous visitors in demo mode by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3239
+* ISSUE #3240: Fix findings from the security audit by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3241
+* ISSUE #3242: Run the automation rules backfill 2 minutes after the file import by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3243
+* ISSUE #3244: Render OG images in a separate process to stop zend_mm_heap corrupted crashes by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3245
+* ISSUE #3246: Badges redesign by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3247
+* ISSUE #3249: Add named date helpers to SerializableDateTime by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3250
+* ISSUE #3248: Limit history in dashboard widgets by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3251
+* ISSUE #3252: Show the real 30-day remember-me period on the login form by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3253
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.5...v5.9.6
+
+# [v5.9.5](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.5) - 2026-12-13
+
+## New features
+* Add an admin page to browse and search log files
+* Add a share button to activity collections, with a light and dark share image
+
+## Improvements
+* Filter best efforts by workout type
+* Redesign the best effort pages
+* Improve the segment detail page design
+* Remember the admin login for 30 days
+* Follow OS theme changes live when the theme is set to System
+* Import TCX notes as the activity description
+
+
+## Technical details
+* ISSUE #3178: Add CONTRIBUTING.md and link it from the PR template by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3179
+* Updated pt_BR translations by @gustavobim in https://github.com/dreeveapp/dreeve/pull/3182
+* ISSUE #3180: Filter best efforts on workout type by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3183
+* ISSUE #3186: New Shoutrrr release available: v0.26.0 by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3187
+* ISSUE #3184: Update muktihari/fit to v0.28.8 by @AlexRNL in https://github.com/dreeveapp/dreeve/pull/3188
+* ISSUE #3189: Remember the admin login for 30 days by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3190
+* ISSUE #3175: Add an admin page to browse and search log files by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3192
+* ISSUE #3193: Replace Guzzle with Symfony HttpClient by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3194
+* Update AI youtiube video in docs by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3198
+* ISSUE #3199: Remove Zwift settings and badge by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3200
+* ISUE #3195: Improve segment detail page design by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3201
+* ISSUE #3204: Follow OS theme changes live when the theme is set to Sy… by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3207
+* Auto-close tool-generated refactor pull requests by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3215
+* ISSUE #3216: Enable Rector Doctrine code quality and Symfony composer-based sets by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3217
+* ISSUE #3191: Redesign best effort pages by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3218
+* ISSUE #3203: Share activity collections, with a dark variant of the share image by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3220
+* ISSUE #3222: Import TCX <Notes> as the activity description by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3223
+
+## New Contributors
+* @AlexRNL made their first contribution in https://github.com/dreeveapp/dreeve/pull/3188
+* @TomasVotruba made their first contribution in https://github.com/dreeveapp/dreeve/pull/3196
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.4...v5.9.5
+
 # [v5.9.4](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.4) - 2026-12-06
 
 ## New features
