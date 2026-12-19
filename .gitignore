@@ -53,3 +53,7 @@ phpstan.neon
 /deploy/watch
 /deploy/backups
 ###< local deploy ###
+
+###> local tooling ###
+/.claude/
+###< local tooling ###
