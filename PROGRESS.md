@@ -6,7 +6,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Status semasa
 
-- **App:** Dreeve (fork Strava dashboard single-user), tema **RULED-style (biru, deployed 2026-12-19 dari branch `theme/ruled`; Moss kekal di `master`)**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
+- **App:** Dreeve (fork Strava dashboard single-user), tema **RULED-style (biru, live sejak 2026-12-19, di `master`; Moss ada dalam sejarah git sebelum commit `6a26ef935`)**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
 - **Domain production:** `metrain.brodynhq.com` (Cloudflare Tunnel `dreeve-trainlog`) — dilindungi **Cloudflare Access** (302 ke login). **Keputusan user 2026-12-19: kekal peribadi** (sebab Strava API Agreement) — jangan buka.
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200, **v5.9.6** (image dibina 2026-12-19).
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-19). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
@@ -15,7 +15,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop hanya start **selepas log masuk** (`AutoStart: true` + entri Startup sudah ada, disahkan 2026-12-19). PC reboot 2026-12-18 04:09 tapi container baru hidup 2026-12-19 ~16:17 → backup 03:00 pada 12-18 & 12-19 terlepas. Active hours belum diset (perlu admin).
 - **Data Strava:** 1042 aktiviti (sync 2026-12-19, terbaru 2026-12-18).
 - **Backup:** nightly 03:00 dalam `deploy/backups` (OneDrive) + tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00) salin ke `E:\Backups\dreeve` (cakera fizikal lain). Restore diuji 2026-12-19. Windows 10: PC **sudah didaftar ESU** hingga 2027-10-12.
-- **Versi Dreeve semasa:** **v5.9.6** — merge + deploy 2026-12-19 (image dibina dari `D:\docker-build\strava`, rollback: `dreeve-custom:v5.9.4-backup`). Lihat Log Round.
+- **Versi Dreeve semasa:** **v5.9.6** — merge + deploy 2026-12-19 (image dibina dari `D:\docker-build\strava`, rollback terkini: `dreeve-custom:v5.9.6-logover-backup` (tag backup lain: `v5.9.6-moss-backup`, `-ruled-backup`, `-hashcss-backup`, `v5.9.4-backup`)). Lihat Log Round.
 
 ## Keputusan tetap
 
@@ -24,8 +24,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Base project | **Dreeve** (AGPL-3.0, PHP/Symfony/Docker) — bukan Runnr |
 | Hosting | Laptop + Cloudflare Tunnel (percuma). Oracle Cloud Always Free **ditangguh** — jangan push topik ni lagi melainkan user bawa balik |
 | Build method | Custom image `dreeve-custom:local` (build dari source, `docker/app/Dockerfile`) — bukan published image, sebab custom theme/branding |
-| Theme | (production kini RULED-style, lihat log 2026-12-19) Moss accent + neutral hue-matched (bukan oren asal), default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
-| Rebuild checklist wajib | `npx tailwindcss` + `webpack` → `composer install` (Docker, kalau composer.lock berubah) → `docker build` → `docker compose up -d --no-deps --force-recreate app daemon` → migration auto-run masa boot → `app:cache:render:clear` → purge Cloudflare (kalau static asset) → verify |
+| Theme | **RULED-style**: primary `#08359B`, neutral slate-biru, **Manrope sahaja** (Hanken dibuang), chart/peta/ikon `#3E6AE1`; Lime `#CDFA00` & Vermilion `#FA2815` belum dipakai (Lime fill sahaja; putih atas Vermilion 3.9:1 = teks besar sahaja). Detail & peraturan sapuan: [CLAUDE.md](CLAUDE.md) §4. Default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
+| Rebuild checklist wajib | `npx @tailwindcss/cli@<versi>` (CSS) + `webpack` → `composer install` (Docker, kalau composer.lock berubah) → `docker build` → `docker compose up -d --no-deps --force-recreate app daemon` → migration auto-run masa boot → `app:cache:render:clear` → verify (purge Cloudflare tak perlu lagi — URL aset berhash) |
 | Merge upstream checklist | `git fetch upstream` → `git diff --name-only <last-merge>..upstream/master` vs senarai fail custom kita (rujuk commit merge untuk senarai) → `git merge` → **selalu re-check `docker/app/Dockerfile`** secara manual (upstream kerap reorder layer, auto-merge boleh letak RUN step custom kita di tempat salah tanpa flag conflict) → rebuild penuh (checklist atas) → **kalau conflict dist file (`*.min.css`/`*.min.js`) diresolve guna `--theirs`/`--ours`, WAJIB `git status` semula lepas rebuild sebelum commit** — jangan assume rebuild auto ter-stage (insiden 2026-12-03: commit merge sempat bawa CSS oren upstream sebab ni) |
 | Lokasi database | Di luar OneDrive (`D:/docker-data/dreeve/database`) — sebab & peraturan penuh: [CLAUDE.md](CLAUDE.md) §2 & §4 |
 | Warna `#fc5200` | Lihat [CLAUDE.md](CLAUDE.md) §4 |
@@ -35,6 +35,11 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 | Isu | Status |
 |---|---|
+| CI `coverage-report` dimatikan (2026-12-19) | 29 ujian snapshot gagal sejak kod custom (HTML/warna/URL aset beza dgn snapshot upstream). Hidupkan: `gh workflow enable coverage-report --repo brodyn-dev/hafizz-training-log`. Workflow lain masih aktif. PHPUnit tak dijalankan utk `AssetVersioningStrategy` (dev deps tiada dlm image) |
+| Ubahan custom pada fail upstream (semak setiap merge upstream) | `AssetVersioningStrategy.php`, `tailwind.css`, `dark-mode.css`, `scroll-to.css`, 10 chart PHP, `map-colors.js`, `OpenGraphImageCanvas`, 13 template (logo `asset()`), `manifest.json` + meta `theme-color`, 60 ikon sukan, ikon raster `manifest/icon-*.png` |
+| Ikon/favicon lama kekal di browser & PWA | Bookmark: buka halaman, restart browser atau simpan semula. PWA: padam & pasang semula (disahkan bar fon jadi biru selepas pasang semula). `assets/app-icon.png` (ikon Strava API) sengaja tak diubah |
+| Image Docker backup berlonggok | 5 tag `dreeve-custom:*backup`; padam yg lapuk dgn `docker rmi <tag>` (BUKAN prune) bila yakin tema stabil |
+| Palet OG image masih kelabu neutral upstream (`ImageTheme`) | Sengaja kekal supaya merge upstream senang; boleh tint slate kalau mahu |
 | ~~Email peribadi dalam 51 commit awam~~ — **selesai 2026-12-19** | Sejarah ditulis semula + `push --force-with-lease`; bundle sandaran dipadam. **Tinggal:** padam klon sementara `D:\git-rewrite-tmp` (masih ada email lama; user padam sendiri — sistem menyekat padam oleh Claude). Hash commit lama mungkin masih boleh dicapai di GitHub melalui SHA sehingga GC. Nama penuh dalam commit tak diubah |
 | Backup: restore **sudah diuji** (2026-12-19) | Restore `dreeve-2026-12-19-165845` dalam container sekali pakai: integrity ok, 1042 aktiviti, terbaru 12-18. Salinan satu kali di `E:\Backups\dreeve` (cakera fizikal berbeza, hash sama). **Automatik:** tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00, `StartWhenAvailable`, robocopy tanpa padam) salin backup baru ke `E:\Backups\dreeve`; log `E:\Backups\dreeve-copy.log`. Exit code 1 = berjaya salin (normal). Tiada retention di E: — bersihkan manual bila perlu. Masih satu PC; salinan luar PC = OneDrive sahaja |
 | **Strava API Agreement (Nov 2024): data aktiviti tak boleh dipapar kepada pengguna lain** | **Keputusan user 2026-12-19: dashboard kekal PERIBADI** (Cloudflare Access). Jangan buka polisi / bypass `/dashboard/og-image.png` tanpa semak semula perjanjian Strava. Sumber: support.strava.com "API Agreement Update: How Data Appears on 3rd Party Apps" |
@@ -49,6 +54,15 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-19 — Ringkasan sesi: tema RULED-style (rujukan entri di bawah)
+
+- **Apa:** tiru palette/typography dari case study Behance "RULED" (konsep) — bukan logo/gambar/copy. Dibuat di branch `theme/ruled`, diuji di container sementara 8081 (DB salinan `VACUUM INTO`, dipadam selepas), deploy, merge ke `master` (fast-forward), branch dipadam (lokal+GitHub).
+- **Susulan (4 pembetulan selepas deploy):** (1) warna separuh = cache `immutable` setahun → hash kandungan pada URL aset; (2) logo/favicon tanpa `asset()`; (3) bar sistem fon oren = `theme_color` manifest + 9 meta template; (4) CI `coverage-report` dimatikan.
+- **Pelajaran:** retheme bukan cuma token CSS — sapu warna hardcoded (PHP/JS/SVG/raster/manifest) dan pastikan URL aset berubah. Ujian visual guna container sementara + salinan DB, jangan sentuh DB live.
+- **Belum:** Lime/Vermilion tak dipakai; ujian PHPUnit tak dijalankan; bookmark desktop mungkin masih ikon lama.
+
+---
 
 ## 2026-12-19 — Bar sistem fon masih oren: manifest theme_color
 
