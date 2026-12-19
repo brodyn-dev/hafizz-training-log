@@ -6,7 +6,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Status semasa
 
-- **App:** Dreeve (fork Strava dashboard single-user), tema **Moss**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
+- **App:** Dreeve (fork Strava dashboard single-user), tema **RULED-style (biru, deployed 2026-12-19 dari branch `theme/ruled`; Moss kekal di `master`)**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
 - **Domain production:** `metrain.brodynhq.com` (Cloudflare Tunnel `dreeve-trainlog`) — dilindungi **Cloudflare Access** (302 ke login). **Keputusan user 2026-12-19: kekal peribadi** (sebab Strava API Agreement) — jangan buka.
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200, **v5.9.6** (image dibina 2026-12-19).
 - **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-19). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
@@ -24,7 +24,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 | Base project | **Dreeve** (AGPL-3.0, PHP/Symfony/Docker) — bukan Runnr |
 | Hosting | Laptop + Cloudflare Tunnel (percuma). Oracle Cloud Always Free **ditangguh** — jangan push topik ni lagi melainkan user bawa balik |
 | Build method | Custom image `dreeve-custom:local` (build dari source, `docker/app/Dockerfile`) — bukan published image, sebab custom theme/branding |
-| Theme | Moss accent + neutral hue-matched (bukan oren asal), default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
+| Theme | (production kini RULED-style, lihat log 2026-12-19) Moss accent + neutral hue-matched (bukan oren asal), default **Light** (bukan ikut OS) untuk share link, sport-tab default **Running** |
 | Rebuild checklist wajib | `npx tailwindcss` + `webpack` → `composer install` (Docker, kalau composer.lock berubah) → `docker build` → `docker compose up -d --no-deps --force-recreate app daemon` → migration auto-run masa boot → `app:cache:render:clear` → purge Cloudflare (kalau static asset) → verify |
 | Merge upstream checklist | `git fetch upstream` → `git diff --name-only <last-merge>..upstream/master` vs senarai fail custom kita (rujuk commit merge untuk senarai) → `git merge` → **selalu re-check `docker/app/Dockerfile`** secara manual (upstream kerap reorder layer, auto-merge boleh letak RUN step custom kita di tempat salah tanpa flag conflict) → rebuild penuh (checklist atas) → **kalau conflict dist file (`*.min.css`/`*.min.js`) diresolve guna `--theirs`/`--ours`, WAJIB `git status` semula lepas rebuild sebelum commit** — jangan assume rebuild auto ter-stage (insiden 2026-12-03: commit merge sempat bawa CSS oren upstream sebab ni) |
 | Lokasi database | Di luar OneDrive (`D:/docker-data/dreeve/database`) — sebab & peraturan penuh: [CLAUDE.md](CLAUDE.md) §2 & §4 |
@@ -50,7 +50,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Log Round
 
-## 2026-12-19 — Branch `theme/ruled` (tema gaya RULED, BELUM deploy)
+## 2026-12-19 — Tema RULED DEPLOYED ke production (branch `theme/ruled`)
 
 Inspirasi: case study Behance "RULED" (konsep). Ambil **palette + prinsip typography sahaja**, bukan logo/robot 3D/gambar/copy. Moss kekal di `master`; tukar balik = tukar branch.
 
@@ -62,7 +62,7 @@ Inspirasi: case study Behance "RULED" (konsep). Ambil **palette + prinsip typogr
 
 **Logo raster (selesai):** 5 PNG `public/assets/images/manifest/icon-*.png` (PWA, apple-touch, logo OG) dijana semula ke `#08359B` dengan recolor piksel (campuran putih/latar dipetakan semula, alpha kekal; 0 piksel di luar model) — glyph sama seperti `logo-square.svg`. Logo SVG guna `#3E6AE1`, ikon raster guna `#08359B` (nak seragam: tukar `B` dalam skrip dan ulang). `assets/app-icon.png` (ikon app Strava API, dimuat naik ke Strava) **sengaja tak disentuh**.
 
-**Isu terbuka:** OG image belum diuji visual. Kalau nak deploy: ikut Rebuild checklist + backup dulu + semak merge upstream (banyak fail disentuh).
+**Deploy (2026-12-19 ~19:30):** backup `dreeve-2026-12-19-192437`, tag rollback `dreeve-custom:v5.9.6-moss-backup`, robocopy `src/templates/public` ke `D:\docker-build\strava` (composer.lock sama), `docker build`, `up -d --no-deps --force-recreate app daemon`, `app:cache:render:clear`. `/`, `/dashboard`, OG image = 200, healthy, tiada ralat log. OG image light+dark diuji di 8081 sebelum deploy. **Rollback:** `docker tag dreeve-custom:v5.9.6-moss-backup dreeve-custom:local` lalu `docker compose up -d --no-deps --force-recreate app daemon`. **Production kini jalan dari branch `theme/ruled`, bukan `master` (Moss)**; belum merge/push. Purge cache Cloudflare: manual. Nota lama: ikut Rebuild checklist + backup dulu + semak merge upstream (banyak fail disentuh).
 
 ---
 
