@@ -35,6 +35,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 | Isu | Status |
 |---|---|
+| Aktiviti selepas 18-12 tak muncul (siasat 2026-12-25) | Import berjaya, tiada ralat. Panggilan terus Strava API (athlete `24457623`) pun terbaru = 18-12 20:18, jadi bukan bug dashboard. Token nampak `only_me` juga. Menunggu user beri link aktiviti yang hilang (semak akaun / tarikh / status upload) |
+| CI `Check dependency versions` dimatikan (2026-12-25) | Gagal harian + emel: cuba buat issue tapi issues dimatikan pada fork. Versi dependency ikut merge upstream. Hidupkan: `gh workflow enable check-dependency-versions.yaml --repo brodyn-dev/hafizz-training-log` |
 | CI `coverage-report` dimatikan (2026-12-19) | 29 ujian snapshot gagal sejak kod custom (HTML/warna/URL aset beza dgn snapshot upstream). Hidupkan: `gh workflow enable coverage-report --repo brodyn-dev/hafizz-training-log`. Workflow lain masih aktif. PHPUnit tak dijalankan utk `AssetVersioningStrategy` (dev deps tiada dlm image) |
 | Ubahan custom pada fail upstream (semak setiap merge upstream) | `AssetVersioningStrategy.php`, `tailwind.css`, `dark-mode.css`, `scroll-to.css`, 10 chart PHP, `map-colors.js`, `OpenGraphImageCanvas`, 13 template (logo `asset()`), `manifest.json` + meta `theme-color`, 60 ikon sukan, ikon raster `manifest/icon-*.png` |
 | Ikon/favicon lama kekal di browser & PWA | Bookmark: buka halaman, restart browser atau simpan semula. PWA: padam & pasang semula (disahkan bar fon jadi biru selepas pasang semula). `assets/app-icon.png` (ikon Strava API) sengaja tak diubah |
