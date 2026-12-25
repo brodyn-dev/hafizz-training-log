@@ -9,11 +9,11 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **App:** Dreeve (fork Strava dashboard single-user), tema **RULED-style (biru, live sejak 2026-12-19, di `master`; Moss ada dalam sejarah git sebelum commit `6a26ef935`)**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
 - **Domain production:** `metrain.brodynhq.com` (Cloudflare Tunnel `dreeve-trainlog`) — dilindungi **Cloudflare Access** (302 ke login). **Keputusan user 2026-12-19: kekal peribadi** (sebab Strava API Agreement) — jangan buka.
 - **Local:** `localhost:8080` (Docker, 3 container: `dreeve` + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200, **v5.9.6** (image dibina 2026-12-19).
-- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-19). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
+- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-26). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
 - **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop hanya start **selepas log masuk** (`AutoStart: true` + entri Startup sudah ada, disahkan 2026-12-19). PC reboot 2026-12-18 04:09 tapi container baru hidup 2026-12-19 ~16:17 → backup 03:00 pada 12-18 & 12-19 terlepas. Active hours belum diset (perlu admin).
-- **Data Strava:** 1042 aktiviti (sync 2026-12-19, terbaru 2026-12-18).
+- **Data Strava:** 1042 aktiviti (sync 2026-12-25, terbaru 2026-12-18).
 - **Backup:** nightly 03:00 dalam `deploy/backups` (OneDrive) + tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00) salin ke `E:\Backups\dreeve` (cakera fizikal lain). Restore diuji 2026-12-19. Windows 10: PC **sudah didaftar ESU** hingga 2027-10-12.
 - **Versi Dreeve semasa:** **v5.9.6** — merge + deploy 2026-12-19 (image dibina dari `D:\docker-build\strava`, rollback terkini: `dreeve-custom:v5.9.6-logover-backup` (tag backup lain: `v5.9.6-moss-backup`, `-ruled-backup`, `-hashcss-backup`, `v5.9.4-backup`)). Lihat Log Round.
 
@@ -56,6 +56,15 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-26 — Siasatan sync, emel CI, video Instagram
+
+- **Sync:** import cron 20–25 Dis berjalan tanpa ralat; import manual 1042/1042. Aktiviti selepas 18-12 tiada di Strava API (lihat Isu terbuka).
+- **Emel gagal:** workflow `check-dependency-versions` dimatikan (persetujuan user).
+- **Video reel (1080×1920, 20 s):** replay acara (route, pace, split, HR, elevation di atas gambar) dan rumusan setahun, dijana dengan Python/PIL + ffmpeg terus dari DB (baca sahaja). Semua dalam `video/` — **luar git** (gambar peribadi, data GPS); cara jana: `video/README.md`.
+- **Belum:** video belum ditonton penuh atau diuji di Instagram oleh Claude.
+
+---
 
 ## 2026-12-19 — Ringkasan sesi: tema RULED-style (rujukan entri di bawah)
 

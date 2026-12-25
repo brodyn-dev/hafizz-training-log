@@ -16,6 +16,7 @@ Fork **Dreeve** (AGPL-3.0, PHP/Symfony + FrankenPHP/Docker) — dashboard latiha
 | `D:/docker-data/dreeve/database/` | **Database SQLite live** (`dreeve.db`+`-shm`+`-wal`), di luar OneDrive — **jangan padam, jangan salin `.db` sahaja semasa container hidup** |
 | `deploy/storage/` | `files/` runtime — **jangan padam**. `database/` di sini = salinan lama beku (jangan guna) |
 | `E:\Backups\dreeve` | Salinan backup harian (tugas Windows `Dreeve-Backup-Copy-To-E`, 04:00). Backup asal: `deploy/backups` |
+| `video/` | Skrip + video reel peribadi (luar git; rujuk `video/README.md`) |
 | `PROGRESS.md`, `PROGRESS-ARCHIVE.md` | Log, keputusan, isu terbuka (arkib di root, bukan `docs/` — `docs/` ialah source upstream) |
 
 ## 3. Arahan lazim
@@ -32,6 +33,7 @@ Fork **Dreeve** (AGPL-3.0, PHP/Symfony + FrankenPHP/Docker) — dashboard latiha
 - **Database SQLite jangan letak dalam OneDrive** (WAL tak selamat disync). Path live: `D:/docker-data/dreeve/database`. Lepas ubah `volumes` compose, mesti `docker compose up -d` (recreate) — restart biasa guna mount lama.
 - **Jangan** `docker builder prune`/`docker system prune` — buang base image, rebuild jadi cold build ~40 min.
 - **Git:** repo awam, GitHub block email peribadi (GH007). Guna `335613517+brodyn-dev@users.noreply.github.com` untuk author. Tiada identiti git global — set `user.email` repo-local ke noreply. Jangan `--no-verify`. `push --force` **hanya** dengan persetujuan eksplisit user, `--force-with-lease`, sandaran dulu. **Jangan tulis semula sejarah merentas commit upstream** (tandatangan GPG hilang → hash berubah → merge-base putus); hadkan kepada commit kita (`-- master --not upstream/master`). Kalau terputus: `git merge -s ours <commit upstream asal>` sebagai penghubung.
+- **Repo awam — gambar, video & data GPS peribadi jangan commit** (`video/` dan foto di root disenaraikan dalam `.git/info/exclude`; tambah nama fail baru di situ sebelum `git add`).
 - **Dashboard kekal PERIBADI** (Cloudflare Access): Strava API Agreement (Nov 2024) larang papar data aktiviti kepada pengguna lain. Jangan buka polisi/bypass OG image tanpa semak perjanjian semula.
 - **Backup:** sebelum deploy/merge jalankan `app:backup:create`. Restore diuji dgn container sekali pakai (jangan sentuh DB live).
 - **Hosting 24/7 (Oracle/VPS):** ditangguh — jangan bangkitkan melainkan user bawa balik.
