@@ -8,8 +8,8 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 - **App:** Dreeve (fork Strava dashboard single-user), tema **RULED-style (biru, live sejak 2026-12-19, di `master`; Moss ada dalam sejarah git sebelum commit `6a26ef935`)**, default theme **Light**, branding "Hafizz's Training Log" (nama OAuth app neutral, ikut [Strava Brand Guidelines](CLAUDE.md)).
 - **Domain production:** `metrain.brodynhq.com` (Cloudflare Tunnel `dreeve-trainlog`) — dilindungi **Cloudflare Access** (302 ke login). **Keputusan user 2026-12-19: kekal peribadi** (sebab Strava API Agreement) — jangan buka.
-- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200, **v5.9.6** (image dibina 2026-12-19).
-- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-26). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
+- **Local:** `localhost:8080` (Docker, 3 container: `dreeve` + `dreeve-daemon` + `dreeve-cloudflared`) — healthy, HTTP 200, **v5.9.6** (image dibina 2026-12-19; upstream terkini v5.9.9, belum di-merge).
+- **Git:** `origin` = `brodyn-dev/hafizz-training-log` (fork, PUBLIC), `upstream` = `dreeveapp/dreeve`. Branch `master`, up to date dgn origin (akhir sesi 2026-12-31). Sejarah ditulis semula 2026-12-19 (email dibuang); upstream disambung semula melalui commit penghubung `-s ours`.
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
 - **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop hanya start **selepas log masuk** (`AutoStart: true` + entri Startup sudah ada, disahkan 2026-12-19). PC reboot 2026-12-18 04:09 tapi container baru hidup 2026-12-19 ~16:17 → backup 03:00 pada 12-18 & 12-19 terlepas. Active hours belum diset (perlu admin).
@@ -35,7 +35,9 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 | Isu | Status |
 |---|---|
-| Aktiviti selepas 18-12 tak muncul (siasat 2026-12-25) | Import berjaya, tiada ralat. Panggilan terus Strava API (athlete `24457623`) pun terbaru = 18-12 20:18, jadi bukan bug dashboard. Token nampak `only_me` juga. Menunggu user beri link aktiviti yang hilang (semak akaun / tarikh / status upload) |
+| Langganan Strava: tarikh tamat **tidak diketahui** | API perlukan langganan aktif; bila tamat, sync dijangka berhenti (data lama kekal). User semak tarikh di tetapan Strava. Sandaran: mod fail + Garmin (lihat Log Round 2026-12-31) |
+| Import fail: FIT asal Forerunner 165 belum diuji | User export satu larian (Garmin Connect → Export Original) ke Downloads, **bukan** folder projek. Semak saat mula sepadan dgn rekod Strava dan pengisian gear |
+| Tiada aktiviti antara 18-12 dan 30-12 | Sync berfungsi semula dgn larian baru (30-12, 31-12 masuk). Siasat hanya jika user beri link aktiviti yang hilang |
 | CI `Check dependency versions` dimatikan (2026-12-25) | Gagal harian + emel: cuba buat issue tapi issues dimatikan pada fork. Versi dependency ikut merge upstream. Hidupkan: `gh workflow enable check-dependency-versions.yaml --repo brodyn-dev/hafizz-training-log` |
 | CI `coverage-report` dimatikan (2026-12-19) | 29 ujian snapshot gagal sejak kod custom (HTML/warna/URL aset beza dgn snapshot upstream). Hidupkan: `gh workflow enable coverage-report --repo brodyn-dev/hafizz-training-log`. Workflow lain masih aktif. PHPUnit tak dijalankan utk `AssetVersioningStrategy` (dev deps tiada dlm image) |
 | Ubahan custom pada fail upstream (semak setiap merge upstream) | `AssetVersioningStrategy.php`, `tailwind.css`, `dark-mode.css`, `scroll-to.css`, 10 chart PHP, `map-colors.js`, `OpenGraphImageCanvas`, 13 template (logo `asset()`), `manifest.json` + meta `theme-color`, 60 ikon sukan, ikon raster `manifest/icon-*.png` |
@@ -56,6 +58,12 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 ---
 
 ## Log Round
+
+## 2026-12-31 — Sync dan recap 2026 atas klip video
+
+- **Sync:** import manual tanpa ralat, 1044 aktiviti; cache render dikosongkan, dashboard disahkan di skrin.
+- **Jarak:** dashboard membundarkan (10,135 m = 10.14), Strava memotong (10.13). Bukan ralat; kod dikekalkan.
+- **Video:** `video/year_clip.py` meletakkan laluan dan jumlah 2026 atas klip bergerak. Diluluskan user tanpa perubahan. Luar git; cara jana: `video/README.md`. Corak `/VID_*.mp4` ditambah dalam `.git/info/exclude`.
 
 ## 2026-12-31 — Ujian import fail (laluan tanpa API Strava)
 
