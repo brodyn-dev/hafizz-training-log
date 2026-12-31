@@ -13,7 +13,7 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 - **Database:** SQLite (mod WAL) di **`D:/docker-data/dreeve/database/`** (luar OneDrive, dipindah 2026-12-06). Folder lama `deploy/storage/database/` dalam OneDrive **masih ada sebagai backup beku** — jangan edit/guna.
 - **⚠️ Server berpindah (2026-12-11):** laptop lama terlalu panas, jadi **PC `Desk-Hafizz` kini jadi server Docker**. DB live = `D:/docker-data/dreeve/database` di PC ni. **Laptop lama: matikan stack** (`docker compose down` dalam `deploy/`) supaya tak ada dua penyambung tunnel `dreeve-trainlog` dgn DB berbeza. Jangan `compose up` di mesin lain tanpa pastikan mount DB wujud.
 - **Server PC (Desk-Hafizz):** Windows Update boleh restart sendiri (insiden 2026-12-11 18:03/18:05) dan Docker Desktop hanya start **selepas log masuk** (`AutoStart: true` + entri Startup sudah ada, disahkan 2026-12-19). PC reboot 2026-12-18 04:09 tapi container baru hidup 2026-12-19 ~16:17 → backup 03:00 pada 12-18 & 12-19 terlepas. Active hours belum diset (perlu admin).
-- **Data Strava:** 1042 aktiviti (sync 2026-12-25, terbaru 2026-12-18).
+- **Data Strava:** 1044 aktiviti (sync 2026-12-31, terbaru 2026-12-31).
 - **Backup:** nightly 03:00 dalam `deploy/backups` (OneDrive) + tugas Windows `Dreeve-Backup-Copy-To-E` (harian 04:00) salin ke `E:\Backups\dreeve` (cakera fizikal lain). Restore diuji 2026-12-19. Windows 10: PC **sudah didaftar ESU** hingga 2027-10-12.
 - **Versi Dreeve semasa:** **v5.9.6** — merge + deploy 2026-12-19 (image dibina dari `D:\docker-build\strava`, rollback terkini: `dreeve-custom:v5.9.6-logover-backup` (tag backup lain: `v5.9.6-moss-backup`, `-ruled-backup`, `-hashcss-backup`, `v5.9.4-backup`)). Lihat Log Round.
 
