@@ -57,6 +57,14 @@ Log progress, keputusan, dan pembetulan untuk projek ni. **Entri terbaru di ATAS
 
 ## Log Round
 
+## 2026-12-31 — Ujian import fail (laluan tanpa API Strava)
+
+- **Sebab:** API Strava (Standard Tier) perlukan langganan aktif sejak 2026-06-30. Pelan sandaran: `IMPORT_MODE=files` + penyambung Garmin (`docs/.../connectors/garmin-connect.mdx`, API Garmin tak rasmi). Satu mod sahaja pada satu masa. Live kekal `stravaApi`.
+- **Diuji** dalam container sekali pakai + salinan DB (sudah dibuang): fail FIT **dijana daripada data Strava sedia ada**, bukan fail asal jam. Import, peta, HR, split, zon keluar betul.
+- **Pendua:** dikesan hanya bila saat mula **dan** jenis sukan sama tepat (rujukan `garmin_ping_*` tak sepadan dgn nama fail Garmin). Beza 3 saat = larian masuk dua kali. Bila tukar mod, set `SINCE` selepas larian Strava terakhir.
+- **Gear** tak diisi oleh import fail (mungkin boleh guna automation rule; belum diuji).
+- **Belum diuji:** fail FIT asal Forerunner 165, login/penyambung Garmin, cuaca.
+
 ## 2026-12-26 — Siasatan sync, emel CI, video Instagram
 
 - **Sync:** import cron 20–25 Dis berjalan tanpa ralat; import manual 1042/1042. Aktiviti selepas 18-12 tiada di Strava API (lihat Isu terbuka).
